@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Diagnosing silent Windows Bluetooth failures using bthport.sys HCI ETW traces and shared Intel BE200 Wi-Fi RSSI diffs.">
+  <title>Windows Bluetooth on the Raw HCI Wire | Case Study | Autom8edIT</title>
+  <link rel="stylesheet" href="../case-studies.css">
+  <script src="../../assets/js/theme.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/case-studies/" aria-current="page">Case Studies</a>
+      <a href="/resume/">Resume</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <a class="back" href="../">&larr; Back to Case Studies</a>
+    <div class="tags" style="margin-top:18px"><span class="tag">Windows SRE</span><span class="tag">HCI ETW</span><span class="tag">RF Diagnostics</span></div>
+    <h1>Diagnosing Windows Bluetooth on the Raw Radio Wire</h1>
+    <p class="lead">Instead of reinstalling drivers and clicking "Remove Device" 40 times, tapping raw bthport.sys HCI packets and shared Wi-Fi RSSI isolated two completely different root causes in minutes.</p>
+
+    <div class="metrics">
+      <div class="metric"><strong>-35 dB Drop</strong><span>-31 &rarr; -66 dBm (3,162&times; weaker)</span></div>
+      <div class="metric"><strong>0 &rarr; 31 Devices</strong><span>Live BT/BLE restored on re-seat</span></div>
+      <div class="metric"><strong>&lt; 500 ms</strong><span>Clean SSP pair via CLI</span></div>
+    </div>
+
+    <figure class="proof">
+      <img src="../assets/bt-hci-wire.webp" alt="Diagram summarizing Incident #1 JieLi single-slot ACL hijack and Incident #2 -35 dB Q-Antenna RF collapse with the 3-step CLI diagnostic fix" width="1440" height="800">
+      <figcaption>Raw bthport.sys ETW Event 402 + Intel BE200 shared 5 GHz Wi-Fi RSSI separated protocol-layer slot contention from a physical antenna fault immediately.</figcaption>
+    </figure>
+
+    <h2>The Problem</h2>
+    <p>Twice in three days, a Bluetooth Classic speaker silently refused to connect to Windows—spinning forever and timing out after 5.12 seconds (<code>WSAETIMEDOUT 10060</code> / <code>HCI 0x04 Page Timeout</code>) with zero useful UI error while continuing to work effortlessly on iPhone.</p>
+
+    <h2>Incident #1 — Single-Slot JieLi Chip Hijacked by iOS</h2>
+    <ul>
+      <li><strong>Wire evidence:</strong> Decoding <code>bthport.sys</code> ETW Event 402 identified the speaker as <code>ManufacturerId 0x06D9</code> (<strong>Zhuhai JieLi</strong>, BT 5.0)—a single-connection Classic SoC.</li>
+      <li><strong>Why Apple "just works" while Windows fails:</strong> The instant a previously paired iPhone or Apple Watch wakes up nearby, it grabs JieLi's single ACL slot and the speaker exits Inquiry Scan. Toggling Bluetooth off in iOS Control Center only soft-disconnects rather than disabling the radio.</li>
+      <li><strong>Fix:</strong> Forgetting the speaker on iPhone/Watch and disabling BT in iOS Settings freed the slot—Windows completed SSP pairing and bound all 9 audio/A2DP/HFP endpoints in <strong>under 500 ms</strong> with zero driver or registry edits.</li>
+    </ul>
+
+    <h2>Incident #2 — -35 dB RF Collapse From a Loose Q-Antenna</h2>
+    <ul>
+      <li><strong>Wire evidence:</strong> Three days later, the exact same 5.12 s Page Timeout returned—except this time a 100%-duty-cycle <code>HCI_Inquiry</code> + <code>LE_Extended_Scan</code> received literally <strong>0 BLE and 0 Classic packets</strong> (down from 35 nearby devices).</li>
+      <li><strong>Cross-layer proof:</strong> Checking the shared Intel BE200 Wi-Fi interface (<code>netsh wlan show interfaces</code>) showed 5 GHz signal had plummeted from <code>-31 dBm</code> to <code>-66 dBm</code> (<strong>3,162&times; less RF power</strong>) with zero 2.4 GHz networks visible.</li>
+      <li><strong>Fix:</strong> Re-seating the popped ASUS Q-Antenna connector on the rear I/O immediately restored 31 live Bluetooth/BLE devices and instant pairing.</li>
+    </ul>
+
+    <h2>The 30-Second Windows Bluetooth Playbook</h2>
+    <div class="codeblock">netsh wlan show interfaces
+winget install PolarGoose.BluetoothDevicePairing
+BluetoothDevicePairing discover
+BluetoothDevicePairing pair-by-mac --mac XX:XX:XX:XX:XX:XX --type Bluetooth</div>
+
+    <div class="cta">
+      <div>
+        <h2>Want an engineer who reads the wire instead of guessing?</h2>
+        <p>Available for deep Windows/Linux SRE debugging and deterministic automation.</p>
+      </div>
+      <a class="cta-btn" href="mailto:joel.larsson@autom8ed.me">Get in Touch</a>
+    </div>
+
+    <div class="more">
+      <a href="../pocket-remote-control/"><strong>Next: Pocket Remote Control ($0/mo) &rarr;</strong><small>One-tap wake &amp; full desktop control for Windows, macOS, and Linux.</small></a>
+      <a href="../shared-ai-memory/"><strong>Shared Local AI Memory &rarr;</strong><small>How every incident diagnosis becomes permanently searchable across all models.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Case Study</span>
+    <span><a href="/projects/">Project Showcase</a></span>
+  </footer>
+</body>
+</html>

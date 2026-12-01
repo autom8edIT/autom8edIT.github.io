@@ -138,11 +138,12 @@ test("print overrides both stored modes and keeps resume controls available on m
   assert.match(resume, /src="\/assets\/js\/theme\.js"/);
 });
 
-test("the static sidebar links directly to the project showcase below GitHub", () => {
+test("the static sidebar links directly to projects and case studies below GitHub", () => {
   const layout = fs.readFileSync(path.join(root, "_layouts", "default.html"), "utf8");
   const header = layout.match(/<header>([\s\S]*?)<\/header>/)[1];
-  assert.match(header, /href="{{ '\/projects\/' \| relative_url }}">Explore the project showcase<\/a>/);
-  assert.ok(header.indexOf("View My GitHub Profile") < header.indexOf("Explore the project showcase"));
+  assert.match(header, /href="{{ '\/projects\/' \| relative_url }}">Projects<\/a>/);
+  assert.match(header, /href="{{ '\/case-studies\/' \| relative_url }}">Case Studies<\/a>/);
+  assert.ok(header.indexOf("View My GitHub Profile") < header.indexOf("Projects"));
   assert.match(layout, /{{ content }}/);
 });
 
@@ -157,7 +158,7 @@ test("gallery curation survives catalog order, filtering and new projects", asyn
   const elements = Object.fromEntries(
     ["projects", "status", "viewer", "search", "close"].map(id => [id, new Element()])
   );
-  const ids = ["command-center", "reclaim11", "future-tool", "workspace", "ios-shortcuts", "remote-dashboard"];
+  const ids = ["command-center", "reclaim11", "future-tool", "workspace", "remote-control", "shared-memory"];
   const catalog = {
     schema_version: 1,
     projects: ids.map(id => ({
@@ -172,10 +173,10 @@ test("gallery curation survives catalog order, filtering and new projects", asyn
   });
   await new Promise(resolve => setImmediate(resolve));
   const titles = () => elements.projects.children.map(article => article.children[0].textContent);
-  assert.deepEqual(titles(), ["workspace", "command-center", "ios-shortcuts", "remote-dashboard", "future-tool", "reclaim11"]);
+  assert.deepEqual(titles(), ["shared-memory", "remote-control", "command-center", "workspace", "future-tool", "reclaim11"]);
   elements.search.value = "remote";
   elements.search.listeners.input();
-  assert.deepEqual(titles(), ["remote-dashboard"]);
+  assert.deepEqual(titles(), ["remote-control"]);
   elements.search.value = "";
   elements.search.listeners.input();
   assert.equal(titles().at(-1), "reclaim11");

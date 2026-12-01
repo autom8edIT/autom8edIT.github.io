@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="How a local MongoDB shared memory vault and native C++ kernel eliminate AI amnesia and cloud vendor lock-in.">
+  <title>Shared Local AI Memory &amp; C++ Kernel | Case Study | Autom8edIT</title>
+  <link rel="stylesheet" href="../case-studies.css">
+  <script src="../../assets/js/theme.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/case-studies/" aria-current="page">Case Studies</a>
+      <a href="/resume/">Resume</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <a class="back" href="../">&larr; Back to Case Studies</a>
+    <div class="tags" style="margin-top:18px"><span class="tag">Local AI</span><span class="tag">MongoDB</span><span class="tag">C++ Kernel</span></div>
+    <h1>Shared Local AI Memory &amp; Model-Agnostic C++ Kernel</h1>
+    <p class="lead">Turning a local 27B model from goldfish amnesia into a stateful workstation partner—while letting any cloud or local model hot-swap mid-project over one local HTTP contract.</p>
+
+    <div class="metrics">
+      <div class="metric"><strong>100% Local</strong><span>MongoDB + C++ RAG (:8084)</span></div>
+      <div class="metric"><strong>3 Drawers</strong><span>Manual, Discussion &amp; Research</span></div>
+      <div class="metric"><strong>Timed TI Leases</strong><span>X min / Y runs + SHA-256 tickets</span></div>
+    </div>
+
+    <figure class="proof">
+      <img src="../assets/shared-memory-arch.webp" alt="Shared AI Memory architecture showing local and cloud models connecting through the C++ kernel to three MongoDB drawers" width="1440" height="860">
+      <figcaption>One local C++ kernel (:8083) connects any model or shell to three strictly separated MongoDB drawers—compute is swappable, memory is permanent.</figcaption>
+    </figure>
+
+    <h2>The Problem</h2>
+    <p>Every mainstream AI chat has two fatal flaws for serious systems work:</p>
+    <ul>
+      <li><strong>Total amnesia between sessions and models:</strong> Close a terminal, switch from Claude to Gemini to a local Qwen model, and the next assistant starts blind—repeating the exact dead-end theories you already ruled out yesterday.</li>
+      <li><strong>Provider lock-in:</strong> Relying on a single cloud company's harness or memory means a silent model nerf, rate-limit change, or false-positive refusal can wipe out your workflow overnight.</li>
+    </ul>
+    <p>Before shared memory, asking a local 27B model from PowerShell (<code>aai</code>) felt like talking to a stateless autocomplete that couldn't even remember the command or file path from the previous turn.</p>
+
+    <h2>The Architecture</h2>
+    <p>Instead of building a fragile 40-server MCP pile or trusting one vendor's cloud memory, all continuity lives in a local MongoDB instance fronted by a native Windows C++ kernel (<code>godbrain-kernel.exe</code> on <code>127.0.0.1:8083</code>) and a C++ RAG service (<code>:8084</code>):</p>
+    <ol>
+      <li><strong>Verified Manual (Golden Records):</strong> Only facts explicitly verified by the operator enter canonical RAG. Models inherit proven host truths, never raw guesses.</li>
+      <li><strong>Discussion Board:</strong> Persistent turn continuity across sessions. Local <code>aai</code> (Qwen 27B EXL3) now recalls paths, commands, and ongoing threads naturally.</li>
+      <li><strong>Research Shelves:</strong> Structured working lab notes carrying exact SHA-256 source hashes, hardware captures, and disproven hypotheses—so dead-ends stay dead across every model.</li>
+    </ol>
+
+    <h2>Model-Agnostic Execution &amp; Scoped Elevation Leases</h2>
+    <p>Any caller—PowerShell, Copilot CLI, Claude, Gemini, VS Code, or local <code>aai -AllowExec</code>—can also execute commands through one loopback-only kernel endpoint (<code>POST /api/exec</code>) supporting <code>pwsh</code> and <code>cmd</code> at <code>user</code>, <code>admin</code> (<code>wsudo -A</code>), or <code>ti</code> (TrustedInstaller via <code>wsudo -T</code>):</p>
+    <div class="codeblock"># Grant a bounded TI window (15 min OR 10 executions, whichever hits first)
+Grant-GodBrainLease -Privilege ti -Minutes 15 -MaxRuns 10 -Reasoning "Service &amp; registry diagnostics"
+
+# Run under TI with full stdout/stderr/exit-code capture and JSONL audit
+Invoke-GodBrainExec -Privilege ti -Command "sc.exe sdshow bthserv" -Reasoning "Inspect service DACL"</div>
+    <ul>
+      <li><strong>No permanent ambient TI:</strong> Leases live strictly in kernel process memory and auto-expire on time or run count.</li>
+      <li><strong>1-shot fallback:</strong> Unleased <code>admin</code>/<code>ti</code> calls fail closed (<code>403</code>) and stage a SHA-256-bound ticket for single-use operator approval.</li>
+      <li><strong>Full audit trail:</strong> Every staged, denied, or executed call logs timestamp, caller, privilege tier, reasoning, command SHA-256, and exit code to <code>logs/priv-audit.jsonl</code>.</li>
+    </ul>
+
+    <h2>Measured Impact</h2>
+    <ul>
+      <li><strong>Local <code>aai</code> transformation:</strong> Asking a local 27B model in PowerShell for prior commands, file paths, or multi-turn follow-ups went from unusable amnesia to daily-driver speed.</li>
+      <li><strong>Instant cross-model handoff:</strong> Switching from one cloud model to another mid-investigation takes 2 seconds—the new session pulls the latest Research shelf entry and continues immediately (used live on the Z790 boardview and Bluetooth HCI investigations).</li>
+    </ul>
+
+    <div class="cta">
+      <div>
+        <h2>Want local-first AI infrastructure without vendor lock-in?</h2>
+        <p>Available for architecture design, C++/Go/PowerShell tooling, and private local AI deployments.</p>
+      </div>
+      <a class="cta-btn" href="mailto:joel.larsson@autom8ed.me">Get in Touch</a>
+    </div>
+
+    <div class="more">
+      <a href="../z790-bios-boardview/"><strong>Next: Z790 BIOS &amp; Boardview Forensics &rarr;</strong><small>Matching a 1 mm phone photo to an encrypted 6,721-part PCB blueprint.</small></a>
+      <a href="../cs2-core0-process-lasso/"><strong>CS2 9800X3D CapFrameX Proof &rarr;</strong><small>Why Average FPS hides a +70% Process Lasso worst-frame spike.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Case Study</span>
+    <span><a href="https://github.com/usrname1git/GodBrain">Source: usrname1git/GodBrain</a></span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="CapFrameX 9800X3D CS2 Dust2 benchmark comparing default Windows affinity, clean Core 0 exclusion, and Process Lasso.">
+  <title>CS2 9800X3D: Core 0 &amp; Process Lasso Proof | Case Study | Autom8edIT</title>
+  <link rel="stylesheet" href="../case-studies.css">
+  <script src="../../assets/js/theme.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/case-studies/" aria-current="page">Case Studies</a>
+      <a href="/resume/">Resume</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <a class="back" href="../">&larr; Back to Case Studies</a>
+    <div class="tags" style="margin-top:18px"><span class="tag">Windows</span><span class="tag">CapFrameX</span><span class="tag">CPU Topology</span></div>
+    <h1>CS2 9800X3D: Why Average FPS Is Fool's Gold &amp; Process Lasso Spiked Worst Frames +70%</h1>
+    <p class="lead">Nine CapFrameX captures on Ryzen 7 9800X3D prove that keeping CS2 off Core 0 slashes frametime jitter and stutter—while running a resident Process Lasso daemon quietly sabotages 0.01% lows and worst-frame spikes.</p>
+
+    <div class="metrics">
+      <div class="metric"><strong>+14.9%</strong><span>0.01% low FPS (174.3 &rarr; 200.3)</span></div>
+      <div class="metric"><strong>5.77 vs 9.82 ms</strong><span>Worst frame: Clean vs. Process Lasso</span></div>
+      <div class="metric"><strong>-52.5%</strong><span>Time spent in &gt;5 ms stutter frames</span></div>
+    </div>
+
+    <h2>The Problem</h2>
+    <p>On modern CPUs, hardware reviews still headline <strong>Average FPS</strong> and <strong>1% lows</strong>—metrics that look great even when a game feels hitchy in real gunfights. Windows routes heavy background housekeeping (interrupts, OS timers, drivers) onto <strong>Core 0</strong>. Meanwhile, gamers routinely install resident tools like <strong>Process Lasso</strong> to manage CPU affinity, assuming the background watcher is "free."</p>
+
+    <h2>Controlled Test Data (9 CapFrameX Captures)</h2>
+    <p>Ryzen 7 9800X3D, CS2 Dust2, 3 &times; 109-second captures per configuration comparing: (1) Default Windows affinity, (2) Clean OS Core 0 exclusion (Task Manager / zero-resident affinity), and (3) Identical Core 0 exclusion via Process Lasso (even with ProBalance &amp; Performance Mode turned off).</p>
+
+    <figure class="proof">
+      <img src="../assets/cs2-final-results.webp" alt="CapFrameX summary comparing Default, Task Manager Core 0 exclusion, and Process Lasso across Avg, 1%, 0.1%, and 0.01% lows">
+      <figcaption>Avg FPS (811 vs 808) and 1% lows (320 vs 321) look identical between Clean affinity and Process Lasso—hiding a sharp drop in 0.01% lows (200.3 &rarr; 184.1).</figcaption>
+    </figure>
+
+    <figure class="proof">
+      <img src="../assets/cs2-frametime-spikes.webp" alt="CapFrameX frametime spikes and worst-frame latency showing 5.77 ms clean vs 9.82 ms Process Lasso and 10.89 ms default">
+      <figcaption>Clean Core 0 exclusion cut worst-frame latency nearly in half (10.89 ms &rarr; 5.77 ms) and cut &gt;5 ms spikes from 21 to 11. Process Lasso jumped back up to 9.82 ms (+70% longer worst spike).</figcaption>
+    </figure>
+
+    <h2>The Zero-Resident Solution: Start-CS2-Affinity.ps1</h2>
+    <p>To get the exact clean OS affinity automatically on every launch—with zero background process, zero service, and zero handle opened against <code>cs2.exe</code> (anti-cheat safe)—<code>Start-CS2-Affinity.ps1</code> queries live CPU topology via Win32 <code>GetLogicalProcessorInformationEx</code>:</p>
+    <ul>
+      <li><strong>Intel hybrid:</strong> automatically selects P-cores only, drops physical Core 0 (+ HT sibling).</li>
+      <li><strong>AMD dual-CCD:</strong> automatically picks the X3D / largest-L3 CCD, drops physical Core 0 (+ SMT sibling).</li>
+      <li><strong>Steam inheritance:</strong> applies the mask briefly to <code>steam.exe</code> before launching CS2, lets Windows inherit the mask cleanly to <code>cs2.exe</code>, restores Steam, and <strong>exits completely</strong>.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Scope note:</strong> Numbers above are measured on a single Ryzen 7 9800X3D rig (3 runs per state) comparing Default vs. Task Manager vs. Process Lasso; <code>Start-CS2-Affinity.ps1</code> applies the exact same zero-resident OS affinity automatically from a desktop shortcut.
+    </div>
+
+    <div class="cta">
+      <div>
+        <h2>Need real frametime &amp; Windows latency engineering?</h2>
+        <p>Measured telemetry, Win32 automation, and zero-bloat scripts—no placebo tweaks.</p>
+      </div>
+      <a class="cta-btn" href="mailto:joel.larsson@autom8ed.me">Get in Touch</a>
+    </div>
+
+    <div class="more">
+      <a href="../windows-bluetooth-hci/"><strong>Next: Windows Bluetooth on the Raw HCI Wire &rarr;</strong><small>Catching a -35 dB antenna drop and single-slot JieLi hijack in 60 seconds.</small></a>
+      <a href="../pocket-remote-control/"><strong>Pocket Remote Control ($0/mo) &rarr;</strong><small>Wake and control Windows, macOS, or Linux from iOS &amp; Android.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Case Study</span>
+    <span><a href="https://github.com/usrname1git/main/tree/main/scripts/powershell/cs2-gamemode">Download CS2-GameMode Scripts</a></span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Real-world hardware, OS, performance, and local-AI engineering case studies by Joel Larsson (Autom8edIT).">
+  <title>Case Studies | Autom8edIT</title>
+  <link rel="stylesheet" href="./case-studies.css">
+  <script src="../assets/js/theme.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/case-studies/" aria-current="page">Case Studies</a>
+      <a href="/resume/">Resume</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <p class="eyebrow">EVIDENCE OVER OPINIONS</p>
+    <h1>Case Studies</h1>
+    <p class="lead">Real engineering investigations across local AI infrastructure, motherboard firmware forensics, Windows kernel/frametime profiling, and pocket remote control—backed by raw captures, hashes, and reproducible scripts.</p>
+
+    <div class="cs-grid">
+      <a class="cs-card" href="./shared-ai-memory/">
+        <div class="tags"><span class="tag">Local AI</span><span class="tag">MongoDB</span><span class="tag">C++ Kernel</span></div>
+        <h2>Shared Local AI Memory &amp; Model-Agnostic C++ Kernel</h2>
+        <p>How a local MongoDB vault with three isolated shelves transformed a local 27B terminal model from goldfish amnesia into a stateful workstation partner—and let any cloud or local model hot-swap mid-project with scoped elevation leases.</p>
+        <div class="metrics">
+          <div class="metric"><strong>100% Local</strong><span>MongoDB + C++ RAG (:8084)</span></div>
+          <div class="metric"><strong>Any Model / CLI</strong><span>Zero cloud vendor lock-in</span></div>
+          <div class="metric"><strong>Timed TI Leases</strong><span>X min / Y runs + SHA-256 tickets</span></div>
+        </div>
+      </a>
+
+      <a class="cs-card" href="./z790-bios-boardview/">
+        <div class="tags"><span class="tag">Hardware</span><span class="tag">BIOS / CSME</span><span class="tag">Boardview</span></div>
+        <h2>Cracking an "Impossible" Z790 BIOS &amp; Matching an iPhone Photo to 6,721 PCB Parts</h2>
+        <p>Decrypting the factory ASUS Z790 Apex Encore Rev 1.03X boardview, debunking runtime GPIO myths via PE32 disassembly, confirming a 1 mm unlabeled FDO pad from a phone photo, and mapping 4&times; safer spaced probe pairs.</p>
+        <div class="metrics">
+          <div class="metric"><strong>6,721 Parts</strong><span>Decrypted .fz factory blueprint</span></div>
+          <div class="metric"><strong>1.0 &times; 0.5 mm</strong><span>SR104 pad verified 1:1 from photo</span></div>
+          <div class="metric"><strong>6.5 mm Span</strong><span>Safe spaced probe pair mapped</span></div>
+        </div>
+      </a>
+
+      <a class="cs-card" href="./cs2-core0-process-lasso/">
+        <div class="tags"><span class="tag">Windows</span><span class="tag">CapFrameX</span><span class="tag">CPU Topology</span></div>
+        <h2>CS2 9800X3D: Why Average FPS Is Fool's Gold &amp; Process Lasso Spiked Worst Frames +70%</h2>
+        <p>Nine CapFrameX captures proving that clean Core 0 exclusion cuts worst-frame spikes nearly in half—while Process Lasso quietly eroded 0.01% lows and added +70% worst-frame latency despite identical average FPS.</p>
+        <div class="metrics">
+          <div class="metric"><strong>+14.9%</strong><span>0.01% low FPS (174 &rarr; 200)</span></div>
+          <div class="metric"><strong>5.77 vs 9.82 ms</strong><span>Clean affinity vs. Process Lasso</span></div>
+          <div class="metric"><strong>0 Daemons</strong><span>Fire-and-forget PowerShell launcher</span></div>
+        </div>
+      </a>
+
+      <a class="cs-card" href="./windows-bluetooth-hci/">
+        <div class="tags"><span class="tag">Windows SRE</span><span class="tag">HCI ETW</span><span class="tag">RF Diagnostics</span></div>
+        <h2>Diagnosing Windows Bluetooth on the Raw Radio Wire</h2>
+        <p>Skip reinstalling drivers: tapping bthport.sys HCI ETW packets and shared 5 GHz Wi-Fi RSSI exposed both single-slot JieLi chip hijacking by iOS and a -35 dB antenna drop in under 60 seconds.</p>
+        <div class="metrics">
+          <div class="metric"><strong>-35 dB Drop</strong><span>-31 &rarr; -66 dBm (3,162&times; weaker)</span></div>
+          <div class="metric"><strong>0 &rarr; 31 Devices</strong><span>Live RF restored on re-seat</span></div>
+          <div class="metric"><strong>&lt; 500 ms</strong><span>Direct MAC SSP pair via CLI</span></div>
+        </div>
+      </a>
+
+      <a class="cs-card" href="./pocket-remote-control/">
+        <div class="tags"><span class="tag">Remote Control</span><span class="tag">Tailscale</span><span class="tag">Cross-Platform</span></div>
+        <h2>Remote Controlling Windows, macOS &amp; Linux From Your Pocket ($0/mo)</h2>
+        <p>A private Tailscale Serve status dashboard paired with one-tap SSH shortcuts that start a stopped RustDesk service on demand, verify readiness, and hand off full desktop control from iOS or Android with zero subscriptions.</p>
+        <div class="metrics">
+          <div class="metric"><strong>$0 / mo</strong><span>No SaaS or remote subscriptions</span></div>
+          <div class="metric"><strong>Win / Mac / Linux</strong><span>Works across every desktop OS</span></div>
+          <div class="metric"><strong>iOS + Android</strong><span>Web dashboard + SSH wake bridge</span></div>
+        </div>
+      </a>
+    </div>
+
+    <div class="cta">
+      <div>
+        <h2>Need root-cause engineering instead of guesswork?</h2>
+        <p>Available for remote SRE, Windows/Linux automation, hardware debugging, and local-first AI architecture.</p>
+      </div>
+      <a class="cta-btn" href="mailto:joel.larsson@autom8ed.me">Get in Touch</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Evidence-first systems &amp; local AI engineering.</span>
+    <span><a href="/projects/">Project Showcase</a> &middot; <a href="https://github.com/usrname1git/GodBrain">GodBrain Repo</a></span>
+  </footer>
+</body>
+</html>

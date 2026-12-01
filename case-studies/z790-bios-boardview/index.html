@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Decrypting the ASUS Z790 Apex Encore 6,721-part boardview, disassembling AsusMeUpdate, and verifying a 1 mm FDO strap pad from a phone photo.">
+  <title>Z790 BIOS &amp; Boardview Forensics | Case Study | Autom8edIT</title>
+  <link rel="stylesheet" href="../case-studies.css">
+  <script src="../../assets/js/theme.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/case-studies/" aria-current="page">Case Studies</a>
+      <a href="/resume/">Resume</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <a class="back" href="../">&larr; Back to Case Studies</a>
+    <div class="tags" style="margin-top:18px"><span class="tag">Hardware</span><span class="tag">BIOS / CSME</span><span class="tag">Boardview</span></div>
+    <h1>Cracking an "Impossible" Z790 BIOS &amp; Matching an iPhone Photo to 6,721 PCB Parts</h1>
+    <p class="lead">Replacing forum guesswork with primary evidence: decrypting the exact ASUS ROG Maximus Z790 Apex Encore Rev 1.03X factory blueprint, disassembling UEFI modules, and confirming a 1 mm unlabeled FDO strap footprint.</p>
+
+    <div class="metrics">
+      <div class="metric"><strong>6,721 Parts</strong><span>Decrypted .fz factory CAD netlist</span></div>
+      <div class="metric"><strong>1.0 &times; 0.5 mm</strong><span>SR104 pad verified 1:1 from photo</span></div>
+      <div class="metric"><strong>6.5 mm Span</strong><span>Spaced probe pair on same net</span></div>
+    </div>
+
+    <figure class="proof">
+      <img src="../assets/z790-sr104-macro.webp" alt="Macro iPhone photo of Z790 Apex Encore PCB with red oval marking unpopulated 0402 footprint SR104">
+      <figcaption>Zoomed iPhone photo of an unlabeled 1.0 &times; 0.5 mm empty 0402 pad (red oval), independently verified 1:1 against the decrypted 6,721-part Rev 1.03X boardview as factory FDO pull-up footprint SR104.</figcaption>
+    </figure>
+
+    <h2>The Problem</h2>
+    <p>Modern Intel Z790 boards ship with Flash Descriptor master locks (<code>FLMSTR1</code>) that block host-side Intel FPT/CSME flashing, and BIOS FlashBack on the Apex Encore leaves the Flash Descriptor untouched. Online forums—and multiple AI models—confidently suggested dead-end "tricks": toggling a Nuvoton Super-I/O GPIO at runtime, or shorting an audio codec pin (<code>HDA_SDO</code>) on the Realtek chip.</p>
+
+    <h2>Debunking Myths With Primary Evidence</h2>
+    <ul>
+      <li><strong>Disassembly disproved the "SIO ME-unlock GPIO" claim:</strong> Byte-verified disassembly of <code>4D6FBCD9</code> (<code>AsusMeUpdate</code> @ <code>0x0C2B–0x0C76</code>) proved the Nuvoton SIO register write (<code>LDN 0x0B, CR 0xE6 |= 0x40</code>) paired with clearing <code>PM1_EN.PWRBTN_EN</code> is simply a <strong>power-button/reset lockout</strong> guarding the in-progress HECI update—not a flash unlock. FDO only latches at <code>PCH_PWROK</code> (cold boot).</li>
+      <li><strong>Audio codec pin claim disproved:</strong> The Apex Encore's ALC4080 is a <strong>USB 2.0</strong> audio codec—there is no Intel HDA bus or SDI pin wired to the codec at all.</li>
+    </ul>
+
+    <h2>Matching a Phone Photo to the Encrypted Factory Blueprint</h2>
+    <p>Once the public Rev 1.03X boardview (<code>60MB1FX0-MB0A01.fz</code>, 6,721 parts) was decrypted and independently parsed 1:1:</p>
+    <ol>
+      <li><strong>Exact FDO strap circuit traced:</strong> Z790 PCH ball <code>SU1.BF7</code> (<code>A_Z_SDOUT</code> / HDA_SDO FDO) routes to test dot <code>ST32</code> (~0.25 mm, invisible on phone zoom), unpopulated pull-up <code>SR104</code> (0402), unpopulated pull-down <code>SR105</code> (GND), and populated 0&Omega; bridge <code>SR98</code>.</li>
+      <li><strong>1:1 photo confirmation:</strong> Counting the exact populated vs. unpopulated pattern across the 10-footprint middle row (4 left: <code>SR238</code>, <code>SC480</code>, <code>SR98</code>, <code>SR105</code> &rarr; <code>SR104</code> &rarr; 5 populated right) anchored against the 3 bottom 0603 jumpers (<code>SR475</code>, <code>SR459</code>, <code>SR29</code>) confirmed the red oval dead-on <code>SR104</code>.</li>
+      <li><strong>Scanning all 6,721 parts for a safer probe pair:</strong> Bridging across a single 1 mm 0402 footprint risks slipping onto adjacent GND. Tracing the exact nets found raised, spacious alternatives on the identical copper rails:
+        <ul>
+          <li><strong>Side A (<code>A_Z_SDOUT</code>):</strong> Populated 0&Omega; jumper <code>SR98</code> (both raised end-caps are the same net, with empty pads to its left).</li>
+          <li><strong>Side B (<code>+VCCPGPPIR_3P3_1P8</code> = <code>+3VSB</code>):</strong> Populated 0603 jumpers <code>SR29</code> / <code>SR459</code> (~3 mm away, all 4 pads identical rail) or unpopulated <code>SR458 Pin 1</code> (6.5 mm away).</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="callout">
+      <strong>Verification status:</strong> Boardview net tracing, disassembly, photo-to-CAD match, and SPI header pinout are verified from primary artifacts. Live standby multimeter readback and cold-boot 1 k&Omega; FDO assertion (<code>HSFS.FDOPSS=0</code> via <code>FPTW64 -i</code>) remain explicitly marked as untested on live silicon until operator execution.
+    </div>
+
+    <div class="cta">
+      <div>
+        <h2>Stuck on a firmware, board, or low-level hardware mystery?</h2>
+        <p>Evidence-first debugging—disassembly, netlists, and hardware proofs instead of forum folklore.</p>
+      </div>
+      <a class="cta-btn" href="mailto:joel.larsson@autom8ed.me">Get in Touch</a>
+    </div>
+
+    <div class="more">
+      <a href="../cs2-core0-process-lasso/"><strong>Next: CS2 9800X3D CapFrameX Proof &rarr;</strong><small>Clean Core 0 exclusion vs. Process Lasso's +70% worst-frame spike.</small></a>
+      <a href="../shared-ai-memory/"><strong>Shared Local AI Memory &rarr;</strong><small>How this entire multi-day boardview investigation survived across models.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Case Study</span>
+    <span><a href="/projects/">Project Showcase</a></span>
+  </footer>
+</body>
+</html>
