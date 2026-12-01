@@ -14,6 +14,8 @@ healthcare, and research environments.
 
 **Sweden | Open to global remote and contract opportunities | Swedish and English**
 
+[Case Studies](./case-studies/) |
+[Projects](./projects/) |
 [View resume](./resume/) |
 [GitHub](https://github.com/autom8edIT) |
 [LinkedIn](https://www.linkedin.com/in/joel-larsson-562a3121) |
@@ -21,6 +23,20 @@ healthcare, and research environments.
 
 <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Flashbang mode</button>
 <script src="/assets/js/theme.js" defer></script>
+
+---
+
+## Featured Case Studies &amp; Visual Projects
+
+Real evidence, raw captures, and working tools — no slideware:
+
+- **[Shared Local AI Memory &amp; C++ Kernel](./case-studies/shared-ai-memory/)** — Local MongoDB vault (Golden Records, Discussion Board, Research Shelves) that turns a local 27B model into a stateful partner and lets any cloud/local AI hot-swap mid-project.
+- **[Z790 Apex Encore BIOS &amp; 6,721-Part Boardview](./case-studies/z790-bios-boardview/)** — Decrypting the factory `.fz` blueprint, disassembling UEFI modules, and matching a 1 mm phone photo to `SR104`.
+- **[CS2 9800X3D: Core 0 vs. Process Lasso](./case-studies/cs2-core0-process-lasso/)** — 9 CapFrameX captures proving clean Core 0 exclusion boosts 0.01% lows `+14.9%` while Process Lasso spiked worst-frame latency `+70%`.
+- **[Windows Bluetooth on the Raw HCI Wire](./case-studies/windows-bluetooth-hci/)** — Tapping `bthport.sys` ETW + `-35 dB` Wi-Fi RSSI diff to isolate JieLi slot contention and a loose antenna in 60 seconds.
+- **[Remote Controlling Any Computer From Your Pocket ($0/mo)](./case-studies/pocket-remote-control/)** — Tailscale Serve dashboard + one-tap SSH RustDesk wake for Windows, macOS, and Linux from iOS or Android.
+
+**[Browse All Case Studies &rarr;](./case-studies/)** &middot; **[Browse Visual Project Showcase &rarr;](./projects/)**
 
 ---
 

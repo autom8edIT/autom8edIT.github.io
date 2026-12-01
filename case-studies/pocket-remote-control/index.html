@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Remote control Windows, macOS, and Linux computers from iPhone, iPad, or Android with $0 subscriptions using Tailscale Serve, SSH, and RustDesk.">
+  <title>Remote Controlling Any Computer From Your Pocket | Case Study | Autom8edIT</title>
+  <link rel="stylesheet" href="../case-studies.css">
+  <script src="../../assets/js/theme.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/case-studies/" aria-current="page">Case Studies</a>
+      <a href="/resume/">Resume</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <a class="back" href="../">&larr; Back to Case Studies</a>
+    <div class="tags" style="margin-top:18px"><span class="tag">Remote Control</span><span class="tag">Tailscale</span><span class="tag">Cross-Platform</span></div>
+    <h1>Remote Controlling Windows, macOS &amp; Linux From Your Pocket ($0/mo)</h1>
+    <p class="lead">Full desktop control and live workstation telemetry from iPhone, iPad, or Android—with zero paid TeamViewer/AnyDesk subscriptions, zero public port forwarding, and zero always-on remote desktop bloat.</p>
+
+    <div class="metrics">
+      <div class="metric"><strong>$0 / mo</strong><span>Zero remote-access subscriptions</span></div>
+      <div class="metric"><strong>Win / Mac / Linux</strong><span>Works across every desktop OS</span></div>
+      <div class="metric"><strong>iOS + Android</strong><span>Mobile web dashboard + SSH wake</span></div>
+    </div>
+
+    <figure class="proof phone-frame">
+      <img src="../../projects/assets/remote-control/PHONEDASHBOARD.webp" alt="Phone Desk private mobile dashboard showing live GPU VRAM, RustDesk, Tailscale, SSH, and Speech/OCR status">
+      <figcaption>Read-only Phone Desk mobile dashboard over private Tailscale Serve—live VRAM, active model, Tailscale, SSH, and Speech/OCR readiness in one glance.</figcaption>
+    </figure>
+
+    <h2>The Problem</h2>
+    <p>Commercial remote-desktop apps either lock basic reliability behind recurring subscriptions, require leaving a heavy GUI service running 24/7 (eating background cycles during gaming), or expose attack surface to the public internet.</p>
+
+    <h2>The Split Architecture: Passive Glance + On-Demand Wake</h2>
+    <p>Instead of one bloated app, the pocket workflow splits cleanly into two zero-cost pieces over your private Tailscale tailnet:</p>
+    <ol>
+      <li><strong>Private Mobile Status Dashboard (Read-Only):</strong> A lightweight mobile web page served privately over <code>Tailscale Serve</code> (identity-verified by the native C++ listener on loopback <code>:8085</code>—never exposed to the public internet). Refreshing checks actual service readiness without starting models or touching state.</li>
+      <li><strong>One-Tap On-Demand Wake Shortcut (iOS Shortcuts / Android Termux &amp; SSH):</strong> When RustDesk is stopped (e.g., after a gaming session), tapping one shortcut sends an authenticated SSH command over Tailscale to start the RustDesk service, verifies the actual backend listener is ready, and hands straight off to the RustDesk mobile client for full desktop control.</li>
+    </ol>
+
+    <figure class="proof">
+      <img src="../../projects/assets/remote-control/IOSWORKFLOW.webp" alt="Pocket remote control workflow diagram showing SSH wake over Tailscale, backend verification, and RustDesk handoff">
+      <figcaption>One-tap wake workflow: SSH over Tailscale starts the stopped service, verifies readiness before connecting, and opens full remote desktop.</figcaption>
+    </figure>
+
+    <h2>Why It Works Everywhere</h2>
+    <ul>
+      <li><strong>Any host OS:</strong> The same Tailscale + SSH + RustDesk pattern controls Windows, macOS, and Linux boxes cleanly.</li>
+      <li><strong>Any pocket device:</strong> The status dashboard is a responsive mobile web view that works identically on iOS Safari and Android Chrome (Android emulator screenshots &amp; demo clips coming next).</li>
+      <li><strong>Fail-closed by design:</strong> No Tailscale Funnel, no unauthenticated loopback spoofing, and respects active gaming holds (CS2 pause).</li>
+    </ul>
+
+    <div class="cta">
+      <div>
+        <h2>Want zero-subscription private remote access across your machines?</h2>
+        <p>Clean Tailscale, SSH, and self-hosted infrastructure built to stay boringly reliable.</p>
+      </div>
+      <a class="cta-btn" href="mailto:joel.larsson@autom8ed.me">Get in Touch</a>
+    </div>
+
+    <div class="more">
+      <a href="../shared-ai-memory/"><strong>Back to: Shared Local AI Memory &rarr;</strong><small>Local MongoDB vault + C++ kernel powering multi-model workflows.</small></a>
+      <a href="/projects/"><strong>Explore All Projects &rarr;</strong><small>Screenshots of Command Center, Workspace, Reclaim11, MFA Vault &amp; more.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Case Study</span>
+    <span><a href="https://github.com/usrname1git/GodBrain/blob/main/docs/phone-control.md">Setup Guide (phone-control.md)</a></span>
+  </footer>
+</body>
+</html>
