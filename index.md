@@ -35,6 +35,7 @@ Real evidence, raw captures, and working tools — no slideware:
 - **[CS2 9800X3D: Core 0 vs. Process Lasso](./case-studies/cs2-core0-process-lasso/)** — 9 CapFrameX captures proving clean Core 0 exclusion boosts 0.01% lows `+14.9%` while Process Lasso spiked worst-frame latency `+70%`.
 - **[Windows Bluetooth on the Raw HCI Wire](./case-studies/windows-bluetooth-hci/)** — Tapping `bthport.sys` ETW + `-35 dB` Wi-Fi RSSI diff to isolate JieLi slot contention and a loose antenna in 60 seconds.
 - **[Remote Controlling Any Computer From Your Pocket ($0/mo)](./case-studies/pocket-remote-control/)** — Tailscale Serve dashboard + one-tap SSH RustDesk wake for Windows, macOS, and Linux from iOS or Android.
+- **[De-Bloating Stock Brave via Native Policy](./case-studies/brave-policy-lockdown/)** — 23 curated official `brave.admx` registry keys that strip Web3/Wallet, Rewards, Leo AI, VPN, News, Talk, Tor, and telemetry on Windows Home or Pro without forking the browser.
 
 **[Browse All Case Studies &rarr;](./case-studies/)** &middot; **[Browse Visual Project Showcase &rarr;](./projects/)**
 

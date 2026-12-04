@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Turning stock Brave into a clean, bloat-free browser using 23 official Brave Group Policy registry keys on Windows Home or Pro—zero forks, zero patched binaries.">
+  <title>De-Bloating Stock Brave via Native Policy | Case Study | Autom8edIT</title>
+  <link rel="stylesheet" href="../case-studies.css">
+  <script src="../../assets/js/theme.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/case-studies/" aria-current="page">Case Studies</a>
+      <a href="/resume/">Resume</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <a class="back" href="../">&larr; Back to Case Studies</a>
+    <div class="tags" style="margin-top:18px"><span class="tag">Windows GPO</span><span class="tag">Brave</span><span class="tag">Endpoint Hardening</span></div>
+    <h1>De-Bloating Stock Brave Into an Origin-Clean Browser via Native Policy</h1>
+    <p class="lead">Stock Brave ships with strong built-in Shields—buried under Web3 Wallet, Rewards, Leo AI, VPN, Talk, News, Playlist, Tor, and telemetry surfaces. Instead of maintaining a forked browser or clicking through 40 Settings toggles on every machine, 23 curated official ADMX registry keys strip the bloat cleanly while keeping upstream auto-updates intact.</p>
+
+    <div class="metrics">
+      <div class="metric"><strong>23 GPO Keys</strong><span>Curated from official brave.admx</span></div>
+      <div class="metric"><strong>0 Forks</strong><span>Stock brave.com binary + updates</span></div>
+      <div class="metric"><strong>Win Home OK</strong><span>HKCU always, HKLM if elevated</span></div>
+    </div>
+
+    <figure class="proof">
+      <img src="../assets/brave-policy-clean.webp" alt="Policy-hardened stock Brave showing clean Settings sidebar without Rewards, Web3, Leo AI, VPN, Talk, or News alongside a clean New Tab page">
+      <figcaption>Result on stock Brave: Settings sidebar stripped down to core browser controls (no Rewards, Wallet/Web3, Leo, VPN, Talk, News, or Tor) and a clean New Tab keeping only Shields stats, bookmarks, Speedreader, Wayback Machine prompt, Sync, and Extensions.</figcaption>
+    </figure>
+
+    <h2>The Problem With Both Defaults and Forks</h2>
+    <p>Out of the box, a fresh Brave install mixes a solid Chromium/Shields core with crypto wallets, Rewards prompts, AI chat sidebars, VPN upsells, news feeds, and P3A telemetry. On the other hand, third-party "de-bloated browser forks" lag behind Chromium security patches and force you to trust an unofficial build pipeline.</p>
+    <p>Brave already publishes official enterprise Group Policy templates (<code>policy_templates.zip</code>, pinned to <code>152.1.96.35</code> in <code>SOURCE.txt</code>). Importing their full sample <code>examples/brave.reg</code> blindly is a trap because it sets example values across every policy—so the clean answer is a minimal, auditable subset verified directly in <code>brave://policy</code>.</p>
+
+    <h2>Default Brave vs. Policy-Locked Stock Brave</h2>
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Surface</th>
+            <th>Default Brave Install</th>
+            <th>Reclaim11 Policy Lockdown</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Web3 / Crypto &amp; Monetization</strong></td>
+            <td>Brave Rewards, Brave Wallet, Sponsored NTP items exposed in toolbar &amp; Settings</td>
+            <td><code>BraveRewardsDisabled=1</code>, <code>BraveWalletDisabled=1</code> &mdash; removed from UI and Settings</td>
+          </tr>
+          <tr>
+            <td><strong>AI, VPN, News, Talk &amp; Extras</strong></td>
+            <td>Leo AI chat, Brave VPN, Brave Talk, Brave News, Playlist, Tor, Home button</td>
+            <td>All disabled via policy (<code>BraveAIChatEnabled=0</code>, <code>BraveVPNDisabled=1</code>, <code>BraveNewsDisabled=1</code>, <code>BraveTalkDisabled=1</code>, <code>BravePlaylistEnabled=0</code>, <code>TorDisabled=1</code>, <code>ShowHomeButton=0</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>Telemetry &amp; Diagnostics</strong></td>
+            <td>P3A, Web Discovery, Stats Ping, Safe Browsing surveys/extended reporting</td>
+            <td>All off via policy (<code>BraveP3AEnabled=0</code>, <code>BraveWebDiscoveryEnabled=0</code>, <code>BraveStatsPingEnabled=0</code>, <code>MetricsReportingEnabled=0</code>, <code>UrlKeyedAnonymizedDataCollectionEnabled=0</code>, <code>SafeBrowsingExtendedReportingEnabled=0</code>, <code>SafeBrowsingSurveysEnabled=0</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>Shields Defaults</strong></td>
+            <td>Manual per-profile UI tuning across machines</td>
+            <td>7 GPO defaults: Adblock on, Standard HTTPS upgrade, JS allowed, Standard V2 fingerprinting protection, 3P cookies blocked, 1P cookies &amp; storage kept</td>
+          </tr>
+          <tr>
+            <td><strong>Useful Features Kept</strong></td>
+            <td>Mixed into cluttered UI</td>
+            <td>Shields, Speedreader, Wayback Machine 404 prompt, Sync, Containers, Extensions, Safe Browsing, and normal upstream updates</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How It Works (Including Windows Home Without gpedit)</h2>
+    <p>Windows Home does not ship <code>gpedit.msc</code>, which leads many guides to claim Group Policy doesn't apply. Chromium and Brave still read policy directly from <code>SOFTWARE\Policies\BraveSoftware\Brave</code>.</p>
+    <ul>
+      <li><strong>Deterministic registry pack (<code>lockdown.reg</code>):</strong> Parses directly from official <code>brave.admx</code>—not a brittle UI click-tour and not a modified <code>Local State</code> hack for the base lockdown.</li>
+      <li><strong>User &amp; machine scope:</strong> <code>Apply-BravePolicy.ps1</code> always writes <code>HKCU</code> (works non-elevated on Windows Home) and writes <code>HKLM</code> automatically when elevated for machine-wide enforcement.</li>
+      <li><strong>GUI or headless CLI:</strong> Ships a dark-mode WPF picker for one-click apply plus <code>-LockdownOnly</code> / <code>-Headless</code> CLI switches for scripted machine builds.</li>
+    </ul>
+
+    <pre class="codeblock"><code># Friend-safe default (keeps Safe Browsing and download warnings ON)
+pwsh -STA -NoProfile -ExecutionPolicy Bypass -File Apply-BravePolicy.ps1 -LockdownOnly
+
+# Verify live enforcement inside Brave
+brave://policy</code></pre>
+
+    <h2>Friend-Safe Default vs. Power-User Opt-In</h2>
+    <p>Safe Browsing and Chromium download warnings stay enabled in the default pack so the script is safe to hand to non-technical friends and family. Power users who explicitly opt in (GUI warning checkbox or <code>-AllowDangerousDownloads</code>) additionally apply <code>allow-dangerous-downloads.reg</code> (<code>DownloadRestrictions=0</code>, <code>DisableSafeBrowsingProceedAnyway=0</code>), back up <code>Local State</code> to <code>*.reclaim11.bak</code>, and append <code>brave-override-download-danger-level@1</code>—still without turning off Safe Browsing.</p>
+
+    <div class="callout">
+      <strong>Scope note:</strong> Three minor Shields UI preferences (icon badge count, "store contact for reports", and element-blocking in private windows) are not exposed in <code>brave.admx</code> and intentionally stay at Brave's UI defaults rather than patching profile binaries.
+    </div>
+
+    <div class="cta">
+      <div>
+        <h2>Want repeatable, auditable Windows endpoint hardening?</h2>
+        <p>Policy-driven builds, zero unofficial forks, and clean verification recipes.</p>
+      </div>
+      <a class="cta-btn" href="mailto:joel.larsson@autom8ed.me">Get in Touch</a>
+    </div>
+
+    <div class="more">
+      <a href="../shared-ai-memory/"><strong>Back to: Shared Local AI Memory &rarr;</strong><small>Local MongoDB vault + C++ kernel powering multi-model workflows.</small></a>
+      <a href="/projects/"><strong>Explore All Projects &rarr;</strong><small>Screenshots of Command Center, Workspace, Reclaim11, MFA Vault &amp; more.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Case Study</span>
+    <span><a href="https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/reclaim11/brave-policy/README.md">View Brave Policy Pack (README.md)</a></span>
+  </footer>
+</body>
+</html>
