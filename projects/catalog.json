@@ -1,200 +1,209 @@
 {
-  "schema_version": 1,
   "projects": [
     {
-      "id": "shared-memory",
-      "title": "Shared AI Memory & Shelves",
-      "description": "A local MongoDB brain shared across every AI model and shell. Verified Golden Records, an ongoing Discussion board, and structured Research shelves turn a local 27B terminal model (aai) into a stateful partner and let you hot-swap Gemini, Claude, GPT, or local Qwen mid-project without losing context.",
-      "url": "https://github.com/usrname1git/GodBrain",
-      "source_url": "https://github.com/usrname1git/GodBrain",
       "cover": "SHAREDMEMORY",
+      "description": "A local MongoDB brain shared across every AI model and shell. Verified Golden Records, an ongoing Discussion board, and structured Research shelves turn a local 27B terminal model (aai) into a stateful partner and let you hot-swap Gemini, Claude, GPT, or local Qwen mid-project without losing context.",
+      "id": "shared-memory",
       "images": [
         {
-          "id": "SHAREDMEMORY",
+          "capture_kind": "source-workflow-illustration",
           "description": "Local MongoDB multi-model memory architecture: Verified Manual, Discussion Board, and Research Shelves fronted by the native C++ kernel.",
-          "capture_kind": "source-workflow-illustration",
-          "path": "assets/shared-memory/SHAREDMEMORY.webp",
-          "width": 1440,
           "height": 860,
-          "sha256": "fdf1c2cfd9fa4b2f25d99b34cdbe99caed690e141f5022a5585e2f0389b1e173"
+          "id": "SHAREDMEMORY",
+          "path": "assets/shared-memory/SHAREDMEMORY.webp",
+          "sha256": "fdf1c2cfd9fa4b2f25d99b34cdbe99caed690e141f5022a5585e2f0389b1e173",
+          "width": 1440
         }
-      ]
+      ],
+      "source_url": "https://github.com/usrname1git/GodBrain",
+      "title": "Shared AI Memory & Shelves",
+      "url": "https://github.com/usrname1git/GodBrain"
     },
     {
-      "id": "remote-control",
-      "title": "Remote Controlling Your Computers",
-      "description": "Control Windows, macOS, or Linux workstations from iPhone, iPad, or Android with $0 in subscriptions. A private Tailscale Serve mobile dashboard shows live GPU/service readiness, while one-tap SSH shortcuts wake a stopped RustDesk service on demand and hand straight off to full remote desktop.",
-      "url": "https://github.com/usrname1git/GodBrain/blob/main/docs/phone-control.md",
-      "source_url": "https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/frontend/phone.html",
       "cover": "PHONEDASHBOARD",
+      "description": "Control Windows, macOS, or Linux workstations from iPhone, iPad, or Android with $0 in subscriptions. A private Tailscale Serve mobile dashboard shows live GPU/service readiness, while one-tap SSH shortcuts wake a stopped RustDesk service on demand and hand straight off to full remote desktop.",
+      "id": "remote-control",
       "images": [
         {
-          "id": "PHONEDASHBOARD",
+          "capture_kind": "live-sanitized-source-ui",
           "description": "Private mobile dashboard over Tailscale Serve showing live VRAM, active model, Tailscale, SSH, and Speech/OCR status.",
-          "capture_kind": "live-sanitized-source-ui",
+          "height": 1614,
+          "id": "PHONEDASHBOARD",
           "path": "assets/remote-control/PHONEDASHBOARD.webp",
-          "width": 390,
-          "height": 1378,
-          "sha256": "48a8573556b09cb7760931eba57d56a580dea5d8db918b1beba8b1fe1a285f0d"
+          "sha256": "5a7ca55898b3551ad5fbe0d9164a4ab18c5f1eff4d3088bb54deda44ab6edf20",
+          "width": 390
         },
         {
-          "id": "IOSWORKFLOW",
+          "capture_kind": "source-workflow-illustration",
           "description": "One-tap wake flow: authenticated SSH over Tailscale starts the stopped remote-desktop service, verifies readiness, and opens full control.",
-          "capture_kind": "source-workflow-illustration",
-          "path": "assets/remote-control/IOSWORKFLOW.webp",
-          "width": 1440,
           "height": 1000,
-          "sha256": "50adfb13aed5d782b5e286a1ce4d540ba9c19a6cae663660e88c48bd69f7b559"
+          "id": "IOSWORKFLOW",
+          "path": "assets/remote-control/IOSWORKFLOW.webp",
+          "sha256": "50adfb13aed5d782b5e286a1ce4d540ba9c19a6cae663660e88c48bd69f7b559",
+          "width": 1440
         }
-      ]
+      ],
+      "source_url": "https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/frontend/phone.html",
+      "title": "Remote Controlling Your Computers",
+      "url": "https://github.com/usrname1git/GodBrain/blob/main/docs/phone-control.md"
     },
     {
-      "id": "command-center",
-      "title": "Command Center",
-      "description": "Native Windows tray interface unifying local AI model control, CPU OCR & voice services, multi-monitor hardware DDC controls (Dell + Samsung), saved display layouts with hotkeys, AirPlay, and one-click gaming pause.",
-      "url": "https://github.com/usrname1git/GodBrain",
-      "source_url": "https://github.com/usrname1git/GodBrain",
       "cover": "CMDSTATUS",
+      "description": "Native Windows tray interface unifying local AI model control, CPU OCR & voice services, multi-monitor hardware DDC controls (Dell + Samsung), saved display layouts with hotkeys, AirPlay, and one-click gaming pause.",
+      "id": "command-center",
       "images": [
         {
-          "id": "CMDSTATUS",
+          "capture_kind": "live-sanitized-ui",
           "description": "Live status overview for local AI models, core services, remote access, and one-click CS2 pause.",
-          "capture_kind": "live-sanitized-ui",
+          "height": 779,
+          "id": "CMDSTATUS",
           "path": "assets/command-center/CMDSTATUS.webp",
-          "width": 676,
-          "height": 779,
-          "sha256": "b7d535ef3f94080f38783990f53fd22835191efd53cbc220760da5abe6ce737c"
+          "sha256": "4b1768ddd575c9dc33690f54618f28350122bf71565efcafcaaa8d19ba68627c",
+          "width": 676
         },
         {
-          "id": "CMDMODELS",
-          "description": "Local model selection, context budget, and per-request reasoning controls.",
           "capture_kind": "live-sanitized-ui",
+          "description": "Dynamic EXL3 model catalog, context & KV precision, auto-detected MTP draft window, and per-request reasoning controls.",
+          "height": 779,
+          "id": "CMDMODELS",
           "path": "assets/command-center/CMDMODELS.webp",
-          "width": 676,
-          "height": 779,
-          "sha256": "ef7946d5295b98129e564cf1963eb900d72f37ba44ae7a892223374feec2a666"
+          "sha256": "c4da98745395fdec3d0e1b80df934dec0201c42e373ab6d14d4e2d27f8e58e0c",
+          "width": 676
         },
         {
-          "id": "CMDASK",
+          "capture_kind": "sanitized-source-ui",
           "description": "Local Research & Ask panel with read-only file attachments and built-in CPU OCR.",
-          "capture_kind": "sanitized-source-ui",
+          "height": 779,
+          "id": "CMDASK",
           "path": "assets/command-center/CMDASK.webp",
-          "width": 676,
-          "height": 779,
-          "sha256": "df900b2060a2df523d10e8584173abb336455cb16c3799d2c2e772d95194899f"
+          "sha256": "df900b2060a2df523d10e8584173abb336455cb16c3799d2c2e772d95194899f",
+          "width": 676
         },
         {
+          "capture_kind": "sanitized-source-ui",
+          "description": "Native hardware DDC monitor controls for Dell S2522HG — brightness, contrast, presets, and F9 Dark Stabilizer without vendor bloat.",
+          "height": 779,
           "id": "MONITORCONTROLS",
-          "description": "Native hardware DDC monitor controls (Dell S2522HG & Samsung C32F391) — brightness, contrast, presets, and Dark Stabilizer without vendor bloat.",
-          "capture_kind": "sanitized-source-ui",
           "path": "assets/command-center/MONITORCONTROLS.webp",
-          "width": 676,
-          "height": 779,
-          "sha256": "da3c2bfbb798e8b9459b1e5ac96ebbb49c637ffeb2c9e53a6dd668b630ceb523"
+          "sha256": "c492c35f60f36d1c365598ff8351741831e91902a32b122205b5cc4e1b8429b1",
+          "width": 676
         },
         {
+          "capture_kind": "sanitized-source-ui",
+          "description": "Native hardware DDC/CI controls for Samsung C32F391 — EDID-identified brightness, contrast, volume, and RGB gain with verified readback.",
+          "height": 779,
+          "id": "SAMSUNGCONTROLS",
+          "path": "assets/command-center/SAMSUNGCONTROLS.webp",
+          "sha256": "3db0dc663d23d6c03eda57a0094b00450540886c6aa4cdb490d0ae1c4a410e64",
+          "width": 676
+        },
+        {
+          "capture_kind": "sanitized-source-ui",
+          "description": "Instant multi-monitor layout profiles with Save, Apply, preview, hotkey switching, and automatic rollback recovery.",
+          "height": 779,
           "id": "DISPLAYLAYOUTS",
-          "description": "Instant multi-monitor layout profiles with capture, preview, hotkey switching, and automatic rollback recovery.",
-          "capture_kind": "sanitized-source-ui",
           "path": "assets/command-center/DISPLAYLAYOUTS.webp",
-          "width": 676,
-          "height": 779,
-          "sha256": "c4efe098b3b400c0c8cc48b0bec422df73d0d97130f38ecae8e0aa5898453131"
+          "sha256": "3134ce4d9d82293a24eda96af388188ca53658037739679f077bb4b0758e7f0e",
+          "width": 676
         }
-      ]
-    },
-    {
-      "id": "workspace",
-      "title": "GodBrain Workspace",
-      "description": "Visual knowledge workspace over the local MongoDB vault: seven shelves, an interactive mind map, source-bound record reader, and a local assistant built for real systems troubleshooting.",
-      "url": "https://github.com/usrname1git/GodBrain",
+      ],
       "source_url": "https://github.com/usrname1git/GodBrain",
+      "title": "Command Center",
+      "url": "https://github.com/usrname1git/GodBrain"
+    },
+    {
       "cover": "WORKSPACEMAP",
+      "description": "Visual knowledge workspace over the local MongoDB vault: seven shelves, an interactive mind map, source-bound record reader, and a local assistant built for real systems troubleshooting.",
+      "id": "workspace",
       "images": [
         {
-          "id": "WORKSPACEMAP",
+          "capture_kind": "live-sanitized-source-ui",
           "description": "Interactive mind map over verified operational knowledge records.",
-          "capture_kind": "live-sanitized-source-ui",
-          "path": "assets/workspace/WORKSPACEMAP.webp",
-          "width": 1440,
           "height": 1118,
-          "sha256": "0530b79f4c697e010fa5f738fb5fcba0afc3c25d1ea743070e2bdc85d1e305b5"
+          "id": "WORKSPACEMAP",
+          "path": "assets/workspace/WORKSPACEMAP.webp",
+          "sha256": "0530b79f4c697e010fa5f738fb5fcba0afc3c25d1ea743070e2bdc85d1e305b5",
+          "width": 1440
         },
         {
-          "id": "WORKSPACEENV",
+          "capture_kind": "live-sanitized-source-ui",
           "description": "Bounded environment map showing local hardware, services, and active bridges.",
-          "capture_kind": "live-sanitized-source-ui",
-          "path": "assets/workspace/WORKSPACEENV.webp",
-          "width": 1440,
           "height": 1136,
-          "sha256": "69ab708ce43a276deb7c8c05dbd54ec98f9aaa186641ff12ba0b157ef4a31431"
+          "id": "WORKSPACEENV",
+          "path": "assets/workspace/WORKSPACEENV.webp",
+          "sha256": "69ab708ce43a276deb7c8c05dbd54ec98f9aaa186641ff12ba0b157ef4a31431",
+          "width": 1440
         },
         {
-          "id": "WORKSPACEEVAL",
-          "description": "Model Evaluations shelf tracking side-by-side local vs. cloud model verdicts separately from verified facts.",
           "capture_kind": "live-sanitized-source-ui",
-          "path": "assets/workspace/WORKSPACEEVAL.webp",
-          "width": 1440,
+          "description": "Model Evaluations shelf tracking side-by-side local vs. cloud model verdicts separately from verified facts.",
           "height": 1149,
-          "sha256": "0c19aa8cfae12b453102fa514f1b6c3f9f36d5af2d395e681b3018c9e989718d"
+          "id": "WORKSPACEEVAL",
+          "path": "assets/workspace/WORKSPACEEVAL.webp",
+          "sha256": "0c19aa8cfae12b453102fa514f1b6c3f9f36d5af2d395e681b3018c9e989718d",
+          "width": 1440
         }
-      ]
+      ],
+      "source_url": "https://github.com/usrname1git/GodBrain",
+      "title": "GodBrain Workspace",
+      "url": "https://github.com/usrname1git/GodBrain"
     },
     {
-      "id": "clipshare",
-      "title": "ClipShare",
-      "description": "Turn any local image, video, or audio clip into a browser-ready share link in one step: native Windows intake, CPU FFmpeg optimization, SHA-256-bound publishing, and instant link revocation.",
-      "url": "https://github.com/usrname1git/GodBrain/blob/main/docs/Task1111.md#clipshare-case-study",
-      "source_url": "https://github.com/usrname1git/GodBrain/blob/51dd1d3d59b12782562b4c27a9df57f09ca853bc/godbrain_core/showcase/clipshare-workflow.html",
       "cover": "CLIPSHAREFLOW",
+      "description": "Turn any local image, video, or audio clip into a browser-ready share link in one step: native Windows intake, CPU FFmpeg optimization, SHA-256-bound publishing, and instant link revocation.",
+      "id": "clipshare",
       "images": [
         {
-          "id": "CLIPSHAREFLOW",
-          "description": "End-to-end ClipShare pipeline: atomic inbox intake, verified CPU transcode, and revocable read-only share link.",
           "capture_kind": "source-workflow-illustration",
-          "path": "assets/clipshare/CLIPSHAREFLOW.webp",
-          "width": 1440,
+          "description": "End-to-end ClipShare pipeline: atomic inbox intake, verified CPU transcode, and revocable read-only share link.",
           "height": 1043,
-          "sha256": "cf22bf7c6fe22e5a03b007b2fde71cd8727d1aee5d7d0931e7e68acf6135e138"
+          "id": "CLIPSHAREFLOW",
+          "path": "assets/clipshare/CLIPSHAREFLOW.webp",
+          "sha256": "cf22bf7c6fe22e5a03b007b2fde71cd8727d1aee5d7d0931e7e68acf6135e138",
+          "width": 1440
         }
-      ]
+      ],
+      "source_url": "https://github.com/usrname1git/GodBrain/blob/51dd1d3d59b12782562b4c27a9df57f09ca853bc/godbrain_core/showcase/clipshare-workflow.html",
+      "title": "ClipShare",
+      "url": "https://github.com/usrname1git/GodBrain/blob/main/docs/Task1111.md#clipshare-case-study"
     },
     {
-      "id": "reclaim11",
-      "title": "Reclaim11",
-      "description": "Standalone Windows 11 maintenance and debloat kit with separate beginner and power-user entry points, preflight safety gates, and explicit recovery paths.",
-      "url": "https://github.com/usrname1git/GodBrain/tree/main/godbrain_core/reclaim11",
-      "source_url": "https://github.com/usrname1git/GodBrain/tree/main/godbrain_core/reclaim11",
       "cover": "RECLAIM11_DOOR",
+      "description": "Standalone Windows 11 maintenance and debloat kit with separate beginner and power-user entry points, preflight safety gates, and explicit recovery paths.",
+      "id": "reclaim11",
       "images": [
         {
-          "id": "RECLAIM11_DOOR",
+          "capture_kind": "sanitized-source-ui",
           "description": "Clean launcher separating guided beginner mode from full power-user controls.",
-          "capture_kind": "sanitized-source-ui",
+          "height": 760,
+          "id": "RECLAIM11_DOOR",
           "path": "assets/reclaim11/RECLAIM11_DOOR.webp",
-          "width": 1000,
-          "height": 760,
-          "sha256": "97faf98a43c36df61feb138bfd6f3ded9d95b0a7ff47d0f29678e2b3e423a034"
+          "sha256": "97faf98a43c36df61feb138bfd6f3ded9d95b0a7ff47d0f29678e2b3e423a034",
+          "width": 1000
         },
         {
-          "id": "RECLAIM11_PRO",
+          "capture_kind": "sanitized-source-ui",
           "description": "Power-user interface with granular toggles, policy backups, and verification gates.",
-          "capture_kind": "sanitized-source-ui",
-          "path": "assets/reclaim11/RECLAIM11_PRO.webp",
-          "width": 1000,
           "height": 760,
-          "sha256": "899cf94a677d990fbec7ee5c9042b0cd7b00fea98b11c05a39f65fd8c757cd67"
+          "id": "RECLAIM11_PRO",
+          "path": "assets/reclaim11/RECLAIM11_PRO.webp",
+          "sha256": "899cf94a677d990fbec7ee5c9042b0cd7b00fea98b11c05a39f65fd8c757cd67",
+          "width": 1000
         },
         {
-          "id": "RECLAIM11_BEGINNER",
-          "description": "Guided beginner view with safe presets and zero footguns.",
           "capture_kind": "sanitized-source-ui",
-          "path": "assets/reclaim11/RECLAIM11_BEGINNER.webp",
-          "width": 1000,
+          "description": "Guided beginner view with safe presets and zero footguns.",
           "height": 760,
-          "sha256": "0a271a7a9f8f9361dd2703ea05f50e78d7608e7357f4ae4a5c8181eceace0c02"
+          "id": "RECLAIM11_BEGINNER",
+          "path": "assets/reclaim11/RECLAIM11_BEGINNER.webp",
+          "sha256": "0a271a7a9f8f9361dd2703ea05f50e78d7608e7357f4ae4a5c8181eceace0c02",
+          "width": 1000
         }
-      ]
+      ],
+      "source_url": "https://github.com/usrname1git/GodBrain/tree/main/godbrain_core/reclaim11",
+      "title": "Reclaim11",
+      "url": "https://github.com/usrname1git/GodBrain/tree/main/godbrain_core/reclaim11"
     }
-  ]
+  ],
+  "schema_version": 1
 }
