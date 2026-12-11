@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Autom8ed Vault: local-first Chrome/Brave TOTP 2FA authenticator with AES-GCM 256-bit encryption, multi-workspace profiles, Google Authenticator import, and 1-click auto-injection.">
+  <title>Autom8ed Vault — Local-First TOTP 2FA Manager | Autom8edIT</title>
+  <link rel="stylesheet" href="/case-studies/case-studies.css">
+  <script src="/assets/js/theme.js" defer></script>
+  <style>
+    .mfa-hero { display: flex; align-items: center; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
+    .mfa-hero img { width: 72px; height: 72px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 28px; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      text-decoration: none; font-weight: 600; font-size: 14px;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .perm-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+    .perm-table th, .perm-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    .perm-table th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/case-studies/">Case Studies</a>
+      <a href="/mfa/" aria-current="page">Autom8ed Vault</a>
+      <a href="/resume/">Resume</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <div class="tags"><span class="tag">Chrome &amp; Brave</span><span class="tag">AES-GCM 256-bit</span><span class="tag">100% Local</span><span class="tag">Open Source</span></div>
+
+    <div class="mfa-hero">
+      <img src="./assets/icon128.png" alt="Autom8ed Vault icon">
+      <div>
+        <h1 style="margin:0 0 6px;">Autom8ed Vault: Secure TOTP Manager</h1>
+        <p class="lead" style="margin:0;">Stop reaching for your phone every time a login asks for a 6-digit MFA code. Fast, encrypted, zero-cloud TOTP authentication right in your browser.</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a class="cta-btn" href="https://github.com/autom8edIT/Chrome-MFA-extension/releases">Download / GitHub Releases</a>
+      <a class="btn-secondary" href="https://github.com/autom8edIT/Chrome-MFA-extension">View Source Code</a>
+      <a class="btn-secondary" href="/mfa/privacy/">Privacy Policy</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><strong>AES-GCM 256</strong><span>Encrypted at rest with PBKDF2 master key</span></div>
+      <div class="metric"><strong>0 Cloud / 0 Telemetry</strong><span>Secrets never leave your device</span></div>
+      <div class="metric"><strong>Ctrl+Shift+L</strong><span>1-click or hotkey TOTP auto-fill</span></div>
+    </div>
+
+    <h2>Why It Exists</h2>
+    <p>Picking up your phone, unlocking it, opening an authenticator app, reading 6 digits, and typing them into your browser dozens of times a day breaks focus and creates endless unnecessary friction.</p>
+    <p>Autom8ed Vault keeps your TOTP secrets encrypted locally inside Chrome, Brave, or Edge—independent of whether your phone is nearby or charged—with encrypted bulk export/import so you set accounts up once and carry them cleanly to any workstation.</p>
+
+    <h2>Core Features</h2>
+    <ul>
+      <li><strong>3 Instant Import Formats:</strong> Paste raw <code>Base32</code> secrets, standard <code>otpauth://totp/...</code> URIs, or bulk <strong>Google Authenticator</strong> <code>otpauth-migration://offline?data=...</code> exports.</li>
+      <li><strong>Multi-Workspace Profiles:</strong> Keep separate vaults for personal accounts, work, or individual consulting clients without mixing secrets.</li>
+      <li><strong>On-Demand Auto-Injection:</strong> Fill OTP fields with one click or <code>Ctrl+Shift+L</code> (<code>Cmd+Shift+L</code> on macOS), or copy to clipboard for desktop/terminal logins. Auto-injection only runs on sites you explicitly authorize.</li>
+      <li><strong>Zero-Knowledge Local Security:</strong> Master password derives a local key via PBKDF2; vault contents stay AES-GCM 256-bit encrypted in <code>chrome.storage.local</code>, and session unlock state clears automatically when the browser closes.</li>
+    </ul>
+
+    <h2>Minimal Permissions (Zero Browsing History Access)</h2>
+    <p>Autom8ed Vault requests only the smallest Manifest V3 permission set needed for local TOTP management—no background network calls and no <code>tabs</code> browsing-history permission:</p>
+
+    <table class="perm-table">
+      <thead>
+        <tr><th>Permission</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>storage</code></td><td>Stores your AES-GCM encrypted vault locally on your device.</td></tr>
+        <tr><td><code>activeTab</code></td><td>Temporary access to the current tab only after you click the extension.</td></tr>
+        <tr><td><code>scripting</code></td><td>Injects the 6-digit TOTP code into OTP inputs on sites you approve.</td></tr>
+        <tr><td><code>clipboardWrite</code></td><td>Copies a generated code when you click Copy instead of auto-filling.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="cta">
+      <div>
+        <h2>Open-source, auditable, and zero subscriptions</h2>
+        <p>Inspect every line of code, build from source, or install straight from GitHub Releases and the Chrome Web Store.</p>
+      </div>
+      <a class="cta-btn" href="https://github.com/autom8edIT/Chrome-MFA-extension">Open Repository</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Autom8ed Vault</span>
+    <span><a href="/mfa/privacy/">Privacy Policy</a> &middot; <a href="mailto:autom8edit@gmail.com">Support</a></span>
+  </footer>
+</body>
+</html>
