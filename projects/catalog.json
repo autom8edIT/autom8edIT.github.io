@@ -58,7 +58,7 @@
           "height": 779,
           "id": "CMDSTATUS",
           "path": "assets/command-center/CMDSTATUS.webp",
-          "sha256": "4b1768ddd575c9dc33690f54618f28350122bf71565efcafcaaa8d19ba68627c",
+          "sha256": "4df6dc008ca8237cf84e8be8ec53c78351f60c78e0e2ab38d96645a70c5bee57",
           "width": 676
         },
         {
@@ -105,11 +105,48 @@
           "path": "assets/command-center/DISPLAYLAYOUTS.webp",
           "sha256": "3134ce4d9d82293a24eda96af388188ca53658037739679f077bb4b0758e7f0e",
           "width": 676
+        },
+        {
+          "capture_kind": "sanitized-source-ui",
+          "description": "Local CPU Voice Assistant (Whisper STT + Piper TTS + native WASAPI mic control) with global Win+V push-to-talk and a cart-only Brave Foodora bridge.",
+          "height": 779,
+          "id": "CMDVOICE",
+          "path": "assets/command-center/CMDVOICE.webp",
+          "sha256": "ea22b42f00641025d9602bd9636aa7b5c13287e9e74a25e41047c5916ea0a290",
+          "width": 676
         }
       ],
       "source_url": "https://github.com/usrname1git/GodBrain",
       "title": "Command Center",
       "url": "https://github.com/usrname1git/GodBrain"
+    },
+    {
+      "cover": "PALETTEHOME",
+      "description": "Native Win32/GDI command palette toggled globally with Alt+Space at 0.0 MB dedicated VRAM and ~11 MB RAM — replacing 570 MB VRAM WinUI launchers. Unifies instant Voidtools Everything NTFS file search, Dell/Samsung hardware DDC/CI monitor controls, read-only Windows Services, NTSTATUS/HRESULT lookup, ~/.ssh/config, 0-GPU MongoDB vault recall, and local AI.",
+      "id": "desk-palette",
+      "images": [
+        {
+          "capture_kind": "sanitized-source-ui",
+          "description": "Zero-VRAM Win32/GDI command palette (Alt+Space) uniting Everything NTFS search, 0-GPU MongoDB vault recall, local AI, hardware DDC/CI monitor controls, Services, SSH, and Windows error codes.",
+          "height": 376,
+          "id": "PALETTEHOME",
+          "path": "assets/desk-palette/PALETTEHOME.webp",
+          "sha256": "b7352efff1915f43908f9fef9e6febf9559bc3828b199110dc7362b5e43f8a0b",
+          "width": 720
+        },
+        {
+          "capture_kind": "sanitized-source-ui",
+          "description": "Instant 'mon' monitor mode controlling Dell S2522HG & Samsung C32F391 brightness and Dark Stabilizer via native desk-monitor.exe with hardware readback.",
+          "height": 418,
+          "id": "PALETTEMON",
+          "path": "assets/desk-palette/PALETTEMON.webp",
+          "sha256": "eca1a04bf74dd2782cd4895a95da55766123ef5990c1e649682d8880d22e2046",
+          "width": 720
+        }
+      ],
+      "source_url": "https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/cpp_tools/desk_palette.cpp",
+      "title": "GodBrain Desk Palette (0-VRAM Launcher)",
+      "url": "https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/cpp_tools/desk_palette.cpp"
     },
     {
       "cover": "WORKSPACEMAP",
