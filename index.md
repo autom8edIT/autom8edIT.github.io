@@ -26,10 +26,12 @@ healthcare, and research environments.
 
 ---
 
-## Featured Case Studies &amp; Visual Projects
+## Featured Case Studies, Approved Products &amp; Visual Projects
 
 Real evidence, raw captures, and working tools — no slideware:
 
+- **[Autom8ed Vault — Chrome Web Store Approved Extension](./mfa/)** ([Install on Chrome Web Store](https://chromewebstore.google.com/detail/hcgkcneciaephapjnpikeafoibdekphi)) — 100% local TOTP authenticator &amp; MFA autofill for Chrome/Brave with zero cloud sync or telemetry.
+- **[GodBrain Desk Palette (0.0 MB VRAM Native Search)](./projects/)** — Native Win32/GDI `Alt+Space` launcher (~11 MB RAM, 0 MB VRAM) unifying Everything NTFS search, Dell/Samsung hardware DDC/CI controls, SCM Services, error codes, SSH, and 0-GPU vault recall.
 - **[Shared Local AI Memory &amp; C++ Kernel](./case-studies/shared-ai-memory/)** — Local MongoDB vault (Golden Records, Discussion Board, Research Shelves) that turns a local 27B model into a stateful partner and lets any cloud/local AI hot-swap mid-project.
 - **[Z790 Apex Encore BIOS &amp; 6,721-Part Boardview](./case-studies/z790-bios-boardview/)** — Decrypting the factory `.fz` blueprint, disassembling UEFI modules, and matching a 1 mm phone photo to `SR104`.
 - **[CS2 9800X3D: Core 0 vs. Process Lasso](./case-studies/cs2-core0-process-lasso/)** — 9 CapFrameX captures proving clean Core 0 exclusion boosts 0.01% lows `+14.9%` while Process Lasso spiked worst-frame latency `+70%`.
@@ -112,51 +114,25 @@ detect
     -> record
 ```
 
-### Current capabilities
+### Current capabilities (v0.2)
 
-- Shared Go interfaces for diagnostics, plans, application, rollback, and
-  evidence.
-- Fixed read-only Windows and Linux diagnostic catalogs.
-- No shell construction from operator or model text.
-- Timestamped SHA-256 receipts for exact diagnostic output.
-- Mutation methods that fail closed until the complete verifier contract exists.
-- Windows and Linux CI from the first commit.
+- **Layered `X + Y = Z` diagnostics** across Windows (11 checks) and Linux (10 checks): `icmp-loopback`, `dns-self`, `nic-tcpip`, `wmi-health` / `systemd-health`, `wifi-bt-radio`, `failed-services`, `listeners`, `routes`, and `os`.
+- **Allowlisted verified actions** (`dns-flush`, `service-recover`) with fail-closed postcondition checks and automatic rollback on failed verification.
+- **Scoped execution leases** (`minutes` + `max-runs` caps) and a tamper-evident **SHA-256 hash-chained audit ledger** (`srebrain audit verify`).
+- Zero shell construction from operator or model text; single static binary built from Go stdlib with Windows and Linux CI.
 
-The first release is intentionally diagnose-only. A mutating action will ship
-only when it has a checked-in allowlist entry, typed plan, authenticated policy
-decision, postcondition verifier, rollback path, and failure fixtures.
-
-[Explore SREBrain](https://github.com/autom8edIT/SREBrain)
+[Explore SREBrain](https://github.com/autom8edIT/SREBrain) &middot; [Read `X + Y = Z` Methodology](https://github.com/autom8edIT/SREBrain/blob/main/METHODOLOGY.md)
 
 ---
 
 ## Research lab: GodBrain
 
 [GodBrain](https://github.com/usrname1git/GodBrain) is the Windows-first research
-lab where the deeper closed-loop runtime, native C++ kernel, local model
-integration, operational knowledge boundary, and host-specific experiments are
-developed.
+lab where the deeper closed-loop runtime, native C++ kernel, 0-VRAM Win32 Desk
+Palette, local CPU Voice Assistant, and local model experiments are developed.
 
-SREBrain extracts the portable professional contract. GodBrain remains free to
-push Windows B-line automation and local-agent research without making every
-experiment part of the recruiter-facing product.
-
----
-
-## Architecture case study: OmniContext
-
-[OmniContext](https://github.com/autom8edIT/OmniContext) preserves the earlier
-prototype and explains the engineering lessons that led to GodBrain and
-SREBrain.
-
-The case study covers:
-
-- why direct model access to memory and execution was rejected,
-- why raw data and reviewed operational knowledge need separate trust levels,
-- why verification is more valuable than adding more agent nodes,
-- how a model-specific prototype became a model-agnostic kernel boundary,
-- how privileged automation can remain useful without becoming an uncontrolled
-  remote shell.
+SREBrain extracts the portable, enterprise-safe operational contract — focused
+on securing and verifying infrastructure rather than destructive host tweaks.
 
 ---
 
