@@ -1,6 +1,71 @@
 {
   "projects": [
     {
+      "cover": "WORKSPACEMAP",
+      "description": "Local-first visual AI memory and browser OneNote replacement that populates itself as you work: 7 isolated shelves, interactive mind map, one-click Crown Golden Record promotion, 0-GPU recall, and Old Glory dark theme with WCAG-safe Shuffle colors.",
+      "id": "workspace",
+      "images": [
+        {
+          "capture_kind": "live-sanitized-source-ui",
+          "description": "Old Glory theme interactive mind map over verified operational knowledge records with one-click Crown Golden Record promotion.",
+          "height": 1118,
+          "id": "WORKSPACEMAP",
+          "path": "assets/workspace/WORKSPACEMAP.webp",
+          "sha256": "4a7c48a2670f19040e48ebe0973e27334d3ef9e43b5cf5d3f2a05e12eb12eef3",
+          "width": 1440
+        },
+        {
+          "capture_kind": "live-sanitized-source-ui",
+          "description": "Bounded environment map showing local hardware, services, and active bridges in Old Glory theme.",
+          "height": 1136,
+          "id": "WORKSPACEENV",
+          "path": "assets/workspace/WORKSPACEENV.webp",
+          "sha256": "04637d5434e762d89060711d186b7c4af207f849e2f9b5620ee85fd984f6adb6",
+          "width": 1440
+        },
+        {
+          "capture_kind": "live-sanitized-source-ui",
+          "description": "Model Evaluations shelf tracking side-by-side local vs. cloud model verdicts separately from verified facts.",
+          "height": 1193,
+          "id": "WORKSPACEEVAL",
+          "path": "assets/workspace/WORKSPACEEVAL.webp",
+          "sha256": "69632049ce394d6a498d2710bca2f92cd7f305667e98bf2e5a25da95630ad8ff",
+          "width": 1440
+        }
+      ],
+      "source_url": "https://github.com/usrname1git/GodBrain",
+      "title": "GodBrain Workspace",
+      "url": "https://autom8ed.me/workspace/"
+    },
+    {
+      "cover": "PHONEDASHBOARD",
+      "description": "Control Windows, macOS, or Linux workstations from iPhone, iPad, or Android with $0 in subscriptions. An Old Glory private Tailscale Serve mobile dashboard shows live GPU/service readiness, while one-tap SSH shortcuts wake a stopped RustDesk service on demand and hand straight off to full remote desktop.",
+      "id": "remote-control",
+      "images": [
+        {
+          "capture_kind": "live-sanitized-source-ui",
+          "description": "Old Glory private mobile dashboard over Tailscale Serve showing live VRAM, active model, Tailscale, SSH, Creation Lab, and Speech/OCR status.",
+          "height": 1758,
+          "id": "PHONEDASHBOARD",
+          "path": "assets/remote-control/PHONEDASHBOARD.webp",
+          "sha256": "3961b58fb7f39fd5a1c82896be4de75216dafbf7d0aef147e9d8c5073cc36966",
+          "width": 390
+        },
+        {
+          "capture_kind": "source-workflow-illustration",
+          "description": "One-tap wake flow: authenticated SSH over Tailscale starts the stopped remote-desktop service, verifies readiness, and opens full control.",
+          "height": 1000,
+          "id": "IOSWORKFLOW",
+          "path": "assets/remote-control/IOSWORKFLOW.webp",
+          "sha256": "0fbecbec8a6afb4aec2f3bbe9bcfc0a24ef38b16c07e8b6b72b6bac2face42a8",
+          "width": 1440
+        }
+      ],
+      "source_url": "https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/frontend/phone.html",
+      "title": "Remote Controlling Your Computers",
+      "url": "https://autom8ed.me/remote/"
+    },
+    {
       "cover": "SHAREDMEMORY",
       "description": "A local MongoDB brain shared across every AI model and shell. Verified Golden Records, an ongoing Discussion board, and structured Research shelves turn a local 27B terminal model (aai) into a stateful partner and let you hot-swap Gemini, Claude, GPT, or local Qwen mid-project without losing context.",
       "id": "shared-memory",
@@ -17,35 +82,7 @@
       ],
       "source_url": "https://github.com/usrname1git/GodBrain",
       "title": "Shared AI Memory & Shelves",
-      "url": "https://github.com/usrname1git/GodBrain"
-    },
-    {
-      "cover": "PHONEDASHBOARD",
-      "description": "Control Windows, macOS, or Linux workstations from iPhone, iPad, or Android with $0 in subscriptions. A private Tailscale Serve mobile dashboard shows live GPU/service readiness, while one-tap SSH shortcuts wake a stopped RustDesk service on demand and hand straight off to full remote desktop.",
-      "id": "remote-control",
-      "images": [
-        {
-          "capture_kind": "live-sanitized-source-ui",
-          "description": "Private mobile dashboard over Tailscale Serve showing live VRAM, active model, Tailscale, SSH, and Speech/OCR status.",
-          "height": 1614,
-          "id": "PHONEDASHBOARD",
-          "path": "assets/remote-control/PHONEDASHBOARD.webp",
-          "sha256": "5a7ca55898b3551ad5fbe0d9164a4ab18c5f1eff4d3088bb54deda44ab6edf20",
-          "width": 390
-        },
-        {
-          "capture_kind": "source-workflow-illustration",
-          "description": "One-tap wake flow: authenticated SSH over Tailscale starts the stopped remote-desktop service, verifies readiness, and opens full control.",
-          "height": 1000,
-          "id": "IOSWORKFLOW",
-          "path": "assets/remote-control/IOSWORKFLOW.webp",
-          "sha256": "50adfb13aed5d782b5e286a1ce4d540ba9c19a6cae663660e88c48bd69f7b559",
-          "width": 1440
-        }
-      ],
-      "source_url": "https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/frontend/phone.html",
-      "title": "Remote Controlling Your Computers",
-      "url": "https://github.com/usrname1git/GodBrain/blob/main/docs/phone-control.md"
+      "url": "https://autom8ed.me/case-studies/shared-ai-memory/"
     },
     {
       "cover": "CMDSTATUS",
@@ -147,43 +184,6 @@
       "source_url": "https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/cpp_tools/desk_palette.cpp",
       "title": "GodBrain Desk Palette (0-VRAM Launcher)",
       "url": "https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/cpp_tools/desk_palette.cpp"
-    },
-    {
-      "cover": "WORKSPACEMAP",
-      "description": "Visual knowledge workspace over the local MongoDB vault: seven shelves, an interactive mind map, source-bound record reader, and a local assistant built for real systems troubleshooting.",
-      "id": "workspace",
-      "images": [
-        {
-          "capture_kind": "live-sanitized-source-ui",
-          "description": "Interactive mind map over verified operational knowledge records.",
-          "height": 1118,
-          "id": "WORKSPACEMAP",
-          "path": "assets/workspace/WORKSPACEMAP.webp",
-          "sha256": "0530b79f4c697e010fa5f738fb5fcba0afc3c25d1ea743070e2bdc85d1e305b5",
-          "width": 1440
-        },
-        {
-          "capture_kind": "live-sanitized-source-ui",
-          "description": "Bounded environment map showing local hardware, services, and active bridges.",
-          "height": 1136,
-          "id": "WORKSPACEENV",
-          "path": "assets/workspace/WORKSPACEENV.webp",
-          "sha256": "69ab708ce43a276deb7c8c05dbd54ec98f9aaa186641ff12ba0b157ef4a31431",
-          "width": 1440
-        },
-        {
-          "capture_kind": "live-sanitized-source-ui",
-          "description": "Model Evaluations shelf tracking side-by-side local vs. cloud model verdicts separately from verified facts.",
-          "height": 1149,
-          "id": "WORKSPACEEVAL",
-          "path": "assets/workspace/WORKSPACEEVAL.webp",
-          "sha256": "0c19aa8cfae12b453102fa514f1b6c3f9f36d5af2d395e681b3018c9e989718d",
-          "width": 1440
-        }
-      ],
-      "source_url": "https://github.com/usrname1git/GodBrain",
-      "title": "GodBrain Workspace",
-      "url": "https://github.com/usrname1git/GodBrain"
     },
     {
       "cover": "CLIPSHAREFLOW",

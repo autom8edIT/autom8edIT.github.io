@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Pocket Remote Control: control Windows, macOS, and Linux computers from iPhone, iPad, or Android with $0 subscriptions using Tailscale Serve, read-only Phone Desk, SSH Shortcuts, and on-demand RustDesk.">
+  <title>Pocket Remote Control — Control Any PC From iOS &amp; Android ($0/mo) | Autom8edIT</title>
+  <link rel="stylesheet" href="/case-studies/case-studies.css">
+  <script src="/assets/js/theme.js" defer></script>
+  <style>
+    .remote-hero { display: flex; align-items: center; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
+    .remote-logo { width: 64px; height: 64px; flex-shrink: 0; border-radius: 16px; border: 1px solid #e0314b88; background: linear-gradient(145deg, #0b1830, #160a18); padding: 10px; }
+    .remote-logo svg { width: 100%; height: 100%; fill: #ff2e54; stroke: #ff2e54; stroke-width: 1.4; }
+    .remote-logo svg path { fill: none; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 28px; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      text-decoration: none; font-weight: 600; font-size: 14px;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .arch-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+    .arch-table th, .arch-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .arch-table th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/case-studies/">Case Studies</a>
+      <a href="/mfa/">Autom8ed Vault</a>
+      <a href="/resume/">Resume</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <div class="tags"><span class="tag">iOS &amp; Android</span><span class="tag">Tailscale Serve</span><span class="tag">SSH Shortcuts</span><span class="tag">$0 / mo</span></div>
+
+    <div class="remote-hero">
+      <div class="remote-logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M10 12 29 9 30 29 12 30Z M10 12 30 29 M29 9 12 30"/><circle cx="10" cy="12" r="4"/><circle cx="29" cy="9" r="4"/><circle cx="30" cy="29" r="4"/><circle cx="12" cy="30" r="4"/></svg>
+      </div>
+      <div>
+        <h1 style="margin:0 0 6px;">Pocket Remote Control</h1>
+        <p class="lead" style="margin:0;">Monitor and control Windows, macOS, and Linux machines from your iPhone, iPad, or Android—with $0 in remote-access subscriptions, zero public port forwarding, and zero always-on desktop bloat.</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a class="cta-btn" href="https://github.com/usrname1git/GodBrain/blob/main/docs/phone-control.md">Read Setup Guide</a>
+      <a class="btn-secondary" href="https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/frontend/phone.html">View Phone Desk Source</a>
+      <a class="btn-secondary" href="/case-studies/pocket-remote-control/">Case Study</a>
+      <a class="btn-secondary" href="/workspace/">GodBrain Workspace</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><strong>$0 / mo</strong><span>No TeamViewer, AnyDesk, or Splashtop license fees</span></div>
+      <div class="metric"><strong>Private HTTPS</strong><span>Tailscale Serve identity-verified—never exposed via Funnel</span></div>
+      <div class="metric"><strong>On-Demand Wake</strong><span>RustDesk stays stopped until a 1-tap SSH Shortcut starts it</span></div>
+    </div>
+
+    <figure class="proof phone-frame">
+      <img src="/projects/assets/remote-control/PHONEDASHBOARD.webp" alt="Old Glory themed Remote Dashboard mobile view showing live VRAM, active model, RustDesk, Tailscale, SSH, Creation Lab, Speech/OCR, and Core services">
+      <figcaption>Old Glory Remote Dashboard on mobile over private Tailscale Serve—live GPU VRAM, active local model, RustDesk, Tailscale, SSH, Creation Lab, Speech/OCR, and Core service probes in one read-only glance.</figcaption>
+    </figure>
+
+    <h2>Why Split Overview From Control?</h2>
+    <p>Commercial remote-desktop tools either charge recurring per-seat fees, leave heavy background agents chewing CPU/GPU cycles during gaming sessions, or force you to open ports to the public internet. Keeping status monitoring and active control cleanly separated fixes all three problems at once:</p>
+
+    <table class="arch-table">
+      <thead>
+        <tr><th>Layer</th><th>Mechanism</th><th>Security &amp; Behavior Guarantee</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. Passive Glance</strong></td><td>In-process C++ listener on <code>127.0.0.1:8085</code> exposed via private <code>Tailscale Serve</code> HTTPS.</td><td><strong>GET/HEAD read-only.</strong> Never starts models, repairs services, or mutates state. Verifies the live client TCP socket belongs to the installed SYSTEM Tailscale daemon (direct loopback header spoofing is rejected).</td></tr>
+        <tr><td><strong>2. Explicit Wake</strong></td><td>One-tap iOS Shortcut (<em>Run Script Over SSH</em>) or Android Termux SSH over Tailscale.</td><td>Key-authenticated SSH starts <code>Start-RustDesk.ps1</code>, verifies the real SYSTEM backend service is listening (not just a GUI window), and honors active gaming/CS2 holds.</td></tr>
+        <tr><td><strong>3. Full Control</strong></td><td>Native RustDesk mobile client connecting directly over the private Tailscale IP.</td><td>Full interactive desktop, Command Center, and local tools whenever you actually need them—then stop RustDesk cleanly when done.</td></tr>
+      </tbody>
+    </table>
+
+    <figure class="proof">
+      <img src="/projects/assets/remote-control/IOSWORKFLOW.webp" alt="Old Glory Pocket Remote Control 3-step workflow: Tap iOS Shortcut over SSH, verify Windows backend service, and open RustDesk">
+      <figcaption>Three-step wake flow: tap one SSH Shortcut over Tailscale, verify the actual service backend is ready, and hand straight off to RustDesk.</figcaption>
+    </figure>
+
+    <h2>What You Can Run From Your Pocket</h2>
+    <ul>
+      <li><strong>Check Live Workstation Health:</strong> Active EXL3 model, exact GPU VRAM usage, Creation Lab / Systems University training progress, Speech/OCR CPU readiness, and MongoDB/RAG/Kernel health—all without waking a paused model.</li>
+      <li><strong>Wake Full Remote Desktop On Demand:</strong> Start RustDesk only when you need visual control, then park it back down so zero background hooks run during CS2 or low-latency work.</li>
+      <li><strong>Run Terminal / AI Recall Over SSH:</strong> Trigger 0-GPU vault lookups (<code>aai "recall ..."</code>), host diagnostics, or explicit service recovery straight from iOS Shortcuts or Termux.</li>
+      <li><strong>Cross-Platform Blueprint:</strong> The exact same Tailscale + SSH + RustDesk stack works cleanly across Windows, macOS, and Linux hosts from both iOS and Android devices.</li>
+    </ul>
+
+    <div class="cta">
+      <div>
+        <h2>Want zero-subscription private remote access across your fleet?</h2>
+        <p>Clean Tailscale, SSH, and native service telemetry—zero cloud lock-in, fail-closed by default.</p>
+      </div>
+      <a class="cta-btn" href="mailto:joel.larsson@autom8ed.me">Get in Touch</a>
+    </div>
+
+    <div class="more">
+      <a href="/workspace/"><strong>Explore GodBrain Workspace &rarr;</strong><small>Visual AI memory &amp; self-populating knowledge base in Old Glory dark theme.</small></a>
+      <a href="/projects/"><strong>Browse All Projects &rarr;</strong><small>Screenshots of Workspace, Command Center, Desk Palette, Reclaim11 &amp; more.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Pocket Remote Control</span>
+    <span><a href="https://github.com/usrname1git/GodBrain/blob/main/docs/phone-control.md">Full Technical Documentation</a></span>
+  </footer>
+</body>
+</html>

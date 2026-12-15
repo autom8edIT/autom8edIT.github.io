@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="GodBrain Workspace: a local-first browser visual RAG & AI memory that populates itself as you work—interactive mind map, 7 isolated shelves, one-click Crown Golden Records, and 0-GPU recall.">
+  <title>GodBrain Workspace — Local Visual AI Memory &amp; Self-Populating Knowledge Base | Autom8edIT</title>
+  <link rel="stylesheet" href="/case-studies/case-studies.css">
+  <script src="/assets/js/theme.js" defer></script>
+  <style>
+    .ws-hero { display: flex; align-items: center; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
+    .ws-logo { width: 64px; height: 64px; flex-shrink: 0; border-radius: 16px; border: 1px solid #e0314b88; background: linear-gradient(145deg, #0b1830, #160a18); padding: 10px; }
+    .ws-logo svg { width: 100%; height: 100%; fill: #ff2e54; stroke: #ff2e54; stroke-width: 1.4; }
+    .ws-logo svg path { fill: none; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 28px; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      text-decoration: none; font-weight: 600; font-size: 14px;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .shelf-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+    .shelf-table th, .shelf-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .shelf-table th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/case-studies/">Case Studies</a>
+      <a href="/mfa/">Autom8ed Vault</a>
+      <a href="/resume/">Resume</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <div class="tags"><span class="tag">Visual RAG</span><span class="tag">Local-First</span><span class="tag">0-GPU Recall</span><span class="tag">C++20 + MongoDB</span></div>
+
+    <div class="ws-hero">
+      <div class="ws-logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M10 12 29 9 30 29 12 30Z M10 12 30 29 M29 9 12 30"/><circle cx="10" cy="12" r="4"/><circle cx="29" cy="9" r="4"/><circle cx="30" cy="29" r="4"/><circle cx="12" cy="30" r="4"/></svg>
+      </div>
+      <div>
+        <h1 style="margin:0 0 6px;">GodBrain Workspace</h1>
+        <p class="lead" style="margin:0;">A local-first browser workspace and visual AI memory that populates itself as you work—replacing manual note-taking apps like OneNote with a live mind map, source-bound records, and zero-cloud control.</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a class="cta-btn" href="https://github.com/usrname1git/GodBrain">View Source on GitHub</a>
+      <a class="btn-secondary" href="/projects/">Open Visual Gallery</a>
+      <a class="btn-secondary" href="/case-studies/shared-ai-memory/">Shared Memory Architecture</a>
+      <a class="btn-secondary" href="/remote/">Pocket Remote Control</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><strong>7 Shelves</strong><span>Verified manual, research, evals, personal &amp; live host map</span></div>
+      <div class="metric"><strong>~140 ms / 0 GPU</strong><span>Instant MongoDB &amp; live sensor recall without waking the GPU</span></div>
+      <div class="metric"><strong>100% Local</strong><span>Zero third-party subscriptions, strict CSP, bearer-gated writes</span></div>
+    </div>
+
+    <figure class="proof">
+      <img src="/projects/assets/workspace/WORKSPACEMAP.webp" alt="GodBrain Workspace Old Glory theme showing the interactive knowledge mind map, 7 shelves, and Record Details panel">
+      <figcaption>Old Glory default theme: interactive knowledge mind map, 7 isolated shelves, live Record Details reader, and one-click Crown Golden Record promotion.</figcaption>
+    </figure>
+
+    <h2>Why It Beats Traditional Note Apps (OneNote, Notion, Obsidian)</h2>
+    <p>Traditional note apps force you to do everything by hand, lock your features and UI behind a third-party vendor, and leave your notes completely disconnected from the AI models and terminal tools you actually work in every day.</p>
+    <p><strong>GodBrain Workspace populates itself automatically from your real work.</strong> Terminal sessions (<code>aai</code>), IDE coding agents (Copilot, Claude, Gemini, GPT), browser research captures, and host diagnostics all write structured, hash-bound records into the same local vault—so your knowledge base compounds every hour without manual copy-paste chores.</p>
+
+    <h2>Seven Purpose-Built Shelves (Strict Trust Isolation)</h2>
+    <table class="shelf-table">
+      <thead>
+        <tr><th>Shelf</th><th>What Lives There</th><th>Trust Boundary</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>SRE Library</strong></td><td>Verified operational fixes, incident root causes, and canonical manuals.</td><td>Verified Golden Records only (admitted to RAG).</td></tr>
+        <tr><td><strong>Research</strong></td><td>Deep-dive teardowns, external findings, and working engineering notes.</td><td>Untrusted working memory until explicitly crowned.</td></tr>
+        <tr><td><strong>Model Evaluations</strong></td><td>Side-by-side local vs. cloud model verdicts bound to content SHA-256.</td><td>Separate from SRE procedures; never pollutes manuals.</td></tr>
+        <tr><td><strong>Discussions</strong></td><td>Ongoing multi-model conversations shared across terminal &amp; IDE sessions.</td><td>Immutable working continuity.</td></tr>
+        <tr><td><strong>Sources</strong></td><td>Immutable raw provenance links and original captured evidence.</td><td>Read-only source audit trail.</td></tr>
+        <tr><td><strong>Personal</strong></td><td>Private personal notes, ideas, and preferences (Rainman shelf).</td><td>Strictly isolated—never attached to technical RAG or chat.</td></tr>
+        <tr><td><strong>Environment</strong></td><td>Timestamped hardware, BIOS, GPU, OS build, and bridge capability map.</td><td>Native sensor snapshot; never grants permissions.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Built for Real Daily Use</h2>
+    <ul>
+      <li><strong>Mind Map + List Views:</strong> Pan and zoom declared knowledge links visually, or flip to List view with instant keyboard search (<code>/</code>) and status filters (<em>All</em>, <em>Verified</em>, <em>Needs review</em>).</li>
+      <li><strong>One-Click <code>&#9819; Crown Golden Record</code>:</strong> Promote any verified technical finding directly from the Record Details panel via a 1-step confirmation modal—ingests exact content + source hash via <code>/api/remember</code>, verifies via authenticated <code>/api/judge</code>, and confirms readback.</li>
+      <li><strong>0-GPU First Queries:</strong> Simple host hardware checks (<code>aai "What is my BIOS?"</code>) and vault recall (<code>aai "recall ..."</code>) answer in ~140–230 ms directly from live sensors and MongoDB without touching the GPU slot—even while gaming or with local models stopped.</li>
+      <li><strong>Built-In Local Assistant:</strong> Read-only <em>Research</em>, tool-free <em>Answer</em>, or explicit <em>Fix</em> modes with full record context attached—no model is ever cold-started just by opening the panel.</li>
+      <li><strong>Your Visual Identity:</strong> Ships with the <strong>Old Glory</strong> midnight-navy &amp; crimson default, 5 additional curated dark presets (<em>Tidal</em>, <em>Amber CRT</em>, <em>Tactical Olive</em>, <em>Crimson Carbon</em>, <em>Nordic Ice</em>), plus a <strong>Shuffle colors</strong> generator with live WCAG 2.1 (&ge;4.7:1) contrast enforcement under strict <code>Content-Security-Policy</code>.</li>
+    </ul>
+
+    <figure class="proof">
+      <img src="/projects/assets/workspace/WORKSPACEENV.webp" alt="GodBrain Workspace Environment shelf showing bounded native host and capability index">
+      <figcaption>Environment shelf: timestamped native hardware &amp; capability index so fresh AI sessions know what exists on the machine without guessing.</figcaption>
+    </figure>
+
+    <figure class="proof">
+      <img src="/projects/assets/workspace/WORKSPACEEVAL.webp" alt="GodBrain Workspace Model Evaluations shelf tracking model verdicts separately from verified SRE facts">
+      <figcaption>Model Evaluations shelf: tracks real-world model verdicts with content hashes separately from verified operational manuals.</figcaption>
+    </figure>
+
+    <div class="cta">
+      <div>
+        <h2>Want sovereign, local-first AI memory and tooling for your team?</h2>
+        <p>Built in native C++20 and clean vanilla web UI—zero framework sprawl, zero cloud lock-in.</p>
+      </div>
+      <a class="cta-btn" href="mailto:joel.larsson@autom8ed.me">Get in Touch</a>
+    </div>
+
+    <div class="more">
+      <a href="/remote/"><strong>Next: Pocket Remote Control ($0/mo) &rarr;</strong><small>Private Tailscale Serve dashboard + one-tap iOS/Android SSH wake for any PC.</small></a>
+      <a href="/mfa/"><strong>Autom8ed Vault (Chrome Web Store) &rarr;</strong><small>Local-first AES-GCM 256-bit TOTP authenticator with 1-click autofill.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; GodBrain Workspace</span>
+    <span><a href="https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/frontend/workspace.html">View Frontend Source</a></span>
+  </footer>
+</body>
+</html>
