@@ -30,6 +30,8 @@ healthcare, and research environments.
 
 Real evidence, raw captures, and working tools — no slideware:
 
+- **[GodBrain Workspace — Local Visual AI Memory &amp; Self-Populating Knowledge Base](./workspace/)** — Browser-based visual RAG &amp; OneNote replacement with 7 isolated shelves, interactive mind map, one-click Crown Golden Records, 0-GPU recall, and Old Glory dark theme.
+- **[Pocket Remote Control — Control Any PC From iOS &amp; Android ($0/mo)](./remote/)** — Old Glory Tailscale Serve mobile dashboard + one-tap SSH RustDesk wake for Windows, macOS, and Linux with zero subscriptions.
 - **[Autom8ed Vault — Chrome Web Store Approved Extension](./mfa/)** ([Install on Chrome Web Store](https://chromewebstore.google.com/detail/hcgkcneciaephapjnpikeafoibdekphi)) — 100% local TOTP authenticator &amp; MFA autofill for Chrome/Brave with zero cloud sync or telemetry.
 - **[GodBrain Desk Palette (0.0 MB VRAM Native Search)](./projects/)** — Native Win32/GDI `Alt+Space` launcher (~11 MB RAM, 0 MB VRAM) unifying Everything NTFS search, Dell/Samsung hardware DDC/CI controls, SCM Services, error codes, SSH, and 0-GPU vault recall.
 - **[Shared Local AI Memory &amp; C++ Kernel](./case-studies/shared-ai-memory/)** — Local MongoDB vault (Golden Records, Discussion Board, Research Shelves) that turns a local 27B model into a stateful partner and lets any cloud/local AI hot-swap mid-project.
