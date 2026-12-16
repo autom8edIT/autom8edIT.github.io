@@ -8,10 +8,11 @@ lang: sv
 
 ## Senior SRE- och infrastrukturautomationsingenjör
 
-Jag felsöker och automatiserar IT-infrastruktur genom hela kedjan — från klient,
-identitet och nätverk till operativsystem, hårdvara och applikation. Jag har
-närmare 20 års yrkeserfarenhet från enterprise-konsulting, driftbolag, juridik,
-sjukvård och forskning.
+**I korthet:** Oavsett om det handlar om en strulande arbetsdator, tidsödande rutiner som borde vara ett enda klick eller ett helt företags IT-miljö — jag hittar det verkliga felet, fixar det på djupet och bygger enkla, privata verktyg som körs på era egna datorer utan dyra månadsabonnemang.
+
+Jag har närmare 20 års yrkeserfarenhet från enterprise-konsulting, driftbolag, juridik,
+sjukvård och forskning och felsöker genom hela kedjan — från användardator och nätverk till
+servrar, operativsystem och hårdvara.
 
 **Sverige | Tillgänglig för fjärr- och konsultuppdrag i Sverige, EU &amp; USA | Svenska och engelska**
 
