@@ -240,11 +240,18 @@ footer {
   color: var(--muted);
 }
 
-.theme-toggle {
+.top-controls {
   position: fixed;
   top: 1rem;
   right: 1rem;
   z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.theme-toggle,
+.lang-toggle {
   padding: .45rem .75rem;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -252,10 +259,30 @@ footer {
   color: var(--text);
   cursor: pointer;
   font: inherit;
+  line-height: 1.2;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
 }
 
-.theme-toggle:hover {
+.theme-toggle:not(.top-controls .theme-toggle) {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+}
+
+.theme-toggle:hover,
+.lang-toggle:hover,
+.lang-toggle:focus {
   border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.lang-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
 }
 
 body.flashbang {
@@ -286,9 +313,18 @@ body.flashbang {
     grid-row: auto;
   }
 
+  .top-controls {
+    position: static;
+    margin-bottom: 1rem;
+  }
+
   .theme-toggle {
     position: static;
     margin-bottom: 1rem;
+  }
+
+  .top-controls .theme-toggle {
+    margin-bottom: 0;
   }
 }
 
@@ -316,7 +352,9 @@ body.flashbang {
     position: static;
   }
 
-  .theme-toggle {
+  .top-controls,
+  .theme-toggle,
+  .lang-toggle {
     display: none;
   }
 }
