@@ -21,7 +21,10 @@ healthcare, and research environments.
 [LinkedIn](https://www.linkedin.com/in/joel-larsson-562a3121) |
 [Email](mailto:joel.larsson@autom8ed.me)
 
-<button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+<div class="top-controls">
+  <a class="lang-toggle" href="/sv/" hreflang="sv" lang="sv" aria-label="Byt till svenska">Svenska</a>
+  <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+</div>
 <script src="/assets/js/theme.js" defer></script>
 
 ---
