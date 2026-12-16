@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="GodBrain Workspace: ett lokalt kunskapsverktyg som fyller sig självt medan du arbetar — med tankekarta, 7 åtskilda hyllor och 100 % kontroll över din data.">
+  <title>GodBrain Workspace — Lokalt AI-minne &amp; kunskapsbas | Autom8edIT</title>
+  <link rel="stylesheet" href="/case-studies/case-studies.css">
+  <script src="/assets/js/theme.js" defer></script>
+  <style>
+    .ws-hero { display: flex; align-items: center; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
+    .ws-logo { width: 64px; height: 64px; flex-shrink: 0; border-radius: 16px; border: 1px solid #e0314b88; background: linear-gradient(145deg, #0b1830, #160a18); padding: 10px; }
+    .ws-logo svg { width: 100%; height: 100%; fill: #ff2e54; stroke: #ff2e54; stroke-width: 1.4; }
+    .ws-logo svg path { fill: none; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 28px; }
+    .btn-secondary { display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .btn-secondary:hover { border-color: var(--crimson-hi); color: #ffffff; }
+    body.flashbang .btn-secondary:hover { color: var(--accent); }
+    .shelf-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+    .shelf-table th, .shelf-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .shelf-table th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/sv/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Huvudmeny">
+      <a href="/sv/">Startsida</a>
+      <a href="/sv/projects/">Projekt</a>
+      <a href="/sv/case-studies/">Fallstudier</a>
+      <a href="/sv/mfa/">Autom8ed Vault</a>
+      <a href="/sv/resume/">CV</a>
+      <a class="lang-toggle" href="/workspace/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <div class="tags"><span class="tag">Lokalt AI-minne</span><span class="tag">100 % privat (GDPR)</span><span class="tag">Blixtsnabb sökning</span></div>
+
+    <div class="ws-hero">
+      <div class="ws-logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M10 12 29 9 30 29 12 30Z M10 12 30 29 M29 9 12 30"/><circle cx="10" cy="12" r="4"/><circle cx="29" cy="9" r="4"/><circle cx="30" cy="29" r="4"/><circle cx="12" cy="30" r="4"/></svg>
+      </div>
+      <div>
+        <h1 style="margin:0 0 6px;">GodBrain Workspace</h1>
+        <p class="lead" style="margin:0;">Ett lokalt antecknings- och kunskapsverktyg i webbläsaren som fyller sig självt medan du arbetar — med visuell tankekarta, tydlig åtskillnad mellan fakta och utkast, och utan molninlåsning.</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a class="cta-btn" href="https://github.com/usrname1git/GodBrain">Se källkod på GitHub</a>
+      <a class="btn-secondary" href="/sv/projects/">Projektgalleri</a>
+      <a class="btn-secondary" href="/sv/case-studies/shared-ai-memory/">Läs fallstudien om AI-minnet</a>
+      <a class="btn-secondary" href="/sv/remote/">Mobil fjärrstyrning</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><strong>7 hyllor</strong><span>Skiljer verifierade manualer från utkast och privata anteckningar</span></div>
+      <div class="metric"><strong>~0,15 sek</strong><span>Söker direkt i lokal databas utan att starta tunga AI-modeller</span></div>
+      <div class="metric"><strong>100 % lokalt</strong><span>Inga månadskostnader — all data stannar på din egen dator</span></div>
+    </div>
+
+    <figure class="proof">
+      <img src="/projects/assets/workspace/WORKSPACEMAP.webp" alt="GodBrain Workspace med interaktiv tankekarta, 7 hyllor och detaljpanel">
+      <figcaption>Interaktiv tankekarta över företagets eller teknikerns kunskap: klicka på valfri nod för att läsa detaljer eller godkänna den som verifierad lösning.</figcaption>
+    </figure>
+
+    <h2>Varför det slår vanliga anteckningsappar (OneNote, Notion)</h2>
+    <p>Vanliga anteckningsappar kräver att du själv kopierar, klistrar in och organiserar allt för hand — och dina anteckningar ligger helt isolerade från de AI-verktyg och program du faktiskt jobbar i varje dag.</p>
+    <p><strong>GodBrain Workspace bygger upp sig självt i takt med att problem löses.</strong> När du eller dina AI-verktyg felsöker ett fel, tar anteckningar eller sparar en lösning hamnar det strukturerat i samma lokala bibliotek. Precis som ett sparkonto med ränta på ränta blir kunskapsbasen bara mer värdefull för varje vecka.</p>
+
+    <h2>Sju tydliga hyllor — så att rätt saker hålls åtskilda</h2>
+    <table class="shelf-table">
+      <thead>
+        <tr><th>Hylla</th><th>Vad som sparas där</th><th>Säkerhetsgräns</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>SRE-biblioteket</strong></td><td>Godkända lösningar, orsaksanalyser och färdiga manualer.</td><td>Endast mänskligt verifierade fakta — dessa är vad AI:n får lita på.</td></tr>
+        <tr><td><strong>Research</strong></td><td>Fördjupningar, undersökningar och arbetsanteckningar.</td><td>Overifierat arbetsmaterial tills någon godkänner det.</td></tr>
+        <tr><td><strong>Modelltester</strong></td><td>Jämförelser av hur olika lokala och molnbaserade AI-modeller presterar.</td><td>Hålls skilt från skarpa driftmanualer.</td></tr>
+        <tr><td><strong>Diskussioner</strong></td><td>Pågående arbetsloggar delade mellan terminaler och kodverktyg.</td><td>Spårbar historik utan att skrivas över.</td></tr>
+        <tr><td><strong>Källor</strong></td><td>Originalmaterial och källhänvisningar.</td><td>Skrivskyddat originalarkiv.</td></tr>
+        <tr><td><strong>Privat</strong></td><td>Egna idéer och personliga anteckningar.</td><td>Helt isolerat — blandas aldrig in i tekniska arbetsflöden.</td></tr>
+        <tr><td><strong>Miljö</strong></td><td>Aktuell ögonblicksbild av datorns hårdvara och tjänster.</td><td>Hjälper AI:n veta vad som finns installerat utan att gissa.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Gjort för snabb vardagsanvändning</h2>
+    <ul>
+      <li><strong>Tankekarta + Listvy:</strong> Zooma och se samband visuellt, eller växla till snabb lista med direkt tangentbordssökning.</li>
+      <li><strong>Godkänn med ett klick:</strong> En lovande lösning från en felsökning kan lyftas till verifierad manual direkt i detaljpanelen.</li>
+      <li><strong>Svarar blixtsnabbt utan tung belastning:</strong> Enkla frågor om hårdvara eller tidigare lösningar hämtas direkt från databasen på en bråkdel av en sekund — även när lokala AI-modeller är avstängda.</li>
+    </ul>
+
+    <figure class="proof">
+      <img src="/projects/assets/workspace/WORKSPACEENV.webp" alt="GodBrain Workspace miljööversikt">
+      <figcaption>Miljöhyllan: ger en samlad, aktuell bild av datorns hårdvara och anslutna tjänster.</figcaption>
+    </figure>
+
+    <div class="cta">
+      <div>
+        <h2>Vill ditt företag ha en privat, lokal AI-kunskapsbas?</h2>
+        <p>Byggt utan molninlåsning eller löpande SaaS-avgifter — all företagsdata stannar hos er.</p>
+      </div>
+      <a class="cta-btn" href="mailto:joel.larsson@autom8ed.me">Kontakta mig</a>
+    </div>
+
+    <div class="more">
+      <a href="/sv/remote/"><strong>Nästa: Fjärrstyr datorn från mobilen (0 kr/mån) &rarr;</strong><small>Privat mobilöversikt och fjärrstyrning utan abonnemang.</small></a>
+      <a href="/sv/mfa/"><strong>Autom8ed Vault (Chrome Web Store) &rarr;</strong><small>Krypterade 2FA-koder direkt i webbläsaren.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; GodBrain Workspace</span>
+    <span><a href="/sv/">Tillbaka till startsidan</a></span>
+  </footer>
+</body>
+</html>

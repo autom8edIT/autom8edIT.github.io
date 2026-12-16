@@ -15,9 +15,9 @@ sjukvård och forskning.
 
 **Sverige | Tillgänglig för fjärr- och konsultuppdrag i Sverige, EU &amp; USA | Svenska och engelska**
 
-[Fallstudier](/case-studies/) |
-[Projekt](/projects/) |
-[CV / Resume](/resume/) |
+[Fallstudier](/sv/case-studies/) |
+[Projekt](/sv/projects/) |
+[CV](/sv/resume/) |
 [GitHub](https://github.com/autom8edIT) |
 [LinkedIn](https://www.linkedin.com/in/joel-larsson-562a3121) |
 [E-post](mailto:joel.larsson@autom8ed.me)
@@ -82,14 +82,14 @@ dokumenterat, repeterbart och lätt för kunden att ta över eller bygga vidare 
 
 Riktiga mätdata, skärmdumpar och fungerande verktyg — ingen presentationsteori:
 
-- **[GodBrain Workspace — Lokalt visuellt AI-minne &amp; kunskapsbas](/workspace/)** — Webbaserat lokalt kunskapsverktyg med 7 isolerade sektioner, interaktiv mindmap, 1-klicks verifiering (Crown Golden Records) och 0-GPU-sökning direkt mot lokal databas.
-- **[Fjärrstyrning från mobilen ($0/mån)](/remote/)** — Privat mobil översikt över Tailscale Serve + ett-klicks SSH-start av RustDesk för Windows, macOS och Linux utan dyra abonnemang.
-- **[Autom8ed Vault — Godkänt Chrome Web Store-tillägg](/mfa/)** ([Installera i Chrome Web Store](https://chromewebstore.google.com/detail/hcgkcneciaephapjnpikeafoibdekphi)) — 100 % lokal krypterad TOTP/2FA-hanterare för Chrome och Brave utan molnsynk eller telemetri.
-- **[GodBrain Desk Palette (0 MB VRAM-sökning)](/projects/)** — Native Win32-verktyg (`Alt+Space`) som samlar blixtsnabb NTFS-filsökning, skärmkontroller, Windows-tjänster, felkoder, SSH och lokalt AI-minne.
-- **[Delat lokalt AI-minne &amp; C++-kärna](/case-studies/shared-ai-memory/)** — Lokal MongoDB-kunskapsbas som låter företag och utvecklare byta AI-modell mitt i ett projekt utan att tappa kontext eller skicka data till molnet.
-- **[Policy-baserad avbantning av Brave](/case-studies/brave-policy-lockdown/)** — 23 officiella ADMX-registernycklar som tar bort Web3, krypto, AI-bloat och telemetri utan att forka webbläsaren.
+- **[GodBrain Workspace — Lokalt visuellt AI-minne &amp; kunskapsbas](/sv/workspace/)** — Webbaserat lokalt kunskapsverktyg med 7 isolerade hyllor, interaktiv tankekarta, 1-klicks verifiering och omedelbar sökning direkt mot lokal databas utan moln.
+- **[Fjärrstyrning från mobilen (0 kr/mån)](/sv/remote/)** — Privat mobil översikt + ett-klicks fjärrstart av skrivbordsstyrning för Windows, macOS och Linux utan dyra abonnemang.
+- **[Autom8ed Vault — Godkänt Chrome Web Store-tillägg](/sv/mfa/)** ([Installera i Chrome Web Store](https://chromewebstore.google.com/detail/hcgkcneciaephapjnpikeafoibdekphi)) — 100 % lokal krypterad tvåstegsautentisering (2FA) för Chrome och Brave utan molnsynk eller spårning.
+- **[GodBrain Desk Palette (Blixtsnabb sökning utan tungt minne)](/sv/projects/)** — Egenbyggt Windows-verktyg (`Alt+Space`) som samlar snabb filsökning, skärmkontroller, tjänster och lokalt AI-minne.
+- **[Delat lokalt AI-minne ("Ränta på ränta"-kunskapsbas)](/sv/case-studies/shared-ai-memory/)** — Lokal kunskapsbas som gör att AI inte glömmer mellan samtal och att företag kan byta AI-modell utan att skicka känslig data till molnet.
+- **[Rensa Brave från reklam, krypto &amp; AI-skräp via officiella policyer](/sv/case-studies/brave-policy-lockdown/)** — 23 officiella företagsinställningar som tar bort bloat och telemetri utan att bygga om webbläsaren.
 
-**[Alla fallstudier (EN) &rarr;](/case-studies/)** &middot; **[Visuellt projektgalleri &rarr;](/projects/)**
+**[Alla fallstudier (Svenska) &rarr;](/sv/case-studies/)** &middot; **[Visuellt projektgalleri (Svenska) &rarr;](/sv/projects/)** &middot; **[Svenskt CV &rarr;](/sv/resume/)**
 
 ---
 
@@ -133,7 +133,7 @@ upptäck
 Tillgänglig för seniora konsult-, SRE-, automations- och
 infrastrukturuppdrag på distans från Sverige.
 
-- [CV / Resume](/resume/)
+- [CV (Svenska)](/sv/resume/) &middot; [Resume (English)](/resume/)
 - [GitHub](https://github.com/autom8edIT)
 - [LinkedIn](https://www.linkedin.com/in/joel-larsson-562a3121)
 - [joel.larsson@autom8ed.me](mailto:joel.larsson@autom8ed.me)

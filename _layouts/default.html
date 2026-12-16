@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ site.lang | default: 'en-US' }}">
+<html lang="{{ page.lang | default: site.lang | default: 'en-US' }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,16 +9,23 @@
   <body>
     <div class="wrapper">
       <header>
-        <h1><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a></h1>
-        <p>{{ site.description | escape }}</p>
+        <div class="brand-head">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 12 29 9 30 29 12 30Z M10 12 30 29 M29 9 12 30"/><circle cx="10" cy="12" r="4"/><circle cx="29" cy="9" r="4"/><circle cx="30" cy="29" r="4"/><circle cx="12" cy="30" r="4"/></svg>
+          <h1><a href="{% if page.lang == 'sv' %}{{ '/sv/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">{{ site.title | escape }}</a></h1>
+        </div>
+        <p class="site-desc">{{ site.description | escape }}</p>
         <p class="view"><a href="{{ site.github.owner_url }}">View My GitHub Profile</a></p>
-        <p class="sidebar-showcase"><a class="showcase-link" href="{{ '/projects/' | relative_url }}">Projects</a> &middot; <a class="showcase-link" href="{{ '/case-studies/' | relative_url }}">Case Studies</a></p>
+        {% if page.lang == 'sv' %}
+        <p class="sidebar-showcase"><a class="showcase-link" href="{{ '/sv/projects/' | relative_url }}">Projekt</a> &middot; <a class="showcase-link" href="{{ '/sv/case-studies/' | relative_url }}">Fallstudier</a> &middot; <a class="showcase-link" href="{{ '/sv/resume/' | relative_url }}">CV</a></p>
+        {% else %}
+        <p class="sidebar-showcase"><a class="showcase-link" href="{{ '/projects/' | relative_url }}">Projects</a> &middot; <a class="showcase-link" href="{{ '/case-studies/' | relative_url }}">Case Studies</a> &middot; <a class="showcase-link" href="{{ '/resume/' | relative_url }}">Resume</a></p>
+        {% endif %}
       </header>
       <section>
         {{ content }}
       </section>
       <footer>
-        <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a></small></p>
+        <p><small>Hosted on GitHub Pages &mdash; Autom8edIT</small></p>
       </footer>
     </div>
   </body>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Hur ett lokalt delat AI-minne gör att AI slutar glömma mellan chattar, håller företagsdata hemma (GDPR) och fungerar som ränta på ränta.">
+  <title>Delat lokalt AI-minne — Fallstudie | Autom8edIT</title>
+  <link rel="stylesheet" href="/case-studies/case-studies.css">
+  <script src="/assets/js/theme.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/sv/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Huvudmeny">
+      <a href="/sv/">Startsida</a>
+      <a href="/sv/projects/">Projekt</a>
+      <a href="/sv/case-studies/" aria-current="page">Fallstudier</a>
+      <a href="/sv/resume/">CV</a>
+      <a class="lang-toggle" href="/case-studies/shared-ai-memory/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <a class="back" href="/sv/case-studies/">&larr; Alla fallstudier</a>
+    <div class="tags"><span class="tag">Lokal AI</span><span class="tag">GDPR-säkert</span><span class="tag">Delat minne</span></div>
+    <h1>Delat lokalt AI-minne: så slutar AI glömma mellan samtal</h1>
+    <p class="lead">Det största hindret med AI i praktiskt arbete är inte att modellerna är dumma — det är att varje ny chatt börjar om från noll, och att känslig företagsdata annars skickas till främmande moln.</p>
+
+    <div class="metrics">
+      <div class="metric"><strong>100 % lokalt</strong><span>All data lagras i egen databas på kontoret</span></div>
+      <div class="metric"><strong>3 tydliga lådor</strong><span>Verifierad manual, diskussion &amp; utkast hålls åtskilda</span></div>
+      <div class="metric"><strong>Valfri AI</strong><span>Byt AI-leverantör utan att förlora en enda anteckning</span></div>
+    </div>
+
+    <figure class="proof">
+      <img src="/case-studies/assets/shared-memory-arch.webp" alt="Arkitektur för delat lokalt AI-minne med tre separata lådor">
+      <figcaption>Principskiss: både lokala AI-modeller och externa kodassistenter pratar med samma lokala databas, medan säkerhet och behörigheter sköts av vanlig, granskbar kod.</figcaption>
+    </figure>
+
+    <h2>Problemet i vardagen</h2>
+    <p>Företag och utvecklare som använder AI idag hamnar nästan alltid i två fällor:</p>
+    <ul>
+      <li><strong>Guldfiskminne:</strong> Så fort du öppnar en ny chatt eller byter verktyg har AI:n glömt hur ditt system fungerar och vilka lösningar som redan testats.</li>
+      <li><strong>Molninlåsning &amp; dataskydd (GDPR):</strong> Man vågar inte klistra in kunddata, interna servernamn eller avtal i externa molntjänster — och vill inte betala dyra licenser per anställd för verktyg som låser in kunskapen.</li>
+    </ul>
+
+    <h2>Lösningen — ett "sparkonto med ränta på ränta"</h2>
+    <p>Istället för att köpa en dyrare dator eller hyra dyrare moln byggde jag en egen lokal kunskapsdatabas (MongoDB) bakom ett snabbt, säkerhetsstyrt kontrollprogram i C++. Alla AI-verktyg — oavsett om det är en lokal modell på egen hårdvara eller en assistent i kodredigeraren — läser och skriver mot samma minne.</p>
+    <p>För att en dålig AI-gissning aldrig ska kunna förstöra företagets manualer delas allt upp i tre tydliga lådor:</p>
+    <ul>
+      <li><strong>Verifierad manual (Golden Records):</strong> Bara lösningar som en människa granskat och godkänt. Det är dessa fakta AI:n litar på först.</li>
+      <li><strong>Diskussioner:</strong> Pågående arbetsloggar så att man kan fortsätta ett jobb dagen efter eller i ett annat verktyg utan att förklara bakgrunden igen.</li>
+      <li><strong>Utkast &amp; Research:</strong> Nya fynd och artiklar ligger tydligt märkta som "overifierade" tills de testats och godkänts.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Säkerhet först:</strong> AI-modellen får aldrig själv bestämma vilka kommandon som får köras på datorn. All behörighetskontroll, tidsbegränsade administratörsrättigheter och loggning ligger i strikt programkod som AI:n inte kan kringgå.
+    </div>
+
+    <h2>Resultatet i praktiken</h2>
+    <ul>
+      <li>En mindre lokal AI-modell som körs helt gratis på en vanlig arbetsstation gick från att bara klara enkla engångsfrågor till att resonera träffsäkert om hela IT-miljön.</li>
+      <li>Varje löst problem gör verktygen snabbare inför nästa uppdrag — kunskapen ackumuleras istället för att försvinna i gamla chattfönster.</li>
+      <li>Helt oberoende av enskilda AI-bolag: kommer en bättre modell imorgon byter man bara modell och behåller hela minnet intakt.</li>
+    </ul>
+
+    <div class="cta">
+      <div>
+        <h2>Vill du läsa den fullständiga tekniska dokumentationen?</h2>
+        <p>Den engelska versionen innehåller djupare arkitekturdetaljer, portar och säkerhetsmekanismer.</p>
+      </div>
+      <a class="cta-btn" href="/case-studies/shared-ai-memory/">Öppna teknisk version (EN)</a>
+    </div>
+
+    <div class="more">
+      <a href="/sv/workspace/"><strong>Se visuella arbetsytan (Workspace) &rarr;</strong><small>Tankekarta och 7 hyllor ovanpå samma lokala databas.</small></a>
+      <a href="/sv/case-studies/pocket-remote-control/"><strong>Nästa fallstudie: Mobil fjärrstyrning (0 kr/mån) &rarr;</strong><small>Styr datorn från fickan utan dyra licenser.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Fallstudier</span>
+    <span><a href="/sv/case-studies/">Alla fallstudier</a> &middot; <a href="/sv/resume/">Svenskt CV</a></span>
+  </footer>
+</body>
+</html>

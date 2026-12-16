@@ -19,19 +19,37 @@
 
 body {
   margin: 0;
-  padding: 5rem 2rem;
-  background: var(--bg);
+  min-height: 100vh;
+  padding: 4rem 1.5rem 3rem;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(22, 43, 84, 0.55) 0, transparent 42%),
+    radial-gradient(circle at 90% 8%, rgba(191, 10, 48, 0.24) 0, transparent 36%),
+    var(--bg);
   color: var(--text);
   font: 16px/1.7 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 .wrapper {
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 3rem 5rem;
+  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: 0;
   width: auto;
   max-width: 1080px;
   margin: 0 auto;
+  border: 1px solid rgba(60, 101, 166, 0.42);
+  border-top: 3px solid #bf0a30;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0d1626;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+body.flashbang .wrapper {
+  border-color: var(--line);
+  border-top: 3px solid #bf0a30;
+  background: var(--bg);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
 }
 
 header,
@@ -42,12 +60,45 @@ footer {
 }
 
 header {
-  position: sticky;
-  top: 3rem;
+  position: static;
   grid-column: 1;
   grid-row: 1;
-  align-self: start;
-  padding: 0;
+  align-self: stretch;
+  padding: 2.2rem 1.5rem 1.25rem;
+  background: linear-gradient(180deg, #101c33 0%, #0b1424 100%);
+  border-right: 1px solid rgba(60, 101, 166, 0.28);
+}
+
+body.flashbang header,
+body.flashbang footer {
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+
+.brand-head {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin-bottom: .75rem;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  fill: #bf0a30;
+  stroke: #e0314b;
+  stroke-width: 1.4;
+}
+
+.brand-mark path {
+  fill: none;
+}
+
+.site-desc {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(191, 10, 48, 0.55);
+  font-size: .9rem;
 }
 
 section {
@@ -55,7 +106,7 @@ section {
   grid-row: 1 / span 2;
   min-width: 0;
   margin: 0;
-  padding: 0;
+  padding: 2.2rem 2.4rem;
   border: 0;
 }
 
@@ -63,7 +114,10 @@ footer {
   position: static;
   grid-column: 1;
   grid-row: 2;
-  align-self: end;
+  align-self: stretch;
+  padding: 1rem 1.5rem 1.8rem;
+  background: #0b1424;
+  border-right: 1px solid rgba(60, 101, 166, 0.28);
 }
 
 h1,
@@ -83,8 +137,8 @@ h3 {
 }
 
 section > h1 {
-  margin-bottom: 1rem;
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  margin-bottom: .65rem;
+  font-size: clamp(2rem, 4.5vw, 2.85rem);
 }
 
 section > h2:first-of-type {
@@ -92,10 +146,37 @@ section > h2:first-of-type {
   font-size: 1.1rem;
   font-weight: 500;
   line-height: 1.6;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+section > h2:not(:first-of-type) {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 2rem 0 .9rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(60, 101, 166, 0.35);
+  font-size: 1.4rem;
+}
+
+section > h2:not(:first-of-type)::before {
+  content: "";
+  width: 4px;
+  height: 1.05em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #dc1c43 0%, #60a5fa 100%);
+  flex-shrink: 0;
+}
+
+body.flashbang section > h2:not(:first-of-type) {
+  border-top-color: var(--line);
 }
 
 header h1 {
-  font-size: 1.3rem;
+  margin: 0;
+  font-size: 1.25rem;
 }
 
 header h1 a,
@@ -252,17 +333,25 @@ footer {
 
 .theme-toggle,
 .lang-toggle {
-  padding: .45rem .75rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
+  padding: .4rem .75rem;
+  border: 1px solid rgba(60, 101, 166, 0.55);
+  border-radius: .45rem;
+  background: #111f38;
   color: var(--text);
   cursor: pointer;
   font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+
+.theme-toggle {
+  border-color: rgba(224, 49, 75, 0.7);
+  background: rgba(191, 10, 48, 0.22);
 }
 
 .theme-toggle:not(.top-controls .theme-toggle) {
@@ -272,12 +361,34 @@ footer {
   z-index: 10;
 }
 
-.theme-toggle:hover,
+.theme-toggle:hover {
+  border-color: #dc1c43;
+  background: #bf0a30;
+  color: #ffffff;
+  text-decoration: none;
+}
+
 .lang-toggle:hover,
 .lang-toggle:focus {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: #dc1c43;
+  background: rgba(191, 10, 48, 0.24);
+  color: #ffffff;
   text-decoration: none;
+}
+
+body.flashbang .theme-toggle,
+body.flashbang .lang-toggle {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+
+body.flashbang .theme-toggle:hover,
+body.flashbang .lang-toggle:hover,
+body.flashbang .lang-toggle:focus {
+  border-color: #bf0a30;
+  background: rgba(191, 10, 48, 0.08);
+  color: #991b1b;
 }
 
 .lang-toggle:focus-visible {
@@ -293,24 +404,45 @@ body.flashbang {
   --muted: #5f6368;
   --accent: #1d4ed8;
   --line: #d5d5db;
+  background: var(--bg);
 }
 
 @media (max-width: 760px) {
   body {
-    padding: 2.5rem 1.25rem;
+    padding: 1rem 0 0;
   }
 
   .wrapper {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
+    grid-template-rows: auto;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
   }
 
   header,
   section,
-  footer {
+  footer,
+  body.flashbang header,
+  body.flashbang footer {
     position: static;
     grid-column: 1;
     grid-row: auto;
+    border-right: 0;
+  }
+
+  header {
+    padding: 1.6rem 1.25rem 1.25rem;
+    border-bottom: 1px solid rgba(60, 101, 166, 0.28);
+  }
+
+  section {
+    padding: 1.6rem 1.25rem;
+  }
+
+  footer {
+    padding: 1rem 1.25rem 1.5rem;
+    border-top: 1px solid rgba(60, 101, 166, 0.28);
   }
 
   .top-controls {
@@ -338,18 +470,32 @@ body.flashbang {
     --muted: #5f6368;
     --accent: #202124;
     --line: #d5d5db;
+    background: #fff;
     padding: .4in;
     font-size: 12pt;
   }
 
-  .wrapper {
+  .wrapper,
+  body.flashbang .wrapper {
     display: block;
     max-width: none;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
   }
 
   header,
-  footer {
+  footer,
+  body.flashbang header,
+  body.flashbang footer {
     position: static;
+    background: #fff;
+    border: 0;
+  }
+
+  section > h2:not(:first-of-type)::before {
+    display: none;
   }
 
   .top-controls,

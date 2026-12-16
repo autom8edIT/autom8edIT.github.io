@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Fjärrstyr Windows, Mac och Linux från din iPhone, iPad eller Android för 0 kr/mån — säkert, privat och utan tunga bakgrundsprogram.">
+  <title>Fjärrstyr datorn från mobilen (0 kr/mån) | Autom8edIT</title>
+  <link rel="stylesheet" href="/case-studies/case-studies.css">
+  <script src="/assets/js/theme.js" defer></script>
+  <style>
+    .remote-hero { display: flex; align-items: center; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
+    .remote-logo { width: 64px; height: 64px; flex-shrink: 0; border-radius: 16px; border: 1px solid #e0314b88; background: linear-gradient(145deg, #0b1830, #160a18); padding: 10px; }
+    .remote-logo svg { width: 100%; height: 100%; fill: #ff2e54; stroke: #ff2e54; stroke-width: 1.4; }
+    .remote-logo svg path { fill: none; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 28px; }
+    .btn-secondary { display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .btn-secondary:hover { border-color: var(--crimson-hi); color: #ffffff; }
+    body.flashbang .btn-secondary:hover { color: var(--accent); }
+    .arch-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+    .arch-table th, .arch-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .arch-table th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/sv/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Huvudmeny">
+      <a href="/sv/">Startsida</a>
+      <a href="/sv/projects/">Projekt</a>
+      <a href="/sv/case-studies/">Fallstudier</a>
+      <a href="/sv/mfa/">Autom8ed Vault</a>
+      <a href="/sv/resume/">CV</a>
+      <a class="lang-toggle" href="/remote/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <div class="tags"><span class="tag">iPhone &amp; Android</span><span class="tag">0 kr / mån</span><span class="tag">Privat &amp; krypterat</span></div>
+
+    <div class="remote-hero">
+      <div class="remote-logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M10 12 29 9 30 29 12 30Z M10 12 30 29 M29 9 12 30"/><circle cx="10" cy="12" r="4"/><circle cx="29" cy="9" r="4"/><circle cx="30" cy="29" r="4"/><circle cx="12" cy="30" r="4"/></svg>
+      </div>
+      <div>
+        <h1 style="margin:0 0 6px;">Fjärrstyr datorn från mobilen</h1>
+        <p class="lead" style="margin:0;">Håll koll på och styr Windows-, Mac- och Linux-datorer direkt från din iPhone, iPad eller Android — helt utan månadskostnader, utan öppna portar mot internet och utan sega bakgrundsprogram.</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a class="cta-btn" href="/sv/case-studies/pocket-remote-control/">Läs hela fallstudien</a>
+      <a class="btn-secondary" href="https://github.com/usrname1git/GodBrain/blob/main/docs/phone-control.md">Teknisk guide (GitHub)</a>
+      <a class="btn-secondary" href="/sv/workspace/">GodBrain Workspace</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><strong>0 kr / mån</strong><span>Inga licenser för TeamViewer, AnyDesk eller Splashtop</span></div>
+      <div class="metric"><strong>Helt privat</strong><span>Endast åtkomligt via krypterat privat nätverk — aldrig öppet på internet</span></div>
+      <div class="metric"><strong>Startas vid behov</strong><span>Fjärrskrivbordet ligger avstängt tills ett tryck på mobilen väcker det</span></div>
+    </div>
+
+    <figure class="proof phone-frame">
+      <img src="/projects/assets/remote-control/PHONEDASHBOARD.webp" alt="Mobil översiktspanel som visar datorns status, grafikkortsminne och aktiva tjänster">
+      <figcaption>Privat mobilsida: snabb överblick över datorns viktigaste tjänster och belastning utan att ändra något på datorn.</figcaption>
+    </figure>
+
+    <h2>Varför skilja på överblick och fjärrstyrning?</h2>
+    <p>Kommersiella fjärrstyrningsprogram kostar ofta flera hundra kronor i månaden per dator, lämnar tunga program igång hela tiden eller innebär säkerhetsrisker om konton kapas. Genom att dela upp funktionen i tre enkla steg löser man alla tre problemen samtidigt:</p>
+
+    <table class="arch-table">
+      <thead>
+        <tr><th>Steg</th><th>Så funkar det</th><th>Trygghet i praktiken</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. Snabb överblick</strong></td><td>En enkel privat webbsida i mobilen över krypterad VPN (Tailscale).</td><td><strong>Helt skrivskyddad.</strong> Kan bara visa status — kan aldrig starta om datorn, ändra filer eller skicka kommandon.</td></tr>
+        <tr><td><strong>2. Väcks på beställning</strong></td><td>En enkel knapp (genväg) på mobilen skickar en säker startsignal till datorn.</td><td>Fjärrskrivbordsprogrammet (RustDesk) är helt avstängt till vardags och drar varken ström eller prestanda förrän du trycker på knappen.</td></tr>
+        <tr><td><strong>3. Full skärmstyrning</strong></td><td>Mobilappen ansluter direkt till datorn över ditt privata nätverk.</td><td>Du ser hela skrivbordet och kan göra vad du behöver — när du är klar stängs tjänsten ner igen.</td></tr>
+      </tbody>
+    </table>
+
+    <figure class="proof">
+      <img src="/projects/assets/remote-control/IOSWORKFLOW.webp" alt="Tre steg: tryck på mobilgenväg, datorn startar fjärrtjänsten och verifierar den, full skärmstyrning öppnas">
+      <figcaption>Hela flödet från fickan på några sekunder: tryck på genvägen, vänta på klartecken och styr datorn direkt.</figcaption>
+    </figure>
+
+    <h2>Vad du kan göra direkt från telefonen</h2>
+    <ul>
+      <li><strong>Se att allt rullar:</strong> Kontrollera att servrar, databaser och lokala AI-tjänster fungerar som de ska — direkt från soffan eller tåget.</li>
+      <li><strong>Ta över skärmen när det verkligen behövs:</strong> Starta full fjärrstyrning på beställning och stäng av den efteråt så datorn hålls ren och snabb.</li>
+      <li><strong>Fungerar på allt:</strong> Samma upplägg funkar för Windows, Mac och Linux från både iPhone och Android.</li>
+    </ul>
+
+    <div class="cta">
+      <div>
+        <h2>Vill ditt företag ha säker fjärråtkomst utan dyra licenser?</h2>
+        <p>Jag sätter upp privata, lättskötta fjärrlösningar utan molninlåsning för små och medelstora team.</p>
+      </div>
+      <a class="cta-btn" href="mailto:joel.larsson@autom8ed.me">Kontakta mig</a>
+    </div>
+
+    <div class="more">
+      <a href="/sv/workspace/"><strong>Utforska GodBrain Workspace &rarr;</strong><small>Lokalt kunskapsverktyg med tankekarta och 7 hyllor.</small></a>
+      <a href="/sv/projects/"><strong>Se alla projekt &rarr;</strong><small>Skärmdumpar på samtliga egenbyggda verktyg.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Mobil fjärrstyrning</span>
+    <span><a href="/sv/">Tillbaka till startsidan</a></span>
+  </footer>
+</body>
+</html>
