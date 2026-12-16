@@ -27,9 +27,16 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: var(--bg);
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 10% 0%, rgba(22, 43, 84, 0.55) 0, transparent 42%),
+      radial-gradient(circle at 90% 8%, rgba(191, 10, 48, 0.24) 0, transparent 36%),
+      var(--bg);
     color: var(--text);
     font: 16px/1.7 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  body.flashbang {
+    background: var(--bg);
   }
   a {
     color: var(--accent);
@@ -47,23 +54,50 @@
     grid-template-columns: 260px minmax(0, 1fr);
     max-width: 1080px;
     margin: 2rem auto;
-    border: 1px solid var(--line);
+    border: 1px solid rgba(60, 101, 166, 0.42);
+    border-top: 3px solid #bf0a30;
     border-radius: 12px;
     overflow: hidden;
+    background: #0d1626;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  }
+  body.flashbang .page {
+    border-color: var(--line);
+    border-top: 3px solid #bf0a30;
     background: var(--bg);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
   }
   aside {
     padding: 2.2rem 1.5rem;
-    background: var(--surface);
+    background: linear-gradient(180deg, #101c33 0%, #0b1424 100%);
+    border-right: 1px solid rgba(60, 101, 166, 0.28);
   }
+  body.flashbang aside {
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+  }
+  .brand-head {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    fill: #bf0a30;
+    stroke: #e0314b;
+    stroke-width: 1.4;
+  }
+  .brand-mark path { fill: none; }
   main { min-width: 0; padding: 2.2rem 2.4rem; }
   h1, h2, h3 { color: var(--text); line-height: 1.2; letter-spacing: -.025em; }
-  h1 { margin: 0; font-size: 2rem; }
+  h1 { margin: 0; font-size: 1.85rem; }
   .role { margin-top: .6rem; color: var(--muted); font-weight: 500; }
   aside h2 {
     margin-top: 1.8rem;
     padding-bottom: .35rem;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid rgba(191, 10, 48, 0.55);
     font-size: .85rem;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -73,8 +107,19 @@
   main h2 {
     margin: 2.2rem 0 .9rem;
     padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid rgba(60, 101, 166, 0.35);
     font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+  }
+  main h2::before {
+    content: "";
+    width: 4px;
+    height: 1.05em;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #dc1c43 0%, #60a5fa 100%);
+    flex-shrink: 0;
   }
   main h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
   .summary { font-size: 1rem; }
@@ -90,36 +135,68 @@
   .date { color: var(--muted); font-size: .88rem; }
   .job ul { margin: .45rem 0 0; padding-left: 1.15rem; }
   .job li { margin: .25rem 0; }
-  .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .45rem; }
   .tag {
-    padding: .25rem .6rem;
-    border: 1px solid var(--line);
+    display: inline-flex;
+    align-items: center;
+    padding: .28rem .68rem;
+    border: 1px solid rgba(60, 101, 166, 0.5);
     border-radius: 999px;
-    background: var(--surface);
+    background: #111f38;
+    color: var(--text);
     font-size: .82rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color .15s ease, background-color .15s ease, transform .12s ease;
+  }
+  .tag:hover {
+    border-color: #dc1c43;
+    background: rgba(191, 10, 48, 0.24);
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+  body.flashbang .tag {
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--text);
+  }
+  body.flashbang .tag:hover {
+    border-color: #bf0a30;
+    background: rgba(191, 10, 48, 0.08);
+    color: #991b1b;
   }
   .print-link {
     display: flex;
     justify-content: flex-end;
-    gap: .7rem;
+    gap: .85rem;
     align-items: center;
     flex-wrap: wrap;
     max-width: 1080px;
     padding: 0 1rem;
     margin: 1rem auto -1rem;
+    font-size: .9rem;
   }
   .theme-toggle {
-    padding: .35rem .65rem;
-    border: 1px solid var(--line);
-    border-radius: .4rem;
-    background: var(--surface);
+    padding: .35rem .7rem;
+    border: 1px solid rgba(224, 49, 75, 0.7);
+    border-radius: .45rem;
+    background: rgba(191, 10, 48, 0.22);
     color: var(--text);
     cursor: pointer;
     font: inherit;
+    font-weight: 600;
   }
-  .theme-toggle:hover { border-color: var(--accent); }
+  .theme-toggle:hover { border-color: #dc1c43; background: #bf0a30; color: #ffffff; }
+  body.flashbang .theme-toggle {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--text);
+  }
+  body.flashbang .theme-toggle:hover { border-color: var(--accent); background: var(--surface); color: var(--accent); }
   @media (max-width: 760px) {
     .page { grid-template-columns: minmax(0, 1fr); margin: 1rem 0 0; border-radius: 0; border-right: 0; border-left: 0; }
+    aside { border-right: 0; border-bottom: 1px solid var(--line); }
     main, aside { padding: 1.6rem 1.25rem; }
     .print-link { justify-content: flex-start; margin: 1rem 0 0; }
   }
@@ -132,14 +209,18 @@
       --muted: #5f6368;
       --accent: #202124;
       --line: #d5d5db;
+      background: #fff;
       font-size: 10pt;
       line-height: 1.4;
     }
-    .page { grid-template-columns: 220px minmax(0, 1fr); margin: 0; border: 0; border-radius: 0; overflow: visible; max-width: none; }
+    .page { grid-template-columns: 220px minmax(0, 1fr); margin: 0; border: 0; border-radius: 0; overflow: visible; max-width: none; background: #fff; box-shadow: none; }
+    aside { background: #fff; border-right: 1px solid #d5d5db; }
     main, aside { padding: 1rem; }
     main h2 { margin-top: 1.3rem; padding-top: .8rem; font-size: 1.15rem; break-after: avoid; }
+    main h2::before { display: none; }
     .job-header, .job h3 { break-after: avoid; }
     .print-link { display: none; }
+    .tag { background: #fff; border-color: #d5d5db; color: #202124; }
     a { color: inherit; text-decoration: none; }
   }
 </style>
@@ -148,12 +229,19 @@
 <body>
 <div class="print-link">
   <a href="/" aria-label="Return to portfolio">Portfolio</a>
-  <a href="#" onclick="window.print(); return false;">Print or save as PDF</a>
+  <a href="/workspace/">Workspace</a>
+  <a href="/remote/">Remote</a>
+  <a href="/projects/">Projects</a>
+  <a href="/case-studies/">Case Studies</a>
+  <a href="#" onclick="window.print(); return false;">Print / PDF</a>
   <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Flashbang mode</button>
 </div>
 <div class="page">
   <aside>
-    <h1>Joel Larsson</h1>
+    <div class="brand-head">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 12 29 9 30 29 12 30Z M10 12 30 29 M29 9 12 30"/><circle cx="10" cy="12" r="4"/><circle cx="29" cy="9" r="4"/><circle cx="30" cy="29" r="4"/><circle cx="12" cy="30" r="4"/></svg>
+      <h1>Joel Larsson</h1>
+    </div>
     <div class="role">Senior SRE<br>Infrastructure Automation Engineer</div>
 
     <h2>Contact</h2>
@@ -257,10 +345,11 @@
       </ul>
     </div>
     <div class="job">
-      <div class="job-header"><h3>IT Technician</h3><span class="date">2009 - 2012</span></div>
+      <div class="job-header"><h3>System Administrator</h3><span class="date">2009 - 2012</span></div>
       <div class="org">Mannheimer Swartling</div>
       <ul>
-        <li>Delivered endpoint support and systems administration in a demanding legal environment.</li>
+        <li>Delivered systems administration and endpoint support from the Stockholm headquarters for employees across international offices including Frankfurt, New York, Brussels, and Hong Kong.</li>
+        <li>Traveled on-site to the Frankfurt office to collaborate directly with local IT and strengthen cross-office operations.</li>
       </ul>
     </div>
     <div class="job">
@@ -281,18 +370,27 @@
     </div>
 
     <h2>Technology</h2>
-    <div class="tags">
-      <span class="tag">PowerShell</span><span class="tag">Bash</span>
-      <span class="tag">Python</span>
-      <span class="tag">C/C++</span><span class="tag">Go</span>
-      <span class="tag">Rust</span><span class="tag">Windows</span>
-      <span class="tag">Linux</span><span class="tag">macOS</span>
-      <span class="tag">Active Directory</span><span class="tag">Microsoft 365</span>
-      <span class="tag">Entra ID</span><span class="tag">Intune</span>
-      <span class="tag">DNS/DHCP</span><span class="tag">Routing/VLAN/VPN</span>
-      <span class="tag">VMware</span><span class="tag">Hyper-V</span>
-      <span class="tag">MongoDB</span><span class="tag">Hugging Face</span>
-      <span class="tag">GitHub Actions</span>
+    <div class="tags" aria-label="Technology links to live projects and case studies">
+      <a class="tag" href="/projects/">PowerShell</a>
+      <a class="tag" href="https://github.com/autom8edIT/SREBrain">Bash</a>
+      <a class="tag" href="https://github.com/usrname1git/GodBrain">Python</a>
+      <a class="tag" href="/workspace/">C/C++</a>
+      <a class="tag" href="https://github.com/autom8edIT/SREBrain">Go</a>
+      <a class="tag" href="https://github.com/usrname1git/GodBrain">Rust</a>
+      <a class="tag" href="/case-studies/windows-bluetooth-hci/">Windows</a>
+      <a class="tag" href="https://github.com/autom8edIT/SREBrain">Linux</a>
+      <a class="tag" href="/remote/">macOS</a>
+      <a class="tag" href="/case-studies/brave-policy-lockdown/">Active Directory</a>
+      <a class="tag" href="/mfa/">Microsoft 365</a>
+      <a class="tag" href="/mfa/">Entra ID</a>
+      <a class="tag" href="/case-studies/brave-policy-lockdown/">Intune</a>
+      <a class="tag" href="https://github.com/autom8edIT/SREBrain">DNS/DHCP</a>
+      <a class="tag" href="/remote/">Routing/VLAN/VPN</a>
+      <a class="tag" href="/projects/">VMware</a>
+      <a class="tag" href="/projects/">Hyper-V</a>
+      <a class="tag" href="/workspace/">MongoDB</a>
+      <a class="tag" href="/case-studies/shared-ai-memory/">Hugging Face</a>
+      <a class="tag" href="https://github.com/autom8edIT/SREBrain/actions">GitHub Actions</a>
     </div>
   </main>
 </div>
