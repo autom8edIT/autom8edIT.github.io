@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Autom8ed Vault: godkänt tillägg i Chrome Web Store för 2FA-inloggningskoder direkt i webbläsaren. 100 % lokalt krypterat, utan moln eller spårning.">
+  <title>Autom8ed Vault — Säkra 2FA-koder direkt i webbläsaren | Autom8edIT</title>
+  <link rel="stylesheet" href="/case-studies/case-studies.css">
+  <script src="/assets/js/theme.js" defer></script>
+  <style>
+    .mfa-hero { display: flex; align-items: center; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
+    .mfa-hero img { width: 72px; height: 72px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 28px; }
+    .btn-secondary { display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .btn-secondary:hover { border-color: var(--crimson-hi); color: #ffffff; }
+    body.flashbang .btn-secondary:hover { color: var(--accent); }
+    .perm-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+    .perm-table th, .perm-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    .perm-table th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/sv/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Huvudmeny">
+      <a href="/sv/">Startsida</a>
+      <a href="/sv/projects/">Projekt</a>
+      <a href="/sv/case-studies/">Fallstudier</a>
+      <a href="/sv/mfa/" aria-current="page">Autom8ed Vault</a>
+      <a href="/sv/resume/">CV</a>
+      <a class="lang-toggle" href="/mfa/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <div class="tags"><span class="tag">Chrome Web Store</span><span class="tag">Bank-klassad kryptering</span><span class="tag">100 % lokalt</span><span class="tag">Öppen källkod</span></div>
+
+    <div class="mfa-hero">
+      <img src="/mfa/assets/icon128.png" alt="Autom8ed Vault ikon">
+      <div>
+        <h1 style="margin:0 0 6px;">Autom8ed Vault: 2FA-koder direkt i webbläsaren</h1>
+        <p class="lead" style="margin:0;">Slipp leta fram mobilen varje gång en sida frågar efter en 6-siffrig engångskod. Snabb, lokalt krypterad tvåstegsautentisering direkt i Chrome, Brave eller Edge — helt utan moln.</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a class="cta-btn" href="https://chromewebstore.google.com/detail/hcgkcneciaephapjnpikeafoibdekphi">Installera i Chrome Web Store</a>
+      <a class="btn-secondary" href="https://github.com/autom8edIT/Chrome-MFA-extension">Se källkod på GitHub</a>
+      <a class="btn-secondary" href="/mfa/privacy/">Integritetspolicy (EN)</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><strong>AES-256</strong><span>Starkt krypterat valv låst med ditt eget huvudlösenord</span></div>
+      <div class="metric"><strong>0 moln / 0 spårning</strong><span>Dina nycklar lämnar aldrig din egen dator</span></div>
+      <div class="metric"><strong>1 klick / Ctrl+Shift+L</strong><span>Fyller i den 6-siffriga koden automatiskt på valda sidor</span></div>
+    </div>
+
+    <h2>Varför jag byggde det</h2>
+    <p>Att plocka upp telefonen, låsa upp den, öppna en autentiseringsapp, läsa av 6 siffror och skriva in dem manuellt tiotals gånger om dagen stjäl fokus och skapar helt onödig friktion.</p>
+    <p>Autom8ed Vault sparar dina engångskoder krypterat lokalt i webbläsaren — så du kan logga in på en sekund även om mobilen ligger i ett annat rum eller har slut på batteri. Med krypterad säkerhetskopia tar du enkelt med dig valvet till en ny dator.</p>
+
+    <h2>Viktigaste funktionerna</h2>
+    <ul>
+      <li><strong>Enkel flytt från Google Authenticator:</strong> Importera enskilda konton eller flytta hela listan från Google Authenticator på en gång.</li>
+      <li><strong>Separata profiler (arbetsytor):</strong> Håll isär privata inloggningar, jobbkonton och olika kunduppdrag i egna valv.</li>
+      <li><strong>Fyll i koden på ett klick:</strong> Klicka på tillägget eller tryck <code>Ctrl+Shift+L</code> (<code>Cmd+Shift+L</code> på Mac) — koden fylls bara i på webbplatser du själv godkänt.</li>
+      <li><strong>Inga servrar, inga avgifter:</strong> Tillägget pratar inte med någon extern server och läser aldrig din webbhistorik. När du stänger webbläsaren låses valvet automatiskt igen.</li>
+    </ul>
+
+    <h2>Minimala behörigheter (läser aldrig din webbhistorik)</h2>
+    <table class="perm-table">
+      <thead>
+        <tr><th>Behörighet</th><th>Varför den behövs</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>storage</code></td><td>Sparar ditt krypterade valv lokalt på din egen dator.</td></tr>
+        <tr><td><code>activeTab</code></td><td>Tillfällig åtkomst till nuvarande flik enbart när du själv klickar på tillägget.</td></tr>
+        <tr><td><code>scripting</code></td><td>Fyller i den 6-siffriga koden i inloggningsrutan på sidor du godkänt.</td></tr>
+        <tr><td><code>clipboardWrite</code></td><td>Kopierar koden till urklipp om du vill klistra in den i ett annat program.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="cta">
+      <div>
+        <h2>Granskad och publicerad i Chrome Web Store — gratis och öppen källkod</h2>
+        <p>Fungerar direkt i Chrome, Brave och Edge. Källkoden ligger helt öppen på GitHub för granskning.</p>
+      </div>
+      <a class="cta-btn" href="https://chromewebstore.google.com/detail/hcgkcneciaephapjnpikeafoibdekphi">Lägg till i Chrome / Brave</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Autom8ed Vault</span>
+    <span><a href="/sv/">Startsida</a> &middot; <a href="/mfa/privacy/">Integritetspolicy</a> &middot; <a href="mailto:support@autom8ed.me">Support</a></span>
+  </footer>
+</body>
+</html>

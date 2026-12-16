@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Hur en fabriksritning med 6 721 moderkortskomponenter avkodades och matchades 1:1 mot ett mobilfoto för att hitta en säker mätpunkt utan chansning.">
+  <title>Hårdvarudetektiv: 6 721 moderkortskomponenter — Fallstudie | Autom8edIT</title>
+  <link rel="stylesheet" href="/case-studies/case-studies.css">
+  <script src="/assets/js/theme.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/sv/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Huvudmeny">
+      <a href="/sv/">Startsida</a>
+      <a href="/sv/projects/">Projekt</a>
+      <a href="/sv/case-studies/" aria-current="page">Fallstudier</a>
+      <a href="/sv/resume/">CV</a>
+      <a class="lang-toggle" href="/case-studies/z790-bios-boardview/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <a class="back" href="/sv/case-studies/">&larr; Alla fallstudier</a>
+    <div class="tags"><span class="tag">Hårdvara</span><span class="tag">Analys</span><span class="tag">Precision</span></div>
+    <h1>Hårdvarudetektiv: att matcha ett mobilfoto mot 6 721 komponenter på ett moderkort</h1>
+    <p class="lead">En övning i metodiskt ingenjörsarbete: när forumråd på internet visar sig vara felaktiga går man ner till källmaterialet — fabriksritning och programkod — och bevisar vad som faktiskt stämmer.</p>
+
+    <div class="metrics">
+      <div class="metric"><strong>6 721 delar</strong><span>Komplett fabriksritning utläst och genomsökt</span></div>
+      <div class="metric"><strong>1,0 &times; 0,5 mm</strong><span>Rätt kontakt identifierad på millimetern via foto</span></div>
+      <div class="metric"><strong>6,5 mm avstånd</strong><span>4&times; säkrare mätpunkter hittade på samma krets</span></div>
+    </div>
+
+    <figure class="proof">
+      <img src="/case-studies/assets/z790-sr104-macro.webp" alt="Närbildsfoto på moderkortet med den 1 mm stora kontakten SR104 utmärkt">
+      <figcaption>Mobilfoto matchat mot fabriksritningen: istället för att chansa vid en 1 mm-kontakt kunde exakt rätt punkt — och säkrare, glesare mätpunkter på samma bana — bekräftas i förväg.</figcaption>
+    </figure>
+
+    <h2>Vad utmaningen handlade om</h2>
+    <p>På avancerade moderkort är delar av den inbyggda mjukvaran (BIOS/firmware) låst från fabrik utan publik manual. På tekniska forum cirkulerade flera gissningar om mjukvarugenvägar som i praktiken inte fungerade — och på själva kretskortet fanns ingen text tryckt vid den aktuella 1 mm stora lödpunkten.</p>
+
+    <h2>Metodiskt arbete istället för chansning</h2>
+    <ol>
+      <li><strong>Verifiera i koden först:</strong> Genom att granska själva firmware-filen bekräftades direkt att forumens mjukvarugenvägar var blockerade av hårdvarulås — vilket sparade timmar av döda spår.</li>
+      <li><strong>Läs ut fabriksritningen:</strong> Kretskortets egen CAD-ritning (6 721 komponenter och kopplingsbanor) gjordes sökbar så varje signalväg kunde följas exakt.</li>
+      <li><strong>Matcha foto mot ritning &amp; hitta säkrare alternativ:</strong> Ett vanligt närbildsfoto från iPhone bekräftade exakt position för punkten (<code>SR104</code>, 1,0 &times; 0,5 mm) och lät oss kartlägga ett alternativt mätpar med <strong>6,5 mm avstånd</strong> på exakt samma elektriska bana — långt mindre risk för slint eller kortslutning.</li>
+    </ol>
+
+    <div class="callout">
+      <strong>Vad det här visar för en kund:</strong> Oavsett om problemet sitter i molnet, i Windows, i nätverket eller på ett fysiskt kretskort stannar jag inte vid "det verkar omöjligt" — jag går systematiskt ner till grundfakta tills svaret är bevisat.
+    </div>
+
+    <div class="cta">
+      <div>
+        <h2>Vill du se de fullständiga firmware- och CAD-detaljerna?</h2>
+        <p>Den engelska djupdykningen går igenom disassemblering, koordinater och signalnamn.</p>
+      </div>
+      <a class="cta-btn" href="/case-studies/z790-bios-boardview/">Teknisk version (EN)</a>
+    </div>
+
+    <div class="more">
+      <a href="/sv/case-studies/shared-ai-memory/"><strong>Delat lokalt AI-minne &rarr;</strong><small>Så bygger man en lokal kunskapsbas med ränta på ränta.</small></a>
+      <a href="/sv/resume/"><strong>Läs mitt svenska CV &rarr;</strong><small>Nära 20 års erfarenhet från enterprise, juridik och drift.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Fallstudier</span>
+    <span><a href="/sv/case-studies/">Alla fallstudier</a> &middot; <a href="/sv/resume/">Svenskt CV</a></span>
+  </footer>
+</body>
+</html>

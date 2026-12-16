@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Hur mätning direkt på radiosignalen avslöjade två olika Bluetooth-fel på under 60 sekunder utan att installera om drivrutiner i blindo.">
+  <title>Bluetooth-felsökning på 60 sekunder — Fallstudie | Autom8edIT</title>
+  <link rel="stylesheet" href="/case-studies/case-studies.css">
+  <script src="/assets/js/theme.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/sv/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Huvudmeny">
+      <a href="/sv/">Startsida</a>
+      <a href="/sv/projects/">Projekt</a>
+      <a href="/sv/case-studies/" aria-current="page">Fallstudier</a>
+      <a href="/sv/resume/">CV</a>
+      <a class="lang-toggle" href="/case-studies/windows-bluetooth-hci/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <a class="back" href="/sv/case-studies/">&larr; Alla fallstudier</a>
+    <div class="tags"><span class="tag">Felsökning</span><span class="tag">Grundorsaksanalys</span><span class="tag">Windows</span></div>
+    <h1>Hitta Bluetooth-fel på 60 sekunder istället för att gissa</h1>
+    <p class="lead">När hörlurar eller möss vägrar koppla upp i Windows säger nästan alla guider "installera om drivrutinerna och starta om". Här visade en 60-sekunders signalmätning de verkliga felen direkt.</p>
+
+    <div class="metrics">
+      <div class="metric"><strong>-35 dB tapp</strong><span>3 162&times; svagare radiosignal uppmätt</span></div>
+      <div class="metric"><strong>0 &rarr; 31 enheter</strong><span>Bluetooth återställd direkt efter antennfix</span></div>
+      <div class="metric"><strong>&lt; 0,5 sek</strong><span>Snabb och ren ihopparning när orsaken hittats</span></div>
+    </div>
+
+    <figure class="proof">
+      <img src="/case-studies/assets/bt-hci-wire.webp" alt="Översikt av de två Bluetooth-incidenterna och hur radiosignalen avslöjade båda felen">
+      <figcaption>Två helt olika fel som såg identiska ut för användaren — men som avslöjades omedelbart när man tittade på själva trafiken istället för att gissa.</figcaption>
+    </figure>
+
+    <h2>Vad som hände (två fall som såg likadana ut)</h2>
+    <ul>
+      <li><strong>Fall 1 — En telefon som "kapade" hörlurarna i tysthet:</strong> Windows sa bara att parkopplingen misslyckades. Genom att spela in vad Bluetooth-radion faktiskt svarade syntes det direkt att hörlurarnas enkla chip redan var låst mot en iPhone bredvid — drivrutinen i Windows hade inte ett enda fel.</li>
+      <li><strong>Fall 2 — En osynligt lossnad antennkabel:</strong> Bluetooth hittade plötsligt 0 enheter. Eftersom Wi-Fi och Bluetooth delar samma externa antenn gick det på sekunder att mäta Wi-Fi-signalstyrkan: den hade fallit <strong>35 dB (över 3 000 gånger svagare)</strong>. En enkel kontroll av antennkontakten på baksidan av datorn löste felet direkt — från 0 till 31 synliga enheter på en sekund.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Lärdomen för IT-drift:</strong> Timmar går förlorade när support följer generiska checklistor ("installera om Windows/drivrutiner"). Med rätt mätpunkt i botten av kedjan hittar man sanningen på en minut.
+    </div>
+
+    <div class="cta">
+      <div>
+        <h2>Vill du se de exakta ETW- och radiokommandona?</h2>
+        <p>Den engelska tekniska versionen visar hela inspelnings- och mätkedjan.</p>
+      </div>
+      <a class="cta-btn" href="/case-studies/windows-bluetooth-hci/">Teknisk version (EN)</a>
+    </div>
+
+    <div class="more">
+      <a href="/sv/case-studies/cs2-core0-process-lasso/"><strong>Nästa: Varför "medelvärde" ljuger i prestandatester &rarr;</strong><small>Så avslöjade mätdata ett program som gjorde datorn 70 % ryckigare.</small></a>
+      <a href="/sv/case-studies/z790-bios-boardview/"><strong>Hårdvarudetektiv: 6 721 moderkortskomponenter &rarr;</strong><small>Att matcha ett mobilfoto till en 1 mm-kontakt.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Fallstudier</span>
+    <span><a href="/sv/case-studies/">Alla fallstudier</a> &middot; <a href="/sv/resume/">Svenskt CV</a></span>
+  </footer>
+</body>
+</html>

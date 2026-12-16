@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Joel Larsson — Senior IT-arkitekt, felsökningsspecialist och automationsingenjör i Sverige med nära 20 års erfarenhet.">
+<title>Joel Larsson — CV | Senior IT-arkitekt &amp; Automationsspecialist</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #111113;
+    --surface: #1c1c1f;
+    --text: #ededef;
+    --muted: #a1a1aa;
+    --accent: #8ab4f8;
+    --line: #38383f;
+  }
+  body.flashbang {
+    color-scheme: light;
+    --bg: #fafafa;
+    --surface: #f1f2f4;
+    --text: #202124;
+    --muted: #5f6368;
+    --accent: #1d4ed8;
+    --line: #d5d5db;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 10% 0%, rgba(22, 43, 84, 0.55) 0, transparent 42%),
+      radial-gradient(circle at 90% 8%, rgba(191, 10, 48, 0.24) 0, transparent 36%),
+      var(--bg);
+    color: var(--text);
+    font: 16px/1.7 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  body.flashbang {
+    background: var(--bg);
+  }
+  a {
+    color: var(--accent);
+    overflow-wrap: anywhere;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .25em;
+  }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, .theme-toggle:focus-visible, .lang-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+  }
+  .page {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    max-width: 1080px;
+    margin: 2rem auto;
+    border: 1px solid rgba(60, 101, 166, 0.42);
+    border-top: 3px solid #bf0a30;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0d1626;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  }
+  body.flashbang .page {
+    border-color: var(--line);
+    border-top: 3px solid #bf0a30;
+    background: var(--bg);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  }
+  aside {
+    padding: 2.2rem 1.5rem;
+    background: linear-gradient(180deg, #101c33 0%, #0b1424 100%);
+    border-right: 1px solid rgba(60, 101, 166, 0.28);
+  }
+  body.flashbang aside {
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+  }
+  .brand-head {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    fill: #bf0a30;
+    stroke: #e0314b;
+    stroke-width: 1.4;
+  }
+  .brand-mark path { fill: none; }
+  main { min-width: 0; padding: 2.2rem 2.4rem; }
+  h1, h2, h3 { color: var(--text); line-height: 1.2; letter-spacing: -.025em; }
+  h1 { margin: 0; font-size: 1.85rem; }
+  .role { margin-top: .6rem; color: var(--muted); font-weight: 500; }
+  aside h2 {
+    margin-top: 1.8rem;
+    padding-bottom: .35rem;
+    border-bottom: 1px solid rgba(191, 10, 48, 0.55);
+    font-size: .85rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  aside p, aside li { font-size: .88rem; }
+  aside ul { padding-left: 1.1rem; }
+  main h2 {
+    margin: 2.2rem 0 .9rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(60, 101, 166, 0.35);
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+  }
+  main h2::before {
+    content: "";
+    width: 4px;
+    height: 1.05em;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #dc1c43 0%, #60a5fa 100%);
+    flex-shrink: 0;
+  }
+  main h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .summary { font-size: 1rem; }
+  .job { margin: 1rem 0 1.25rem; }
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .job h3 { margin: 0; font-size: 1rem; }
+  .org { color: var(--text); font-weight: 600; }
+  .date { color: var(--muted); font-size: .88rem; }
+  .job ul { margin: .45rem 0 0; padding-left: 1.15rem; }
+  .job li { margin: .25rem 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: .28rem .68rem;
+    border: 1px solid rgba(60, 101, 166, 0.5);
+    border-radius: 999px;
+    background: #111f38;
+    color: var(--text);
+    font-size: .82rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color .15s ease, background-color .15s ease, transform .12s ease;
+  }
+  .tag:hover {
+    border-color: #dc1c43;
+    background: rgba(191, 10, 48, 0.24);
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+  body.flashbang .tag {
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--text);
+  }
+  body.flashbang .tag:hover {
+    border-color: #bf0a30;
+    background: rgba(191, 10, 48, 0.08);
+    color: #991b1b;
+  }
+  .print-link {
+    display: flex;
+    justify-content: flex-end;
+    gap: .85rem;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 1080px;
+    padding: 0 1rem;
+    margin: 1rem auto -1rem;
+    font-size: .9rem;
+  }
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: .35rem .7rem;
+    border: 1px solid rgba(60, 101, 166, 0.55);
+    border-radius: .45rem;
+    background: #111f38;
+    color: var(--text);
+    text-decoration: none;
+    font: inherit;
+    font-weight: 600;
+    transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+  }
+  .lang-toggle:hover { border-color: #dc1c43; background: rgba(191, 10, 48, 0.24); color: #ffffff; text-decoration: none; }
+  body.flashbang .lang-toggle { border-color: var(--line); background: var(--surface); color: var(--text); }
+  body.flashbang .lang-toggle:hover { border-color: #bf0a30; background: rgba(191, 10, 48, 0.08); color: #991b1b; }
+  .theme-toggle {
+    padding: .35rem .7rem;
+    border: 1px solid rgba(224, 49, 75, 0.7);
+    border-radius: .45rem;
+    background: rgba(191, 10, 48, 0.22);
+    color: var(--text);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+  }
+  .theme-toggle:hover { border-color: #dc1c43; background: #bf0a30; color: #ffffff; }
+  body.flashbang .theme-toggle {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--text);
+  }
+  body.flashbang .theme-toggle:hover { border-color: var(--accent); background: var(--surface); color: var(--accent); }
+  @media (max-width: 760px) {
+    .page { grid-template-columns: minmax(0, 1fr); margin: 1rem 0 0; border-radius: 0; border-right: 0; border-left: 0; }
+    aside { border-right: 0; border-bottom: 1px solid var(--line); }
+    main, aside { padding: 1.6rem 1.25rem; }
+    .print-link { justify-content: flex-start; margin: 1rem 0 0; }
+  }
+  @media print {
+    body, body.flashbang {
+      color-scheme: light;
+      --bg: #fff;
+      --surface: #fff;
+      --text: #202124;
+      --muted: #5f6368;
+      --accent: #202124;
+      --line: #d5d5db;
+      background: #fff;
+      font-size: 10pt;
+      line-height: 1.4;
+    }
+    .page { grid-template-columns: 220px minmax(0, 1fr); margin: 0; border: 0; border-radius: 0; overflow: visible; max-width: none; background: #fff; box-shadow: none; }
+    aside { background: #fff; border-right: 1px solid #d5d5db; }
+    main, aside { padding: 1rem; }
+    main h2 { margin-top: 1.3rem; padding-top: .8rem; font-size: 1.15rem; break-after: avoid; }
+    main h2::before { display: none; }
+    .job-header, .job h3 { break-after: avoid; }
+    .print-link { display: none; }
+    .tag { background: #fff; border-color: #d5d5db; color: #202124; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+<script src="/assets/js/theme.js" defer></script>
+</head>
+<body>
+<div class="print-link">
+  <a href="/sv/" aria-label="Tillbaka till startsidan">Startsida</a>
+  <a href="/sv/workspace/">Workspace</a>
+  <a href="/sv/remote/">Fjärrstyrning</a>
+  <a href="/sv/projects/">Projekt</a>
+  <a href="/sv/case-studies/">Fallstudier</a>
+  <a href="#" onclick="window.print(); return false;">Skriv ut / PDF</a>
+  <a class="lang-toggle" href="/resume/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+  <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+</div>
+<div class="page">
+  <aside>
+    <div class="brand-head">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 12 29 9 30 29 12 30Z M10 12 30 29 M29 9 12 30"/><circle cx="10" cy="12" r="4"/><circle cx="29" cy="9" r="4"/><circle cx="30" cy="29" r="4"/><circle cx="12" cy="30" r="4"/></svg>
+      <h1>Joel Larsson</h1>
+    </div>
+    <div class="role">Senior IT-arkitekt &amp; SRE<br>Specialist på felsökning, drift &amp; lokal AI</div>
+
+    <h2>Kontakt</h2>
+    <p>Sverige<br>Tillgänglig för fjärr- och konsultuppdrag i Sverige, EU &amp; USA</p>
+    <p><a href="mailto:joel.larsson@autom8ed.me">joel.larsson@autom8ed.me</a></p>
+    <p><a href="https://www.linkedin.com/in/joel-larsson-562a3121">LinkedIn</a><br>
+       <a href="https://github.com/autom8edIT">GitHub</a><br>
+       <a href="https://autom8ed.me/sv/">autom8ed.me/sv</a></p>
+
+    <h2>Kärnkompetens</h2>
+    <ul>
+      <li>Djup felsökning av Windows, Linux &amp; Mac</li>
+      <li>Företagsnätverk, VPN, Wi-Fi &amp; säkerhet</li>
+      <li>Microsoft 365, Entra ID, Active Directory &amp; Intune</li>
+      <li>Säker automatisering (PowerShell, Python, Go, C++)</li>
+      <li>Servrar, virtualisering &amp; lagring</li>
+      <li>Grundorsaksanalys vid svåra driftstörningar</li>
+      <li>Lokal, integritetssäker AI (GDPR) utan molninlåsning</li>
+    </ul>
+
+    <h2>Språk</h2>
+    <p>Svenska — modersmål<br>Engelska — flytande i tal och skrift</p>
+  </aside>
+
+  <main>
+    <h2>Profil (i klarspråk)</h2>
+    <p class="summary">Senior IT-specialist med nära <strong>20 års praktisk erfarenhet</strong> från stora företag, advokatbyråer, sjukvård, forskning och IT-driftbolag. Jag är den man ringer när standardfelsökning inte räcker till — när felet gömmer sig någonstans mellan hårdvara, nätverk, operativsystem och molntjänster. Istället för att klicka runt manuellt i menyer bygger jag spårbara, säkra verktyg och automatisering som löser problemet på djupet och bevisar att lösningen fungerar.</p>
+
+    <h2>Praktisk AI-erfarenhet</h2>
+    <ul>
+      <li>Arbetat aktivt med AI-verktyg i skarp drift sedan lanseringen av ChatGPT och utvärderar löpande både kommersiella och öppna AI-modeller på verkliga felsöknings- och koduppgifter.</li>
+      <li>Bygger <strong>lokala och GDPR-säkra AI-lösningar</strong> där känslig företagsdata aldrig lämnar kundens egen miljö — med ett gemensamt kunskapsminne som blir smartare för varje löst problem (som ränta på ränta).</li>
+      <li>Skiljer tydligt mellan AI som förslagsstöd och strikt, spårbar programkod som styr säkerhet, behörigheter och kontroller.</li>
+    </ul>
+
+    <h2>Utvalda egna produkter &amp; projekt</h2>
+    <div class="job">
+      <h3><a href="/sv/workspace/">GodBrain Workspace &amp; Delat lokalt AI-minne</a></h3>
+      <ul>
+        <li>Egenutvecklad lokal kunskapsplattform som samlar verifierade IT-lösningar, anteckningar och mätdata på ett ställe så att inga AI-verktyg börjar om från noll.</li>
+        <li>Sju tydligt åtskilda hyllor som håller privat information borta från tekniska manualer och låter kunden byta AI-modell när som helst utan leverantörsinlåsning.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3><a href="https://github.com/autom8edIT/SREBrain">SREBrain — Plattformsoberoende automatisk IT-diagnostik</a></h3>
+      <ul>
+        <li>Öppen källkod byggd i Go som kontrollerar både Windows- och Linux-datorer på ett standardiserat, skrivskyddat sätt med manipuleringssäkra loggkvitton.</li>
+        <li>Åtgärder körs bara efter tydligt godkännande och återställs automatiskt om efterkontrollen visar att något inte stämmer.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3><a href="/sv/mfa/">Autom8ed Vault — Godkänt 2FA-tillägg i Chrome Web Store</a></h3>
+      <ul>
+        <li>Lokal, starkt krypterad hanterare för tvåstegsautentisering (6-siffriga koder) direkt i webbläsaren — slipper mobilen vid varje inloggning, utan moln eller spårning.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3><a href="/sv/remote/">Fjärrstyrning från mobilen (0 kr/mån)</a></h3>
+      <ul>
+        <li>Privat mobilpanel för att övervaka datorns status och starta full fjärrskrivbordsstyrning med ett enda knapptryck — utan dyra abonnemang som TeamViewer.</li>
+      </ul>
+    </div>
+
+    <h2>Arbetslivserfarenhet</h2>
+    <div class="job">
+      <div class="job-header"><h3>IT-specialist</h3><span class="date">2021 – nuvarande</span></div>
+      <div class="org">Universitets-IT (forskningsmiljö)</div>
+      <ul>
+        <li>Ansvarar för avancerad felsökning, datorer och infrastruktur i en krävande forskningsmiljö med Windows, Mac, nätverk och kontohantering.</li>
+        <li>Löser svåra eskalerade problem (t.ex. återkommande frysningar på ~50 nyare datorer) och automatiserar återkommande rutinarbete.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-header"><h3>IT-chef / CTO (Ensam teknisk beslutsfattare)</h3><span class="date">2017 – 2021</span></div>
+      <div class="org">Addus Advokatbyrå</div>
+      <ul>
+        <li>Helhetsansvar för IT-strategi, säkerhet, inköp och daglig drift i en sekretesskänslig juridisk verksamhet.</li>
+        <li>Valde och införde hårdvara, dokumenthanteringssystem, Microsoft 365, VPN, kontorsnätverk och Wi-Fi.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-header"><h3>Systemadministratör</h3><span class="date">2013 – 2016</span></div>
+      <div class="org">CVO — Vård- och tillgänglighetsverksamhet</div>
+      <ul>
+        <li>Byggde upp hela företagets IT-miljö från grunden över flera byggnader.</li>
+        <li>Ansvarade för nätverksdesign, Wi-Fi-täckning, servrar, arbetsstationer och samordning av leverantörer.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-header"><h3>Systemadministratör</h3><span class="date">2012 – 2013</span></div>
+      <div class="org">IT-Hantverkarna — Driftpartner för små och medelstora företag</div>
+      <ul>
+        <li>Fungerade som komplett extern IT-avdelning för företag i hela Uppsalaregionen.</li>
+        <li>Byggde företagsnätverk, Windows-servrar, säkra VPN-kopplingar mellan kontor och Linux-tjänster.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-header"><h3>Systemadministratör</h3><span class="date">2009 – 2012</span></div>
+      <div class="org">Mannheimer Swartling</div>
+      <ul>
+        <li>Levererade systemdrift och avancerat användarstöd från huvudkontoret i Stockholm till medarbetare på internationella kontor, inklusive Frankfurt, New York, Bryssel och Hongkong.</li>
+        <li>Arbetade även på plats vid kontoret i Frankfurt i direkt samarbete med lokal IT för att stärka den internationella driften.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-header"><h3>IT-konsult / Teamledare</h3><span class="date">2008 – 2009</span></div>
+      <div class="org">InfoCare CS — IBM-lett uppdrag hos AstraZeneca</div>
+      <ul>
+        <li>Ledde 20–30 tekniker i en stor uppgradering och migrering av Windows-miljön hos AstraZeneca.</li>
+        <li>Samordnade leveranser tillsammans med Accenture samt IT-team i Storbritannien och USA.</li>
+        <li>Deltog i infrastrukturarbetet vid uppbyggnaden av Skatteverkets nya datacenter.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-header"><h3>IT-konsult</h3><span class="date">2007 – 2008</span></div>
+      <div class="org">Poolia</div>
+      <ul>
+        <li>Användarstöd och datoradministration i olika företagsmiljöer.</li>
+      </ul>
+    </div>
+
+    <h2>Verktyg &amp; teknik (klickbara exempel)</h2>
+    <div class="tags" aria-label="Tekniklänkar till projekt och fallstudier">
+      <a class="tag" href="/sv/projects/">PowerShell</a>
+      <a class="tag" href="https://github.com/autom8edIT/SREBrain">Linux &amp; Bash</a>
+      <a class="tag" href="/sv/workspace/">Lokal AI &amp; Databas</a>
+      <a class="tag" href="/sv/workspace/">C / C++</a>
+      <a class="tag" href="https://github.com/autom8edIT/SREBrain">Go</a>
+      <a class="tag" href="/sv/case-studies/windows-bluetooth-hci/">Windows-felsökning</a>
+      <a class="tag" href="/sv/remote/">Mac &amp; Fjärrstyrning</a>
+      <a class="tag" href="/sv/case-studies/brave-policy-lockdown/">Företagspolicyer (GPO)</a>
+      <a class="tag" href="/sv/mfa/">Microsoft 365 &amp; 2FA</a>
+      <a class="tag" href="/sv/remote/">Nätverk &amp; VPN</a>
+      <a class="tag" href="/sv/projects/">Servrar &amp; Virtualisering</a>
+      <a class="tag" href="/sv/case-studies/shared-ai-memory/">Delat AI-minne</a>
+    </div>
+  </main>
+</div>
+</body>
+</html>

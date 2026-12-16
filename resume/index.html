@@ -177,6 +177,22 @@
     margin: 1rem auto -1rem;
     font-size: .9rem;
   }
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: .35rem .7rem;
+    border: 1px solid rgba(60, 101, 166, 0.55);
+    border-radius: .45rem;
+    background: #111f38;
+    color: var(--text);
+    text-decoration: none;
+    font: inherit;
+    font-weight: 600;
+    transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+  }
+  .lang-toggle:hover { border-color: #dc1c43; background: rgba(191, 10, 48, 0.24); color: #ffffff; text-decoration: none; }
+  body.flashbang .lang-toggle { border-color: var(--line); background: var(--surface); color: var(--text); }
+  body.flashbang .lang-toggle:hover { border-color: #bf0a30; background: rgba(191, 10, 48, 0.08); color: #991b1b; }
   .theme-toggle {
     padding: .35rem .7rem;
     border: 1px solid rgba(224, 49, 75, 0.7);
@@ -234,6 +250,7 @@
   <a href="/projects/">Projects</a>
   <a href="/case-studies/">Case Studies</a>
   <a href="#" onclick="window.print(); return false;">Print / PDF</a>
+  <a class="lang-toggle" href="/sv/resume/" hreflang="sv" lang="sv" aria-label="Byt till svenska">Svenska</a>
   <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Flashbang mode</button>
 </div>
 <div class="page">

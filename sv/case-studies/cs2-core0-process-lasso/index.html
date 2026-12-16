@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Varför medelvärden lurar dig i prestandatester: 9 systematiska mätningar visade att ett populärt optimeringsverktyg gjorde värsta fördröjningarna 70 % sämre.">
+  <title>Varför medelvärde ljuger i prestandatester — Fallstudie | Autom8edIT</title>
+  <link rel="stylesheet" href="/case-studies/case-studies.css">
+  <script src="/assets/js/theme.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/sv/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Huvudmeny">
+      <a href="/sv/">Startsida</a>
+      <a href="/sv/projects/">Projekt</a>
+      <a href="/sv/case-studies/" aria-current="page">Fallstudier</a>
+      <a href="/sv/resume/">CV</a>
+      <a class="lang-toggle" href="/case-studies/cs2-core0-process-lasso/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <a class="back" href="/sv/case-studies/">&larr; Alla fallstudier</a>
+    <div class="tags"><span class="tag">Prestandaanalys</span><span class="tag">Mätbevis</span><span class="tag">Windows</span></div>
+    <h1>Varför "medelvärde" ljuger: så gjorde ett köpprogram datorn 70 % ryckigare</h1>
+    <p class="lead">Samma princip som gäller i företagsservrar gäller i realtidsprogram: snittvärdet kan se perfekt ut samtidigt som användaren upplever tydliga frysningar och hack. Riktig mätning avslöjar alltid sanningen.</p>
+
+    <div class="metrics">
+      <div class="metric"><strong>+14,9 %</strong><span>Högre lägstanivå i de mest kritiska millisekunderna</span></div>
+      <div class="metric"><strong>5,77 vs 9,82 ms</strong><span>Värsta fördröjning: eget script vs köpprogram</span></div>
+      <div class="metric"><strong>-52,5 %</strong><span>Halverad tid i kännbara hack (&gt;5 ms)</span></div>
+    </div>
+
+    <figure class="proof">
+      <img src="/case-studies/assets/cs2-final-results.webp" alt="Jämförelse av medelvärde och lägstanivåer mellan standard, enkel kärnfördelning och Process Lasso">
+      <figcaption>Medelvärdet (längst till vänster) såg nästintill identiskt ut i alla tre tester — men längst till höger (de värsta hacken) syns en enorm skillnad.</figcaption>
+    </figure>
+
+    <h2>Vad som mättes och vad som avslöjades</h2>
+    <p>På en modern arbetsstation testades tre upplägg över nio upprepade mätningar i samma kontrollerade scenario:</p>
+    <ol>
+      <li><strong>Standard Windows:</strong> Windows blandar egna bakgrundsjobb på samma processorkärna (Kärna 0) som det tidskritiska programmet, vilket gav kraftiga toppar på <strong>10,89 ms</strong>.</li>
+      <li><strong>Populärt "optimeringsprogram" (Process Lasso):</strong> Lovar jämnare prestanda, men ligger själv och bevakar processer i bakgrunden. Medelvärdet såg fint ut, men de värsta fördröjningstopparna sköt upp till <strong>9,82 ms (+70 % sämre än ren lösning)</strong>.</li>
+      <li><strong>Eget lättviktsscript (0 bakgrundsprogram):</strong> Ett enkelt PowerShell-script sätter rätt processorfördelning en gång vid start och avslutar sig självt direkt. Resultat: värsta toppen föll till <strong>5,77 ms</strong> och tiden i märkbara hack mer än halverades.</li>
+    </ol>
+
+    <figure class="proof">
+      <img src="/case-studies/assets/cs2-frametime-spikes.webp" alt="Graf över värsta fördröjningstoppar i millisekunder">
+      <figcaption>Värsta topparna sida vid sida: ett rent engångsscript slår både standardläget och ett ständigt körande tredjepartsprogram.</figcaption>
+    </figure>
+
+    <div class="callout">
+      <strong>Varför det spelar roll även utanför spel:</strong> Samma metodik (att mäta 99,9-percentiler istället för snitt, och ta bort onödiga bakgrundsprogram) är exakt hur man hittar seghet i databaser, virtuella servrar och ljud-/videomöten på företag.
+    </div>
+
+    <div class="cta">
+      <div>
+        <h2>Vill du granska alla 9 råa mätserier?</h2>
+        <p>Den engelska fallstudien innehåller komplett tabell och exakt metodik.</p>
+      </div>
+      <a class="cta-btn" href="/case-studies/cs2-core0-process-lasso/">Teknisk version (EN)</a>
+    </div>
+
+    <div class="more">
+      <a href="/sv/case-studies/z790-bios-boardview/"><strong>Nästa: Hårdvarudetektiv på moderkortsnivå &rarr;</strong><small>Att matcha ett mobilfoto mot 6 721 komponenter.</small></a>
+      <a href="/sv/case-studies/shared-ai-memory/"><strong>Delat lokalt AI-minne &rarr;</strong><small>Så bygger man en kunskapsbas med ränta på ränta.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Fallstudier</span>
+    <span><a href="/sv/case-studies/">Alla fallstudier</a> &middot; <a href="/sv/resume/">Svenskt CV</a></span>
+  </footer>
+</body>
+</html>
