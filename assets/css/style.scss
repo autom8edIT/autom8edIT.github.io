@@ -422,7 +422,9 @@ body.flashbang {
 
   header,
   section,
-  footer {
+  footer,
+  body.flashbang header,
+  body.flashbang footer {
     position: static;
     grid-column: 1;
     grid-row: auto;
@@ -473,7 +475,8 @@ body.flashbang {
     font-size: 12pt;
   }
 
-  .wrapper {
+  .wrapper,
+  body.flashbang .wrapper {
     display: block;
     max-width: none;
     border: 0;
@@ -483,7 +486,9 @@ body.flashbang {
   }
 
   header,
-  footer {
+  footer,
+  body.flashbang header,
+  body.flashbang footer {
     position: static;
     background: #fff;
     border: 0;
