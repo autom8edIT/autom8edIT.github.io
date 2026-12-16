@@ -44,12 +44,12 @@
       "images": [
         {
           "capture_kind": "live-sanitized-source-ui",
-          "description": "Old Glory private mobile dashboard over Tailscale Serve showing live VRAM, active model, Tailscale, SSH, Creation Lab, and Speech/OCR status.",
-          "height": 1758,
+          "description": "Old Glory 3-column overview of the private mobile dashboard over Tailscale Serve — live GPU VRAM, active model, RustDesk, Tailscale, SSH, Creation Lab, Speech/OCR, and Core services at a glance.",
+          "height": 660,
           "id": "PHONEDASHBOARD",
           "path": "assets/remote-control/PHONEDASHBOARD.webp",
-          "sha256": "3961b58fb7f39fd5a1c82896be4de75216dafbf7d0aef147e9d8c5073cc36966",
-          "width": 390
+          "sha256": "de3945ec60259529560323681e3932947224939be4e20c798b981c4aca270843",
+          "width": 1440
         },
         {
           "capture_kind": "source-workflow-illustration",
@@ -215,7 +215,7 @@
           "height": 760,
           "id": "RECLAIM11_DOOR",
           "path": "assets/reclaim11/RECLAIM11_DOOR.webp",
-          "sha256": "97faf98a43c36df61feb138bfd6f3ded9d95b0a7ff47d0f29678e2b3e423a034",
+          "sha256": "cd66cfef43685d6a4e67efebcc55a301295d2ee11c0730fa9dfafb7018e2ae3b",
           "width": 1000
         },
         {
@@ -224,7 +224,7 @@
           "height": 760,
           "id": "RECLAIM11_PRO",
           "path": "assets/reclaim11/RECLAIM11_PRO.webp",
-          "sha256": "899cf94a677d990fbec7ee5c9042b0cd7b00fea98b11c05a39f65fd8c757cd67",
+          "sha256": "151d71d2c2c6dcc5207d818d7ffd713a8ee85a04a48d9c3eb079f9b8b443a4df",
           "width": 1000
         },
         {
@@ -233,7 +233,7 @@
           "height": 760,
           "id": "RECLAIM11_BEGINNER",
           "path": "assets/reclaim11/RECLAIM11_BEGINNER.webp",
-          "sha256": "0a271a7a9f8f9361dd2703ea05f50e78d7608e7357f4ae4a5c8181eceace0c02",
+          "sha256": "b3f66d68923730c6dad4a42a367bf2a1d8f545dce4c93b3f4a0f7225821653ea",
           "width": 1000
         }
       ],
