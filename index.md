@@ -7,10 +7,14 @@ description: Senior SRE and Infrastructure Automation Engineer
 
 ## Senior SRE and Infrastructure Automation Engineer
 
-I diagnose and automate infrastructure across endpoint, identity, network,
-operating system, and application boundaries. I bring nearly 20 years of
-professional IT experience from enterprise consulting, managed services, legal,
-healthcare, and research environments.
+**In plain English:** Whether you need a stubborn computer or network fixed for good,
+annoying daily steps (like MFA codes, file lookups, or repetitive Outlook/SharePoint work)
+turned into one click, or private tools built strictly for your own machines — I find the
+real root cause and build clean, subscription-free solutions.
+
+I bring nearly 20 years of professional IT experience across enterprise consulting,
+managed services, legal, healthcare, and research environments — diagnosing and
+automating across endpoint, identity, network, operating system, and hardware boundaries.
 
 **Sweden | Open to global remote and contract opportunities | Swedish and English**
 
