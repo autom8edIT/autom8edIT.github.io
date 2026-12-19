@@ -52,7 +52,8 @@ blir färre mänskliga misstag och lägre driftkostnader.
 ### Bred kompetens inom företagsinfrastruktur
 
 Jag hjälper företag att bygga, säkra och underhålla hela sin IT-miljö. Min
-bakgrund täcker både Windows-, Linux- och Mac-miljöer samt molntjänster
+bakgrund täcker både Windows-, Linux- (inkl. Devuan 6 Excalibur, systemd-fri)
+och Mac-miljöer samt molntjänster
 (Microsoft 365, Entra ID, Intune), nätverk, säkerhet, virtualisering och
 hantering av datorer och servrar. Kunden får en enda senior specialist som
 förstår hur alla delar hänger ihop.
@@ -120,7 +121,7 @@ upptäck
 
 ## Urval av erfarenhet
 
-- Ledde 20–30 tekniker i en omfattande enterprise-migrering av Windows-miljö hos **AstraZeneca** (IBM-ledd leverans).
+- Ledde 20–30 tekniker i en omfattande enterprise-utrullning och datamigrering av Windows-miljö hos **AstraZeneca** i direkt samarbete med **IBM** (Sverige/UK) och **Accenture**.
 - Deltog i uppbyggnaden av **Skatteverkets** nya datacenter.
 - **System Administrator hos Mannheimer Swartling** — stödde anställda från huvudkontoret i Stockholm över internationella kontor inklusive Frankfurt, New York, Bryssel och Hongkong (inkl. arbete på plats i Frankfurt).
 - Ensam teknisk beslutsfattare (CTO/IT-ansvarig) med helhetsansvar för IT-strategi, säkerhet och drift på advokatbyrå.

@@ -69,7 +69,8 @@ preview stages, audit history, rollback, and post-change verification.
 
 ### Enterprise systems
 
-My background includes Windows and Linux administration, macOS, Active Directory,
+My background includes Windows and Linux (including Devuan 6 Excalibur,
+systemd-free) administration, macOS, Active Directory,
 Microsoft 365, Entra ID, Intune, PKI, VMware, Hyper-V, DNS, DHCP, routing,
 switching, VLANs, VPN, Wi-Fi, servers, storage, deployment, and endpoint
 engineering.
@@ -147,8 +148,8 @@ on securing and verifying infrastructure rather than destructive host tweaks.
 
 ## Experience highlights
 
-- Led 20-30 technicians in an AstraZeneca enterprise Windows migration delivered
-  in an IBM-led environment.
+- Led 20-30 technicians in an AstraZeneca enterprise Windows deployment and data
+  migration delivered directly with IBM (Sweden/UK) and Accenture.
 - Participated in infrastructure work for a Swedish Tax Agency data-center
   project.
 - Built Windows domains, networks, servers, VPNs, and Wi-Fi environments from
