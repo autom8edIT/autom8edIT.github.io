@@ -181,3 +181,44 @@ test("gallery curation survives catalog order, filtering and new projects", asyn
   elements.search.listeners.input();
   assert.equal(titles().at(-1), "reclaim11");
 });
+
+test("all topnav headers stay uniform across EN and SV pages with a structural active indicator", () => {
+  const sharedHeaderCss = fs.readFileSync(path.join(root, "assets", "css", "site-header.css"), "utf8");
+  assert.match(sharedHeaderCss, /\.topnav a\[aria-current="page"\]\s*\{[\s\S]*border-color:/);
+  assert.match(sharedHeaderCss, /\.topnav a\[aria-current="page"\]::before\s*\{/);
+  for (const cssPath of [path.join(root, "case-studies", "case-studies.css"), path.join(root, "projects", "gallery.css")]) {
+    assert.match(fs.readFileSync(cssPath, "utf8"), /@import url\("\/assets\/css\/site-header\.css"\);/);
+  }
+
+  const expectedEn = ["/", "/projects/", "/case-studies/", "/mfa/", "/linux/", "/resume/"];
+  const expectedSv = ["/sv/", "/sv/projects/", "/sv/case-studies/", "/sv/mfa/", "/sv/linux/", "/sv/resume/"];
+
+  function walkHtml(dir, out = []) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (ent.name === ".git" || ent.name === "node_modules") continue;
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walkHtml(p, out);
+      else if (ent.name.endsWith(".html")) out.push(p);
+    }
+    return out;
+  }
+
+  let checked = 0;
+  for (const file of walkHtml(root)) {
+    const html = fs.readFileSync(file, "utf8");
+    const m = html.match(/<nav class="topnav"[^>]*>([\s\S]*?)<\/nav>/);
+    if (!m) continue;
+    checked++;
+    const rel = path.relative(root, file).replace(/\\/g, "/");
+    const navLinks = [...m[1].matchAll(/<a\s+([^>]*href="([^"]+)"[^>]*)>/g)]
+      .filter(([, attrs]) => !attrs.includes("lang-toggle"))
+      .map(([, attrs, href]) => ({ href, current: attrs.includes('aria-current="page"') }));
+    assert.deepEqual(
+      navLinks.map((x) => x.href),
+      rel.startsWith("sv/") ? expectedSv : expectedEn,
+      `Header link drift in ${rel}`
+    );
+    assert.equal(navLinks.filter((x) => x.current).length, 1, `Expected 1 active link in ${rel}`);
+  }
+  assert.ok(checked >= 25, `Expected >=25 topnav pages, checked ${checked}`);
+});

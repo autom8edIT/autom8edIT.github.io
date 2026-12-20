@@ -169,13 +169,53 @@
   .print-link {
     display: flex;
     justify-content: flex-end;
-    gap: .85rem;
+    gap: .5rem .65rem;
     align-items: center;
     flex-wrap: wrap;
     max-width: 1080px;
     padding: 0 1rem;
     margin: 1rem auto -1rem;
     font-size: .9rem;
+  }
+  .print-link a:not(.lang-toggle) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: .28rem .56rem;
+    border: 1px solid transparent;
+    border-radius: .45rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .print-link a:not(.lang-toggle):hover {
+    color: var(--text);
+    background: rgba(138, 180, 248, .1);
+    border-color: rgba(60, 101, 166, .45);
+  }
+  .print-link a[aria-current="page"] {
+    color: #ffffff;
+    font-weight: 700;
+    background: rgba(191, 10, 48, .2);
+    border-color: rgba(224, 49, 75, .72);
+    box-shadow: inset 0 -2.5px 0 #dc1c43;
+  }
+  .print-link a[aria-current="page"]::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #ff3b5c;
+    flex-shrink: 0;
+  }
+  body.flashbang .print-link a[aria-current="page"] {
+    color: #991b1b;
+    background: rgba(191, 10, 48, .08);
+    border-color: rgba(191, 10, 48, .42);
+    box-shadow: inset 0 -2.5px 0 #bf0a30;
+  }
+  body.flashbang .print-link a[aria-current="page"]::before {
+    background: #bf0a30;
   }
   .lang-toggle {
     display: inline-flex;
@@ -245,10 +285,11 @@
 <body>
 <div class="print-link">
   <a href="/sv/" aria-label="Tillbaka till startsidan">Startsida</a>
-  <a href="/sv/workspace/">Workspace</a>
-  <a href="/sv/remote/">Fjärrstyrning</a>
   <a href="/sv/projects/">Projekt</a>
   <a href="/sv/case-studies/">Fallstudier</a>
+  <a href="/sv/mfa/">Autom8ed Vault</a>
+  <a href="/sv/linux/">Linux</a>
+  <a href="/sv/resume/" aria-current="page">CV</a>
   <a href="#" onclick="window.print(); return false;">Skriv ut / PDF</a>
   <a class="lang-toggle" href="/resume/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
   <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Flashbang mode</button>
