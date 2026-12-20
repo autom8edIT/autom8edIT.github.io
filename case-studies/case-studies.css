@@ -1,20 +1,10 @@
+@import url("/assets/css/site-header.css");
 :root{color-scheme:dark;--paper:#111113;--panel:#0d1626;--panel-hi:#111f38;--surface:#101c33;--text:#ededef;--ink:#ededef;--muted:#a1a1aa;--accent:#8ab4f8;--accent-bg:#111f38;--crimson:#bf0a30;--crimson-hi:#dc1c43;--green:#34d399;--line:rgba(60,101,166,.42)}
 body.flashbang{color-scheme:light;--paper:#fafafa;--panel:#ffffff;--panel-hi:#f1f2f4;--surface:#f1f2f4;--text:#202124;--ink:#202124;--muted:#5f6368;--accent:#1d4ed8;--accent-bg:#eff6ff;--crimson:#bf0a30;--crimson-hi:#991b1b;--green:#059669;--line:#d5d5db}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 0%,rgba(22,43,84,.55) 0,transparent 42%),radial-gradient(circle at 90% 8%,rgba(191,10,48,.24) 0,transparent 36%),var(--paper);color:var(--ink);font:16.5px/1.68 system-ui,-apple-system,"Segoe UI",sans-serif}
 body.flashbang{background:var(--paper)}
-header,main,footer{max-width:1080px;margin:auto;padding:24px 28px}
-header{margin-top:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;background:linear-gradient(180deg,#101c33 0%,#0b1424 100%);border:1px solid var(--line);border-top:3px solid var(--crimson);border-radius:12px;box-shadow:0 16px 44px rgba(0,0,0,.38)}
-body.flashbang header{background:var(--panel);box-shadow:0 8px 24px rgba(15,23,42,.06)}
-.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
-.brand::before{content:"";width:11px;height:11px;border-radius:999px;background:var(--crimson);box-shadow:0 0 0 3px rgba(191,10,48,.25);flex-shrink:0}
-.topnav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.topnav a{color:var(--muted);text-decoration:none;font-size:.93rem;font-weight:500}
-.topnav a:hover,.topnav a[aria-current="page"]{color:var(--accent)}
-.topnav a.lang-toggle{padding:.35rem .72rem;border:1px solid rgba(60,101,166,.55);border-radius:.45rem;background:#111f38;color:var(--ink);font-size:.88rem;font-weight:600;transition:border-color .15s,background-color .15s,color .15s}
-.topnav a.lang-toggle:hover{border-color:var(--crimson-hi);background:rgba(191,10,48,.24);color:#ffffff}
-body.flashbang .topnav a.lang-toggle{background:var(--surface);border-color:var(--line);color:var(--ink)}
-body.flashbang .topnav a.lang-toggle:hover{border-color:var(--crimson);background:rgba(191,10,48,.08);color:var(--crimson-hi)}
+main,footer{max-width:1080px;margin:auto;padding:24px 28px}
 a{color:var(--accent);text-underline-offset:4px}
 button{font:inherit;font-size:.88rem;font-weight:600;color:var(--ink);background:rgba(191,10,48,.22);border:1px solid rgba(224,49,75,.7);border-radius:.45rem;padding:.35rem .72rem;cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
 button:hover{border-color:var(--crimson-hi);background:var(--crimson);color:#ffffff}
@@ -83,5 +73,5 @@ body.flashbang .more a{background:var(--surface)}
 .more a:hover{border-color:var(--crimson-hi);transform:translateY(-1px)}
 .more small{display:block;color:var(--muted);margin-top:6px}
 footer{border-top:1px solid var(--line);margin-top:42px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(max-width:720px){header{margin-top:0;border-radius:0;border-left:0;border-right:0}header,main,footer{padding:18px}.article-wrap{margin:1rem 0;border-radius:0;border-left:0;border-right:0;padding:1.5rem 1.25rem}.metrics{grid-template-columns:1fr}.cs-card{padding:20px}}
+@media(max-width:720px){main,footer{padding:18px}.article-wrap{margin:1rem 0;border-radius:0;border-left:0;border-right:0;padding:1.5rem 1.25rem}.metrics{grid-template-columns:1fr}.cs-card{padding:20px}}
 @media print{body,body.flashbang{color-scheme:light;--paper:#fff;--panel:#fff;--surface:#fff;--accent-bg:#fff;--text:#202124;--ink:#202124;--muted:#5f6368;--accent:#202124;--line:#d5d5db;background:#fff}header button,header .lang-toggle{display:none}header,body.flashbang header,.article-wrap,body.flashbang .article-wrap,.cs-card,body.flashbang .cs-card,.cta,.metric,.proof,.proof img,.codeblock,.callout,.table-wrap,.compare-table th,.more a{box-shadow:none;background:#fff;border-color:#d5d5db}.article-wrap h2::before,.cs-card h2::before{display:none}}
