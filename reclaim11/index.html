@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Reclaim11: Offline-capable Windows 11 debloater, low-latency tuner, Anti-OEM WPBT blocker, typed restore.json rollback engine, and 0-VRAM Alt+Space Desk Palette launcher.">
+  <title>Reclaim11 — Deterministic Windows 11 Debloater &amp; Latency Engine | Autom8edIT</title>
+  <link rel="stylesheet" href="/case-studies/case-studies.css">
+  <script src="/assets/js/theme.js" defer></script>
+  <style>
+    .r11-hero { display: flex; align-items: center; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
+    .r11-logo { width: 64px; height: 64px; flex-shrink: 0; border-radius: 16px; border: 1px solid #e0314b88; background: linear-gradient(145deg, #0b1830, #160a18); padding: 12px; display: grid; place-items: center; }
+    .r11-logo svg { width: 100%; height: 100%; stroke: #ff2e54; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 28px; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      text-decoration: none; font-weight: 600; font-size: 14px;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .cmp-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+    .cmp-table th, .cmp-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .cmp-table th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/case-studies/">Case Studies</a>
+      <a href="/mfa/">Autom8ed Vault</a>
+      <a href="/linux/">Linux</a>
+      <a href="/resume/">Resume</a>
+      <a class="lang-toggle" href="/sv/reclaim11/" hreflang="sv" lang="sv" aria-label="Byt till svenska">Svenska</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <div class="tags"><span class="tag">Windows 11</span><span class="tag">Typed restore.json</span><span class="tag">Offline WinPE</span><span class="tag">0-VRAM Alt+Space</span><span class="tag">50 Offline Tests</span></div>
+
+    <div class="r11-hero">
+      <div class="r11-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div>
+        <h1 style="margin:0 0 6px;">Reclaim11: Deterministic Windows 11 Engineering</h1>
+        <p class="lead" style="margin:0;"><strong>What this does for you:</strong> Strips Windows 11 ads, OEM BIOS bloat, Windows AI/Recall, and background latency without breaking your firewall, guessing registry paths, or piping mystery scripts from the internet — with a full dry-run <code>TEST</code> mode and exact typed rollback.</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a class="cta-btn" href="https://github.com/usrname1git/GodBrain/tree/main/godbrain_core/reclaim11">View Reclaim11 Source</a>
+      <a class="btn-secondary" href="https://github.com/usrname1git/GodBrain/releases">GitHub Releases</a>
+      <a class="btn-secondary" href="https://github.com/usrname1git/GodBrain/blob/main/scripts/Test-Reclaim11Optimizations.ps1">Inspect 50 Offline Tests</a>
+      <a class="btn-secondary" href="/case-studies/brave-policy-lockdown/">23 Brave ADMX Policies</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><strong>50 Offline Tests</strong><span>Mocked registry, BCD, NIC &amp; rollback proofs</span></div>
+      <div class="metric"><strong>0.0 MB VRAM</strong><span>Built-in Desk Palette (Alt+Space) vs. 570 MB PowerToys</span></div>
+      <div class="metric"><strong>Typed Rollback</strong><span>Exact before-values, types &amp; absence in restore.json</span></div>
+    </div>
+
+    <figure class="proof">
+      <img src="./door.jpg" alt="Reclaim11 Old Glory Door Chooser with Beginner-friendly, Power User, Restore Everything, and Custom Restore modes">
+      <figcaption>Old Glory Door Chooser: Beginner-friendly 1-click fixes, Power User hardware/WinPE controls, or reverse-order Restore Everything &amp; Custom Restore.</figcaption>
+    </figure>
+
+    <h2>Why Reclaim11 Is Built Differently From Generic Debloaters</h2>
+    <p>Most popular Windows debloat scripts run as a giant <code>irm ... | iex</code> one-liner, spray registry keys blindly, skip hardware verification, and leave you guessing if something breaks. Reclaim11 is engineered like an SRE automation suite:</p>
+
+    <table class="cmp-table">
+      <thead>
+        <tr><th>Capability</th><th>Typical 1-Liner Debloat Scripts</th><th>Reclaim11</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Preview &amp; Rollback</strong></td><td>Best-effort undo checkboxes; no record of original value types or absence.</td><td>Full <strong><code>-WhatIf</code> / TEST preview</strong> first, then typed, hardware-bound <strong><code>restore.json</code></strong> preserving exact original values, registry kinds, and absence.</td></tr>
+        <tr><td><strong>Anti-OEM &amp; W11 QoL Pack</strong></td><td>Online tweaks mixed together without per-key rollback receipts.</td><td>Blocks BIOS <strong>WPBT</strong> bloatware injection, disables Windows AI/Recall/Copilot &amp; Activity Feed, enables <strong>Taskbar End Task</strong>, sets Explorer to This PC, strips Start/Explorer ads — 100% reversible.</td></tr>
+        <tr><td><strong>Low-Latency Hardware Tuning</strong></td><td>Generic "Ultimate Performance" plans that kill CPU C-states and spike idle heat.</td><td>BCD timer/VSM/DEP bake, <code>GlobalTimerResolutionRequests=1</code>, <code>MouseDataQueueSize=200</code>, USB/ASPM AC baking (preserving C-states), NVIDIA Class-key profile, and hardware-resolved <strong>Intel I225-V/I226-V hidden RSS &amp; Rx/Tx 256 buffer recovery</strong>.</td></tr>
+        <tr><td><strong>Offline WinPE &amp; PPL Gate</strong></td><td>Online Admin only — cannot safely touch Defender/PPL/ELAM or gate Secure Boot.</td><td>Dedicated <strong>PREP MEDIA</strong> WinPE ISO/USB builder + Secure Boot &amp; BitLocker gates + explicit <strong>Keep Windows Update</strong> toggle (removes USO/Medic while preserving core <code>wuauserv</code>). Firewall (<code>BFE</code> + <code>mpssvc</code>) is hard-coded never-touch.</td></tr>
+        <tr><td><strong>Native Alt+Space Search</strong></td><td>Not included (users install PowerToys Command Palette eating ~570 MB VRAM).</td><td>Launches <strong>GodBrain Desk Palette</strong> (<code>Alt+Space</code>) directly — native Win32/GDI launcher (~11 MB RAM, <strong>0.0 MB VRAM</strong>) with Everything NTFS search, DDC/CI monitor controls &amp; SCM Services.</td></tr>
+        <tr><td><strong>Automated Verification</strong></td><td>Manual clicks; broken config JSONs slip into production.</td><td><strong>50 offline mocked unit tests</strong> (<code>Test-Reclaim11Optimizations.ps1</code>) + dedicated Windows Update &amp; WPF test suite (<code>Test-Reclaim11WindowsUpdate.ps1</code>).</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Two Doors — Beginner-Friendly &amp; Power User</h2>
+    <figure class="proof">
+      <img src="./beginner.jpg" alt="Reclaim11 Beginner-friendly UI with TEST FIRST, RUN ALL FIXES, Hide Xbox, Disable Telemetry, Tune NIC + TCP, Intel RSS/Buffers, Latency Bake, Anti-OEM + W11 QoL, and Desk Palette Alt+Space">
+      <figcaption>Beginner-friendly door: dry-run TEST FIRST, one-click RUN ALL FIXES, or individual reversible packs including Anti-OEM + W11 QoL and Desk Palette (Alt+Space).</figcaption>
+    </figure>
+
+    <figure class="proof">
+      <img src="./power-user.jpg" alt="Reclaim11 Power User UI showing live os_pin, Secure Boot, BitLocker, Firewall gates, per-action toggles, Keep Windows Update option, and Palette Alt+Space toolbar button">
+      <figcaption>Power User door: live os_pin / Secure Boot / BitLocker / Firewall gates, granular action toggles, Keep Windows Update guard, and built-in custom restore mode.</figcaption>
+    </figure>
+
+    <h2>Zero Magic, Zero Telemetry, Fully Auditable</h2>
+    <ul>
+      <li><strong>No blind internet pipe:</strong> Inspect every PowerShell module directly on GitHub before running; verify release ZIP hashes via <code>.sha256</code>.</li>
+      <li><strong>23 official Brave ADMX policies included:</strong> Strips Web3/Wallet, Rewards, Leo AI, VPN, News, Talk, Tor, and telemetry on Windows Home or Pro natively without forking Brave.</li>
+      <li><strong>VM-first discipline:</strong> Every destructive WinPE/Grim Reaper control stays locked until an explicit offline WinPE receipt exists — all everyday optimizations, QoL fixes, NIC tuning, latency baking, and Desk Palette work immediately in normal Windows.</li>
+    </ul>
+
+    <div class="cta">
+      <div>
+        <h2>Inspect the code, run the 50 offline tests, or test it in a VM</h2>
+        <p>Every script, manifest schema, and offline fixture is open for inspection on GitHub.</p>
+      </div>
+      <a class="cta-btn" href="https://github.com/usrname1git/GodBrain/tree/main/godbrain_core/reclaim11">Open Reclaim11 on GitHub</a>
+    </div>
+
+    <div class="more">
+      <a href="/case-studies/cs2-core0-process-lasso/"><strong>CS2 Core 0 vs. Process Lasso Benchmarks &rarr;</strong><small>Measured 0.01% low FPS receipts behind the latency philosophy.</small></a>
+      <a href="/case-studies/brave-policy-lockdown/"><strong>23 Brave Native ADMX Policies &rarr;</strong><small>Zero-fork enterprise lockdown bundled inside Reclaim11.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Reclaim11</span>
+    <span><a href="/">Home</a> &middot; <a href="/projects/">Projects</a> &middot; <a href="/resume/">Resume</a></span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Reclaim11: Svenskutvecklat verktyg som städar Windows 11 från reklam, OEM-bloat, AI/Recall och onödig fördröjning med full förhandsvisning och exakt återställning.">
+  <title>Reclaim11 — Deterministisk Windows 11-optimering &amp; städning | Autom8edIT</title>
+  <link rel="stylesheet" href="/case-studies/case-studies.css">
+  <script src="/assets/js/theme.js" defer></script>
+  <style>
+    .r11-hero { display: flex; align-items: center; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
+    .r11-logo { width: 64px; height: 64px; flex-shrink: 0; border-radius: 16px; border: 1px solid #e0314b88; background: linear-gradient(145deg, #0b1830, #160a18); padding: 12px; display: grid; place-items: center; }
+    .r11-logo svg { width: 100%; height: 100%; stroke: #ff2e54; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 28px; }
+    .btn-secondary { display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .btn-secondary:hover { border-color: var(--crimson-hi); color: #ffffff; }
+    body.flashbang .btn-secondary:hover { color: var(--accent); }
+    .cmp-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+    .cmp-table th, .cmp-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .cmp-table th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/sv/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Huvudmeny">
+      <a href="/sv/">Startsida</a>
+      <a href="/sv/projects/" aria-current="page">Projekt</a>
+      <a href="/sv/case-studies/">Fallstudier</a>
+      <a href="/sv/mfa/">Autom8ed Vault</a>
+      <a href="/sv/linux/">Linux</a>
+      <a href="/sv/resume/">CV</a>
+      <a class="lang-toggle" href="/reclaim11/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <div class="tags"><span class="tag">Windows 11</span><span class="tag">Exakt återställning</span><span class="tag">Offline WinPE</span><span class="tag">0 MB VRAM Alt+Space</span><span class="tag">50 automatiska tester</span></div>
+
+    <div class="r11-hero">
+      <div class="r11-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div>
+        <h1 style="margin:0 0 6px;">Reclaim11: Deterministisk Windows 11-städning</h1>
+        <p class="lead" style="margin:0;"><strong>I korthet:</strong> Tar bort Windows 11-reklam, moderkortens smyginstallerade OEM-program, Windows AI/Recall och onödig fördröjning utan att röra brandväggen — med full <code>TEST</code>-förhandsvisning, exakt återställning via <code>restore.json</code> och blixtsnabb <code>Alt+Space</code>-sökning.</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a class="cta-btn" href="https://github.com/usrname1git/GodBrain/tree/main/godbrain_core/reclaim11">Se källkod på GitHub</a>
+      <a class="btn-secondary" href="https://github.com/usrname1git/GodBrain/releases">Ladda ner Release</a>
+      <a class="btn-secondary" href="/sv/case-studies/brave-policy-lockdown/">23 Brave-policyer</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><strong>50 tester</strong><span>Automatisk verifiering av register, BCD, NIC &amp; återställning</span></div>
+      <div class="metric"><strong>0,0 MB VRAM</strong><span>Inbyggd Desk Palette (Alt+Space) istället för tunga PowerToys</span></div>
+      <div class="metric"><strong>Full återställning</strong><span>Sparar exakta ursprungsvärden och datatyper i restore.json</span></div>
+    </div>
+
+    <figure class="proof">
+      <img src="/reclaim11/door.jpg" alt="Reclaim11 startskärm med Nybörjarläge, Power User, Återställ allt och Anpassad återställning">
+      <figcaption>Välj mellan nybörjarvänligt 1-klicksläge, avancerat Power User-läge eller full återställning från sparade kvitton.</figcaption>
+    </figure>
+
+    <h2>Varför Reclaim11 slår vanliga debloat-skript</h2>
+    <table class="cmp-table">
+      <thead>
+        <tr><th>Funktion</th><th>Vanliga enradsskript</th><th>Reclaim11</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Förhandsvisning &amp; återställning</strong></td><td>Gissar inställningar utan exakt logg över vad som saknades innan.</td><td>Full <strong>TEST-förhandsvisning</strong> + typsäker <strong><code>restore.json</code></strong> som återställer exakta ursprungsvärden, datatyper och frånvaro.</td></tr>
+        <tr><td><strong>Anti-OEM &amp; W11-vardagsfixar</strong></td><td>Blandar ändringar utan tydlig gräns.</td><td>Stoppar BIOS-injektion (<strong>WPBT</strong>), stänger av Windows AI/Recall/Copilot &amp; Aktivitetshistorik, ger <strong>Avsluta aktivitet</strong> i aktivitetsfältet och öppnar Utforskaren på Den här datorn.</td></tr>
+        <tr><td><strong>Låg latens på riktigt</strong></td><td>Låser CPU på 100 % med onödig värme.</td><td>BCD-timer, <code>GlobalTimerResolutionRequests=1</code>, muskö 200, USB/ASPM utan att döda vilolägen samt Intel I225-V/I226-V RSS- och buffertåterställning.</td></tr>
+        <tr><td><strong>Snabbsökning (Alt+Space)</strong></td><td>Saknas (kräver tunga tillägg).</td><td>Startar <strong>Desk Palette</strong> (<code>Alt+Space</code>) — blixtsnabb Win32-sökning (~11 MB RAM, <strong>0,0 MB VRAM</strong>) med filsökning, skärmstyrning och tjänster.</td></tr>
+      </tbody>
+    </table>
+
+    <figure class="proof">
+      <img src="/reclaim11/beginner.jpg" alt="Reclaim11 Nybörjarläge med TEST FIRST, RUN ALL FIXES, Anti-OEM + W11 QoL och Desk Palette">
+      <figcaption>Nybörjarläge: förhandsvisa allt med TEST FIRST eller kör enstaka återställbara paket inklusive Anti-OEM + W11 QoL och Desk Palette.</figcaption>
+    </figure>
+
+    <figure class="proof">
+      <img src="/reclaim11/power-user.jpg" alt="Reclaim11 Power User-läge med Secure Boot, BitLocker, brandväggskontroll och Behåll Windows Update">
+      <figcaption>Power User-läge: live-kontroller för OS-version, Secure Boot, BitLocker, brandvägg (rörs aldrig) och valfritt skydd för Windows Update.</figcaption>
+    </figure>
+
+    <div class="cta">
+      <div>
+        <h2>Granska källkoden eller testa själv i en virtuell dator</h2>
+        <p>Alla skript, kvittoformat och 50 automatiserade tester ligger helt öppna på GitHub.</p>
+      </div>
+      <a class="cta-btn" href="https://github.com/usrname1git/GodBrain/tree/main/godbrain_core/reclaim11">Öppna Reclaim11 på GitHub</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Reclaim11</span>
+    <span><a href="/sv/">Startsida</a> &middot; <a href="/sv/projects/">Projekt</a> &middot; <a href="/sv/resume/">CV</a></span>
+  </footer>
+</body>
+</html>
