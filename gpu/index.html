@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Private GPU Relay (Self-Hosted Vast.ai for Friends): share a home RTX 4080 EXL3 27B model over HTTPS with per-friend bearer keys, zero open home ports, SSRF/tool stripping, and automatic CS2 gaming yield.">
+  <title>Private GPU Relay — Self-Hosted Vast.ai for Friends | Autom8edIT</title>
+  <link rel="stylesheet" href="/case-studies/case-studies.css">
+  <script src="/assets/js/theme.js" defer></script>
+  <style>
+    .gpu-hero { display: flex; align-items: center; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
+    .gpu-logo { width: 64px; height: 64px; flex-shrink: 0; border-radius: 16px; border: 1px solid #10b98188; background: linear-gradient(145deg, #0b1830, #07221d); padding: 12px; display: grid; place-items: center; }
+    .gpu-logo svg { width: 100%; height: 100%; stroke: #34d399; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 28px; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      text-decoration: none; font-weight: 600; font-size: 14px;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .arch-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+    .arch-table th, .arch-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .arch-table th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/case-studies/">Case Studies</a>
+      <a href="/mfa/">Autom8ed Vault</a>
+      <a href="/linux/">Linux</a>
+      <a href="/resume/">Resume</a>
+      <a class="lang-toggle" href="/sv/gpu/" hreflang="sv" lang="sv" aria-label="Byt till svenska">Svenska</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <div class="tags"><span class="tag">Self-Hosted Vast.ai</span><span class="tag">Go Stdlib Proxy</span><span class="tag">Caddy TLS + SSH Tunnel</span><span class="tag">Local EXL3 27B</span></div>
+
+    <div class="gpu-hero">
+      <div class="gpu-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 9.5v5M18 9.5v5M7 3v3M12 3v3M17 3v3M7 18v3M12 18v3M17 18v3"/></svg>
+      </div>
+      <div>
+        <h1 style="margin:0 0 6px;">Private GPU Relay for Friends</h1>
+        <p class="lead" style="margin:0;"><strong>What this does for you:</strong> Turns an idle home RTX 4080 into a private, Vast.ai-style HTTPS endpoint (<code>gpu.autom8ed.me</code>) that friends can chat with or plug into any OpenAI-compatible tool at $0/token — without opening a single router port, exposing a home IP, or sacrificing gaming performance.</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a class="cta-btn" href="https://github.com/usrname1git/GodBrain/tree/main/godbrain_core/guest_proxy">View Go Proxy Source</a>
+      <a class="btn-secondary" href="https://github.com/usrname1git/GodBrain/blob/main/scripts/Manage-GuestProxy.ps1">Key Management CLI</a>
+      <a class="btn-secondary" href="https://github.com/usrname1git/GodBrain/blob/main/scripts/Start-GuestRelayTunnel.ps1">SSH Reverse Tunnel</a>
+      <a class="btn-secondary" href="/remote/">Pocket Remote Control</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><strong>EUR 3.50 / mo</strong><span>Hetzner CX23 edge VPS + automatic Caddy TLS</span></div>
+      <div class="metric"><strong>0 Open Ports</strong><span>Outbound loopback-only SSH reverse tunnel</span></div>
+      <div class="metric"><strong>Fail-Closed Yield</strong><span>Automatically returns 503 when CS2 starts</span></div>
+    </div>
+
+    <figure class="proof">
+      <img src="./relay-card.png" alt="Private GPU Relay architecture summary card: Friend Client to Caddy TLS on gpu.autom8ed.me to SSH Tunnel and Go Proxy to Local EXL3 27B">
+      <figcaption>Zero-port-forward GPU sharing: friends connect to a normal HTTPS chat UI or OpenAI API on a €3.50/mo edge VPS while the home workstation stays completely behind NAT.</figcaption>
+    </figure>
+
+    <h2>Why Build a Private Relay Instead of Paying Cloud APIs or Opening Ports?</h2>
+    <p>Friends who need a capable uncensored or private 27B coding/writing model shouldn't have to burn cloud token bills or install VPN clients just to borrow an idle GPU. At the same time, port-forwarding a local inference server directly from a home router exposes your residential IP, skips per-user revocation, and lets untrusted payloads reach local services.</p>
+    <p>Splitting the stack into a tiny public VPS edge and a strict zero-dependency Go gatekeeper on loopback solves every boundary cleanly:</p>
+
+    <table class="arch-table">
+      <thead>
+        <tr><th>Layer</th><th>Component</th><th>Security &amp; Runtime Guarantee</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. Public Edge</strong></td><td>Hetzner CX23 VPS running <code>Caddy</code> (auto-HTTPS on <code>gpu.autom8ed.me</code>).</td><td>Terminates TLS publicly and forwards strictly to <code>127.0.0.1:8890</code> on the VPS. Home residential IP is never exposed; zero inbound router ports.</td></tr>
+        <tr><td><strong>2. Transport</strong></td><td>Outbound OpenSSH reverse tunnel (<code>Start-GuestRelayTunnel.ps1</code>, <code>-R 127.0.0.1:8890:127.0.0.1:8890</code>).</td><td>Single-instance tracked PID with keepalive health checks and automatic reconnect. Dropping the tunnel severs external access immediately.</td></tr>
+        <tr><td><strong>3. Go Gatekeeper</strong></td><td><code>guest-proxy.exe</code> (pure Go stdlib, zero third-party deps, embedded dark-mode web chat UI).</td><td><strong>Constant-time key auth</strong> (<code>subtle.ConstantTimeCompare</code> across all enabled entries), hot-reloaded keys with 1-command revoke, strict allowlist (<code>/</code>, <code>/api/guest/status</code>, <code>/v1/models</code>, <code>/v1/chat/completions</code>), and CSP headers.</td></tr>
+        <tr><td><strong>4. Payload Sanitizer</strong></td><td>Request scrubber + token/slot limiter inside <code>main.go</code> (covered by <code>main_test.go</code>).</td><td>Strips <code>tools</code>, <code>tool_choice</code>, <code>role: tool</code>, and multimodal <code>image_url</code> SSRF attempts (e.g. <code>http://127.0.0.1:8083/</code>). Overflow-safe per-friend <code>max_tokens</code> clamping and a 1-slot GPU concurrency gate prevent OOM.</td></tr>
+        <tr><td><strong>5. Gaming &amp; Host Hold</strong></td><td>Fail-closed <code>logs/cs2-pause.json</code> check before every upstream call.</td><td>Launching CS2 immediately switches the endpoint to a friendly <code>503</code> banner (corrupt state also fails closed) — the workstation never shares VRAM mid-match.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>One-Command Friend Access &amp; OpenAI Compatibility</h2>
+    <p>Minting or revoking a friend's key takes one PowerShell command and hot-reloads without restarting the proxy or model. Friends can either open <code>https://gpu.autom8ed.me/</code> in any browser (built-in dark-mode chat UI) or point any OpenAI-compatible client straight at the same key:</p>
+
+    <pre class="codeblock"><code># Mint a scoped friend key (shown once, hot-reloaded by guest-proxy)
+.\scripts\Manage-GuestProxy.ps1 -Action Add -Name alice -MaxTokens 2048
+
+# Revoke access immediately (returns 401 on the next request)
+.\scripts\Manage-GuestProxy.ps1 -Action Revoke -Name alice
+
+# Standard OpenAI-compatible client probe (redacted key)
+curl -H "Authorization: Bearer gbguest_xxxxxxxxxxxxxxxxxxxxxxxx" \
+     https://gpu.autom8ed.me/v1/models</code></pre>
+
+    <div class="callout">
+      <strong>Strict Blast-Radius Isolation:</strong> Friends can never reach the GodBrain C++ kernel (<code>:8083</code>), MongoDB/RAG vault (<code>:8084</code>), or local filesystem tools. Even if a client sends forged tool calls or loopback <code>image_url</code> fields, <code>guest-proxy</code> strips or rejects them before anything touches the local EXL3 server on <code>:8888</code>.
+    </div>
+
+    <div class="cta">
+      <div>
+        <h2>Need private, zero-port-forward AI or GPU infrastructure for a small team?</h2>
+        <p>Same clean architecture scales from a single home workstation to dedicated private team inference nodes.</p>
+      </div>
+      <a class="cta-btn" href="mailto:joel.larsson@autom8ed.me">Get in Touch</a>
+    </div>
+
+    <div class="more">
+      <a href="/lyrics/"><strong>GodBrain Lyrics Sync Studio &rarr;</strong><small>1-click local AI word-level lyrics syncing, WASAPI capture &amp; Album ZIP export.</small></a>
+      <a href="/remote/"><strong>Pocket Remote Control &rarr;</strong><small>Private Tailscale Serve dashboard + 1-tap SSH RustDesk wake ($0/mo).</small></a>
+      <a href="/case-studies/shared-ai-memory/"><strong>Shared Local AI Memory &rarr;</strong><small>MongoDB + C++ RAG vault turning local models into stateful workstation partners.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Private GPU Relay</span>
+    <span><a href="https://github.com/usrname1git/GodBrain/tree/main/godbrain_core/guest_proxy">Go Proxy Source &amp; Unit Tests</a></span>
+  </footer>
+</body>
+</html>

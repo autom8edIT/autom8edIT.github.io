@@ -38,6 +38,8 @@ automating across endpoint, identity, network, operating system, and hardware bo
 Real evidence, raw captures, and working tools — no slideware:
 
 - **[GodBrain Workspace — Local Visual AI Memory &amp; Self-Populating Knowledge Base](./workspace/)** — Browser-based visual RAG &amp; OneNote replacement with 7 isolated shelves, interactive mind map, one-click Crown Golden Records, 0-GPU recall, and Old Glory dark theme.
+- **[Private GPU Relay — Self-Hosted Vast.ai for Friends (EUR 3.50/mo)](./gpu/)** — Share a home RTX 4080 EXL3 27B model over HTTPS (`gpu.autom8ed.me`) with per-friend bearer keys, 0 open home ports, pure-Go SSRF/tool scrubbing, and fail-closed CS2 gaming auto-yield.
+- **[GodBrain Lyrics Sync Studio — 1-Click Local AI Word-Level Lyrics Sync](./lyrics/)** ([Deep-Dive Case Study](./case-studies/lyrics-sync-studio/)) — Native Win32 per-app WASAPI capture + `htdemucs` vocals + `faster-whisper large-v3` alignment + Album/Artist switcher &amp; 1-click Unicode-safe Album ZIP export.
 - **[Pocket Remote Control — Control Any PC From iOS &amp; Android ($0/mo)](./remote/)** — Old Glory Tailscale Serve mobile dashboard + one-tap SSH RustDesk wake for Windows, macOS, and Linux with zero subscriptions.
 - **[Autom8ed Vault — Chrome Web Store Approved Extension](./mfa/)** ([Install on Chrome Web Store](https://chromewebstore.google.com/detail/hcgkcneciaephapjnpikeafoibdekphi)) — 100% local TOTP authenticator &amp; MFA autofill for Chrome/Brave with zero cloud sync or telemetry.
 - **[Linux Without the Headache — Devuan 6 &amp; Private Servers ($0 Licensing)](./linux/)** — Plain-English guide to reviving older laptops, running private zero-license servers, and skipping forced reboots with clean systemd-free Linux.

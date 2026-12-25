@@ -85,6 +85,8 @@ dokumenterat, repeterbart och lätt för kunden att ta över eller bygga vidare 
 Riktiga mätdata, skärmdumpar och fungerande verktyg — ingen presentationsteori:
 
 - **[GodBrain Workspace — Lokalt visuellt AI-minne &amp; kunskapsbas](/sv/workspace/)** — Webbaserat lokalt kunskapsverktyg med 7 isolerade hyllor, interaktiv tankekarta, 1-klicks verifiering och omedelbar sökning direkt mot lokal databas utan moln.
+- **[Privat GPU-relay — Egen Vast.ai för vänner (3,50 EUR/mån)](/sv/gpu/)** — Dela lokal RTX 4080 EXL3 27B över HTTPS (`gpu.autom8ed.me`) med personliga nycklar, 0 öppna hemportar, Go-grindvakt och automatisk CS2-paus.
+- **[GodBrain Lyrics Sync Studio — 1-klicks lokal AI för synkade låttexter](/sv/lyrics/)** ([Fallstudie](/sv/case-studies/lyrics-sync-studio/)) — Inbyggd Win32 ljudfångst per program + `htdemucs` + `faster-whisper large-v3` + albumväxlare och 1-klicks album-ZIP.
 - **[Fjärrstyrning från mobilen (0 kr/mån)](/sv/remote/)** — Privat mobil översikt + ett-klicks fjärrstart av skrivbordsstyrning för Windows, macOS och Linux utan dyra abonnemang.
 - **[Autom8ed Vault — Godkänt Chrome Web Store-tillägg](/sv/mfa/)** ([Installera i Chrome Web Store](https://chromewebstore.google.com/detail/hcgkcneciaephapjnpikeafoibdekphi)) — 100 % lokal krypterad tvåstegsautentisering (2FA) för Chrome och Brave utan molnsynk eller spårning.
 - **[Linux utan krångel — Snabba datorer &amp; privata servrar (0 kr i licenser)](/sv/linux/)** — Enkel guide till hur äldre datorer får nytt liv och hur privata servrar körs stabilt utan Microsoft-licenser eller tvångsomstarter (Devuan 6 / Debian).
