@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="GodBrain Lyrics Sync Studio: turn tedious word-by-word karaoke and Apple Music lyrics timing into a 1-click local AI workflow with native Win32 WASAPI capture, htdemucs vocals, faster-whisper large-v3, and Album ZIP export.">
+  <title>GodBrain Lyrics Sync Studio — 1-Click Local AI Word-Level Lyrics Sync | Autom8edIT</title>
+  <link rel="stylesheet" href="/case-studies/case-studies.css">
+  <script src="/assets/js/theme.js" defer></script>
+  <style>
+    .lyr-hero { display: flex; align-items: center; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
+    .lyr-logo { width: 64px; height: 64px; flex-shrink: 0; border-radius: 16px; border: 1px solid #8b5cf688; background: linear-gradient(145deg, #0b1830, #1b1033); padding: 12px; display: grid; place-items: center; }
+    .lyr-logo svg { width: 100%; height: 100%; stroke: #a78bfa; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 28px; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      text-decoration: none; font-weight: 600; font-size: 14px;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .cmp-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+    .cmp-table th, .cmp-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .cmp-table th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/case-studies/">Case Studies</a>
+      <a href="/mfa/">Autom8ed Vault</a>
+      <a href="/linux/">Linux</a>
+      <a href="/resume/">Resume</a>
+      <a class="lang-toggle" href="/sv/lyrics/" hreflang="sv" lang="sv" aria-label="Byt till svenska">Svenska</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <div class="tags"><span class="tag">Local AI Automation</span><span class="tag">faster-whisper large-v3</span><span class="tag">htdemucs</span><span class="tag">Win32 WASAPI</span><span class="tag">Album ZIP</span></div>
+
+    <div class="lyr-hero">
+      <div class="lyr-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M9 9l12-2"/></svg>
+      </div>
+      <div>
+        <h1 style="margin:0 0 6px;">GodBrain Lyrics Sync Studio</h1>
+        <p class="lead" style="margin:0;"><strong>What this does for you:</strong> Turns one of the most tedious manual jobs in digital audio — timing hundreds of sung words across an entire album into synced karaoke/Apple Music lyrics — into a 1-click, 100% local AI studio with zero cloud API fees.</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a class="cta-btn" href="/case-studies/lyrics-sync-studio/">Read Deep-Dive Case Study</a>
+      <a class="btn-secondary" href="https://github.com/usrname1git/GodBrain/blob/main/scripts/lyrics_studio.py">Studio UI Source</a>
+      <a class="btn-secondary" href="https://github.com/usrname1git/GodBrain/blob/main/scripts/lyrics_loop.py">AI Alignment Engine</a>
+      <a class="btn-secondary" href="/gpu/">Private GPU Relay</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><strong>100% Local AI</strong><span>htdemucs vocals + faster-whisper large-v3, $0 API</span></div>
+      <div class="metric"><strong>CPU-First + GPU Fast</strong><span>Keeps RTX 4080 free by default; GPU-slot gated fast mode</span></div>
+      <div class="metric"><strong>4 Formats + ZIP</strong><span>.elrc (word), .lrc, .ttml, .srt &amp; 1-click Album ZIP</span></div>
+    </div>
+
+    <figure class="proof">
+      <img src="./studio-card.png" alt="GodBrain Lyrics Sync Studio summary card: WASAPI or audio files to htdemucs and Whisper CPU to Interactive Word Editor to Album ZIP">
+      <figcaption>End-to-end local audio automation: capture per-app audio or drop an album folder, separate vocals, align every word, fine-tune visually, and export a ready-to-use Album ZIP.</figcaption>
+    </figure>
+
+    <h2>Manual Busywork vs. AI-Automated Workflow</h2>
+    <table class="cmp-table">
+      <thead>
+        <tr><th>Step</th><th>Manual Lyrics Timing</th><th>GodBrain Lyrics Sync Studio</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Audio Input</strong></td><td>Install virtual audio cables, record system audio, manually chop each track between songs.</td><td>Native Win32 <code>wasapi_loopback.exe</code> captures a single app (<code>librespot.exe</code>, Spotify, ShairportQt) and splits tracks automatically on exact <code>librespot</code> track-change events — or drop local audio folders directly.</td></tr>
+        <tr><td><strong>Vocal Isolation &amp; Timing</strong></td><td>Rewind every chorus ten times trying to tap timestamps over heavy drums and guitars.</td><td><code>htdemucs</code> isolates vocals first, then <code>faster-whisper-large-v3</code> generates word-level timestamps deterministically aligned to your reference lyrics.</td></tr>
+        <tr><td><strong>Album Organization</strong></td><td>Loose folders full of mismatched filenames, broken Unicode characters, and manual copy-pasting.</td><td><strong>Album / Artist Project Switcher</strong> with collapsible accordions, <strong>Listen to Album</strong> playback, interactive word-nudge editor, and auto-rebuilding exports.</td></tr>
+        <tr><td><strong>Final Export</strong></td><td>Convert line-by-line between player formats by hand.</td><td>Auto-builds <code>.elrc</code> (word-synced), <code>.lrc</code>, <code>.ttml</code>, and <code>.srt</code> — plus <strong>1-click Album ZIP</strong> with RFC 5987 Unicode-safe headers and collision-free track prefixes.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Built Like Real Systems Software, Not a Prototype</h2>
+    <ul>
+      <li><strong>Never Steals the GPU Slot:</strong> Runs on CPU by default so your local LLM stays parked on the RTX 4080; <code>FAST GPU</code> checks live VRAM/slot owners first and refuses to collide.</li>
+      <li><strong>Zero Virtual-Cable Hacks:</strong> Uses native Windows Process Loopback (<code>wasapi_loopback.cpp</code>) so Windows notification sounds, Discord, and games never bleed into your music capture.</li>
+      <li><strong>Verified With Offline Regression Tests:</strong> Covered by automated Python tests (<code>test_lyrics_loop.py</code>) including Unicode/CJK filenames, duplicate track prefixes, featured-artist compilation albums, and alignment invariants.</li>
+    </ul>
+
+    <div class="cta">
+      <div>
+        <h2>Want the full engineering breakdown?</h2>
+        <p>See how native Win32 audio capture, CPU stem separation, deterministic alignment, and edge-case ZIP engineering fit together.</p>
+      </div>
+      <a class="cta-btn" href="/case-studies/lyrics-sync-studio/">Read the Deep Dive &rarr;</a>
+    </div>
+
+    <div class="more">
+      <a href="/case-studies/lyrics-sync-studio/"><strong>Deep Dive: Lyrics Sync Studio &rarr;</strong><small>Why deterministic alignment + native WASAPI beat brittle AI demos.</small></a>
+      <a href="/gpu/"><strong>Private GPU Relay &rarr;</strong><small>Self-hosted Vast.ai for friends on a €3.50/mo VPS with 0 open home ports.</small></a>
+      <a href="/workspace/"><strong>GodBrain Workspace &rarr;</strong><small>Visual local AI memory &amp; self-populating knowledge base.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; GodBrain Lyrics Sync Studio</span>
+    <span><a href="https://github.com/usrname1git/GodBrain/blob/main/scripts/lyrics_studio.py">Source Code on GitHub</a></span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Fallstudie på svenska: så automatiserades segdragen ord-för-ord-synkning av hela musikalbum till ett 1-klicks lokalt AI-flöde med Win32 WASAPI, htdemucs, faster-whisper och album-ZIP.">
+  <title>Automatisera ord-för-ord-synkade låttexter med lokal AI | Fallstudie | Autom8edIT</title>
+  <link rel="stylesheet" href="/case-studies/case-studies.css">
+  <script src="/assets/js/theme.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/sv/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Huvudmeny">
+      <a href="/sv/">Startsida</a>
+      <a href="/sv/projects/">Projekt</a>
+      <a href="/sv/case-studies/" aria-current="page">Fallstudier</a>
+      <a href="/sv/mfa/">Autom8ed Vault</a>
+      <a href="/sv/linux/">Linux</a>
+      <a href="/sv/resume/">CV</a>
+      <a class="lang-toggle" href="/case-studies/lyrics-sync-studio/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <a class="back" href="../">&larr; Tillbaka till Fallstudier</a>
+    <div class="tags" style="margin-top:18px"><span class="tag">Lokal AI</span><span class="tag">Ljudautomatisering</span><span class="tag">Win32 WASAPI</span><span class="tag">Python + C++</span></div>
+    <h1>Så blev tråkigt precisionsjobb med låttexter ett 1-klicks lokalt AI-flöde</h1>
+    <p class="lead">Bra automatisering handlar inte bara om servrar och felsökning. Här visar ett helt annat område — ord-för-ord-synkning av hela musikalbum — hur lokal AI ihop med ren systemkod gör ett timslångt pilljobb till ett enda klick.</p>
+
+    <div class="metrics">
+      <div class="metric"><strong>100 % lokalt</strong><span>htdemucs + faster-whisper large-v3 (0 kr API)</span></div>
+      <div class="metric"><strong>0 virtuella kablar</strong><span>Inbyggd Win32 ljudfångst per program</span></div>
+      <div class="metric"><strong>12 automatiska tester</strong><span>Verifierar synk, Unicode-ZIP &amp; dubblettskydd</span></div>
+    </div>
+
+    <figure class="proof">
+      <img src="/lyrics/studio-card.png" alt="GodBrain Lyrics Sync Studio: WASAPI eller ljudfiler till htdemucs och Whisper CPU till interaktiv ordredigerare och album-ZIP">
+      <figcaption>Komplett lokal pipeline i fyra steg: ren ljudfångst per app, sångseparation, ord-för-ord-synk, snabb finjustering i webbläsaren och färdig album-ZIP.</figcaption>
+    </figure>
+
+    <h2>Problemet: manuellt detaljarbete som tar evigheter</h2>
+    <p>Att tidssynka varje enskilt ord i ett helt album (<code>.elrc</code>, <code>.ttml</code>, <code>.lrc</code>, <code>.srt</code>) för hand är ren tidstjuv: struliga virtuella ljudkablar, manuell klippning mellan låtar och hundratals ordtider som ska klickas in över trummor och gitarrer. Och kör man bara rå tal-till-text utan skyddsräcken så fastnar modellen ofta i upprepade refränger, krockar med grafikkortet eller skapar röriga filnamn.</p>
+
+    <h2>Lösningen: AI gör grovjobbet, deterministisk kod sköter kanterna</h2>
+    <ul>
+      <li><strong>Ren ljudfångst utan kablar (<code>wasapi_loopback.cpp</code>):</strong> Fångar enbart musikprogrammet (t.ex. <code>librespot.exe</code>) direkt via Windows Process Loopback — inga Windows-pling eller Discord-ljud i inspelningen, och exakta spårbyten med rätt artist- och albummetadata.</li>
+      <li><strong>Sångseparation + styrd ordpassning:</strong> <code>htdemucs</code> tar bort instrumentbrus innan <code>faster-whisper-large-v3</code> (med anti-looping) mappar ordtiderna deterministiskt mot den faktiska låttexten.</li>
+      <li><strong>Respekterar grafikkortet:</strong> Kör på CPU som standard så lokal språkmodell får ligga orörd på RTX 4080; <code>FAST GPU</code> kontrollerar först om grafikkortet är ledigt.</li>
+      <li><strong>Helhets-studio i webbläsaren:</strong> Album-/artistväxlare, <em>Listen to Album</em>, klickbar ordredigerare och 1-klicks <strong>album-ZIP</strong> testad mot Unicode/CJK-tecken, dubblettnummer och gästartister (12 automatiska tester i <code>test_lyrics_loop.py</code>).</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Poängen utanför musik:</strong> Exakt samma mönster — lokal AI för det tunga ostrukturerade jobbet, hård deterministisk kod för fångst, resursskydd, verifiering och paketering — går att använda på nästan vilket segt manuellt arbetsflöde som helst.
+    </div>
+
+    <div class="cta">
+      <div>
+        <h2>Har ni manuella rutiner som borde vara ett enda klick?</h2>
+        <p>Jag bygger privata, lokala AI- och automationsverktyg som körs på er egen hårdvara utan molnlåsning.</p>
+      </div>
+      <a class="cta-btn" href="mailto:joel.larsson@autom8ed.me">Kontakta mig</a>
+    </div>
+
+    <div class="more">
+      <a href="/sv/lyrics/"><strong>Översikt: Lyrics Sync Studio &rarr;</strong><small>Snabbgenomgång och jämförelse före/efter.</small></a>
+      <a href="/sv/gpu/"><strong>Privat GPU-relay &rarr;</strong><small>Egen Vast.ai för vänner via 3,50 EUR-VPS med 0 öppna hemportar.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Fallstudie</span>
+    <span><a href="/case-studies/lyrics-sync-studio/">Read Full Technical Deep Dive in English</a></span>
+  </footer>
+</body>
+</html>

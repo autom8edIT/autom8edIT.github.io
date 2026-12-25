@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Case study: automating tedious word-by-word album lyrics syncing with local AI (htdemucs + faster-whisper large-v3), native Win32 per-process WASAPI loopback capture, deterministic alignment, and Unicode-safe Album ZIP export.">
+  <title>Automating Word-Level Album Lyrics Sync With Local AI | Case Study | Autom8edIT</title>
+  <link rel="stylesheet" href="../case-studies.css">
+  <script src="../../assets/js/theme.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/case-studies/" aria-current="page">Case Studies</a>
+      <a href="/mfa/">Autom8ed Vault</a>
+      <a href="/linux/">Linux</a>
+      <a href="/resume/">Resume</a>
+      <a class="lang-toggle" href="/sv/case-studies/lyrics-sync-studio/" hreflang="sv" lang="sv" aria-label="Byt till svenska">Svenska</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <a class="back" href="../">&larr; Back to Case Studies</a>
+    <div class="tags" style="margin-top:18px"><span class="tag">Applied Local AI</span><span class="tag">Audio Pipeline</span><span class="tag">Win32 WASAPI</span><span class="tag">Python + C++</span></div>
+    <h1>Turning Tedious Word-by-Word Lyrics Syncing Into a 1-Click Local AI Studio</h1>
+    <p class="lead">Good automation isn't limited to servers and tickets. Here is how combining local open-weight audio AI with deterministic Win32 systems code turned a slow, mind-numbing manual audio editing task into a single-click album pipeline.</p>
+
+    <div class="metrics">
+      <div class="metric"><strong>100% Local</strong><span>htdemucs + faster-whisper large-v3 ($0 API)</span></div>
+      <div class="metric"><strong>0 Virtual Cables</strong><span>Native C++ Win32 per-process WASAPI loopback</span></div>
+      <div class="metric"><strong>12 Auto Tests</strong><span>Alignment, CJK/Unicode ZIP &amp; dedup verified</span></div>
+    </div>
+
+    <figure class="proof">
+      <img src="/lyrics/studio-card.png" alt="GodBrain Lyrics Sync Studio pipeline: WASAPI or audio files to htdemucs and Whisper CPU to Interactive Word Editor to Album ZIP">
+      <figcaption>Four-stage local pipeline: capture clean per-app audio or local album files, separate vocals, align every word deterministically, polish in the browser, and export a full Album ZIP.</figcaption>
+    </figure>
+
+    <h2>The Problem: Pure Manual Grunt Work</h2>
+    <p>Creating accurate word-level synced lyrics (<code>.elrc</code>, <code>.ttml</code>, <code>.lrc</code>, <code>.srt</code>) for an entire album is brutally repetitive. Doing it by hand means installing flaky virtual audio cables to record streams, manually slicing tracks between songs, rewinding noisy mixes dozens of times to tap timestamps for hundreds of words per song, and re-exporting multiple file formats without breaking non-ASCII filenames.</p>
+    <p>Running raw speech-to-text alone doesn't solve it either: ASR models hallucinate repeated chorus lines over loud drums, drift out of sync when vocals drop out, steal GPU VRAM from active workstation models, and produce messy folders instead of clean album deliverables.</p>
+
+    <h2>The Design Principle: AI Does the Heavy Lifting, Deterministic Code Owns the Edges</h2>
+    <p>Instead of a fragile one-off script, <strong>GodBrain Lyrics Sync Studio</strong> splits the job into clear deterministic boundaries around the local AI models:</p>
+
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr><th>Stage</th><th>Implementation</th><th>Why It Beats Ad-Hoc Scripts</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. Clean Per-App Capture</strong></td><td>Native C++ <code>wasapi_loopback.cpp</code> + <code>librespot</code> event bridge (<code>librespot-now.json</code>).</td><td>Captures only the target audio process (e.g. <code>librespot.exe</code> or <code>ShairportQt</code>) using Windows Process Loopback — zero virtual audio drivers, zero Discord/Windows chimes bleeding in, and exact track-change splits with real Artist/Album/Track metadata instead of brittle silence detection.</td></tr>
+          <tr><td><strong>2. Vocal Isolation</strong></td><td><code>htdemucs</code> stem separation (<code>lyrics_loop.py</code>, CPU default).</td><td>Strips drums, bass, and guitar bleed before speech alignment so fast or quiet vocals actually lock onto real syllable onsets.</td></tr>
+          <tr><td><strong>3. Constrained Word Alignment</strong></td><td><code>faster-whisper-large-v3</code> with anti-loop settings + deterministic anchor matching against reference lyrics.</td><td>Disabling <code>condition_on_previous_text</code> stops Whisper from looping sung choruses; aligning detected word timestamps onto known reference text preserves exact spelling and line breaks.</td></tr>
+          <tr><td><strong>4. GPU-Slot Discipline</strong></td><td>CPU-first execution by default; optional <code>FAST GPU</code> mode checks active VRAM holders before running.</td><td>Never crashes or OOMs an already-loaded local EXL3 model on the RTX 4080. If the GPU slot is occupied, the UI explains which process holds it while CPU <em>Make Magic</em> remains available anytime.</td></tr>
+          <tr><td><strong>5. Album-First Web Studio</strong></td><td>Self-contained loopback web studio (<code>lyrics_studio.py</code> on <code>127.0.0.1:8765</code>).</td><td>Album/Artist Project Switcher with collapsible accordions, <strong>Listen to Album</strong> scoped playback, live karaoke highlight + clickable word-level timing nudges, and auto-rebuilt <code>.elrc</code> / <code>.lrc</code> / <code>.ttml</code> / <code>.srt</code> exports on every edit.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Real Edge Cases Caught by Code Review &amp; Regression Tests</h2>
+    <p>Shipping a tool that actually holds up on real music libraries means sweating the boring details that break toy demos:</p>
+    <ul>
+      <li><strong>Unicode &amp; CJK Album ZIP Exports:</strong> HTTP <code>Content-Disposition</code> headers must stay ASCII-safe while preserving international album names — solved with RFC 5987 dual headers (<code>filename="..."; filename*=UTF-8''...</code>) and Unicode-aware key normalization so Japanese/accented albums never collapse into empty strings.</li>
+      <li><strong>Duplicate Track-Number Disambiguation:</strong> Multi-disc releases or repeated prefixes inside one album previously risked overwriting files inside the ZIP archive; the exporter now disambiguates collisions cleanly before writing.</li>
+      <li><strong>Compilation &amp; Featured-Artist Preservation:</strong> Tracks featuring guest artists belong to the same album ZIP rather than getting filtered out by strict exact-artist string matching.</li>
+      <li><strong>12 Automated Offline Tests (<code>scripts/test_lyrics_loop.py</code>):</strong> Every alignment helper, CJK/Unicode ZIP export, duplicate-prefix edge case, and featured-artist compilation case is verified offline without touching the GPU or network.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>The Takeaway Beyond Music:</strong> The exact same engineering pattern — letting local open-weight AI chew through messy unstructured input while deterministic native code handles capture, resource gating, verification, and packaging — applies to almost any tedious manual workflow, from enterprise IT operations to media pipelines.
+    </div>
+
+    <div class="cta">
+      <div>
+        <h2>Have a repetitive manual workflow that should be one click?</h2>
+        <p>I build local-first AI + deterministic automation tools that run privately on your own hardware.</p>
+      </div>
+      <a class="cta-btn" href="mailto:joel.larsson@autom8ed.me">Get in Touch</a>
+    </div>
+
+    <div class="more">
+      <a href="/lyrics/"><strong>GodBrain Lyrics Sync Studio Overview &rarr;</strong><small>Quick summary, before/after table &amp; GitHub source links.</small></a>
+      <a href="/gpu/"><strong>Private GPU Relay for Friends &rarr;</strong><small>Self-hosted Vast.ai on a €3.50/mo VPS with 0 open home ports and CS2 auto-yield.</small></a>
+      <a href="../shared-ai-memory/"><strong>Shared Local AI Memory &rarr;</strong><small>MongoDB + C++ RAG vault turning local models into stateful workstation partners.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; Case Study</span>
+    <span><a href="https://github.com/usrname1git/GodBrain/blob/main/scripts/lyrics_studio.py">Lyrics Studio Source</a> &middot; <a href="https://github.com/usrname1git/GodBrain/blob/main/scripts/test_lyrics_loop.py">Regression Tests</a></span>
+  </footer>
+</body>
+</html>
