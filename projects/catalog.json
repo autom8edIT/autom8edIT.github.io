@@ -95,7 +95,7 @@
           "height": 779,
           "id": "CMDSTATUS",
           "path": "assets/command-center/CMDSTATUS.webp",
-          "sha256": "4df6dc008ca8237cf84e8be8ec53c78351f60c78e0e2ab38d96645a70c5bee57",
+          "sha256": "f22e3381145a2197dd4b3a3aaac6fa4460f6c9f4ffebfab46fe2df14d3b98b66",
           "width": 676
         },
         {
@@ -104,7 +104,7 @@
           "height": 779,
           "id": "CMDMODELS",
           "path": "assets/command-center/CMDMODELS.webp",
-          "sha256": "c4da98745395fdec3d0e1b80df934dec0201c42e373ab6d14d4e2d27f8e58e0c",
+          "sha256": "67f583ae3fbdbacf9cb4d64cafd8b97551efabc23e559183e6610c5aebc9a741",
           "width": 676
         },
         {
@@ -113,7 +113,7 @@
           "height": 779,
           "id": "CMDASK",
           "path": "assets/command-center/CMDASK.webp",
-          "sha256": "df900b2060a2df523d10e8584173abb336455cb16c3799d2c2e772d95194899f",
+          "sha256": "e5b8cfd9164dc37076c08f0e82454e9053e6029218453a36cccc8aea6ac75133",
           "width": 676
         },
         {
@@ -122,7 +122,7 @@
           "height": 779,
           "id": "MONITORCONTROLS",
           "path": "assets/command-center/MONITORCONTROLS.webp",
-          "sha256": "c492c35f60f36d1c365598ff8351741831e91902a32b122205b5cc4e1b8429b1",
+          "sha256": "f196331810e169b37583ce5d6cc5a764d776f985fe8ff5280fc3f3957a023586",
           "width": 676
         },
         {
@@ -131,7 +131,7 @@
           "height": 779,
           "id": "SAMSUNGCONTROLS",
           "path": "assets/command-center/SAMSUNGCONTROLS.webp",
-          "sha256": "3db0dc663d23d6c03eda57a0094b00450540886c6aa4cdb490d0ae1c4a410e64",
+          "sha256": "614e9d96e1e900e9662b64fa0e4df3dd6e83320d2ac009e2269d808c066cc856",
           "width": 676
         },
         {
@@ -140,7 +140,7 @@
           "height": 779,
           "id": "DISPLAYLAYOUTS",
           "path": "assets/command-center/DISPLAYLAYOUTS.webp",
-          "sha256": "3134ce4d9d82293a24eda96af388188ca53658037739679f077bb4b0758e7f0e",
+          "sha256": "18f0e3866fb76f3d6bf56bf6549ec99c3b2b7eb78ca784561e58cbb23d703f15",
           "width": 676
         },
         {
@@ -149,7 +149,7 @@
           "height": 779,
           "id": "CMDVOICE",
           "path": "assets/command-center/CMDVOICE.webp",
-          "sha256": "ea22b42f00641025d9602bd9636aa7b5c13287e9e74a25e41047c5916ea0a290",
+          "sha256": "97e19ce4ab58c8c7ae990c3d6c1c7556b18bd1c25bccccf2462c0bd00ced3965",
           "width": 676
         }
       ],
@@ -215,7 +215,7 @@
           "height": 760,
           "id": "RECLAIM11_DOOR",
           "path": "assets/reclaim11/RECLAIM11_DOOR.webp",
-          "sha256": "cd66cfef43685d6a4e67efebcc55a301295d2ee11c0730fa9dfafb7018e2ae3b",
+          "sha256": "e8b55bfcf85318992e4de82597b147743ce4a70cd100a935233927d1de50bdad",
           "width": 1000
         },
         {
@@ -224,7 +224,7 @@
           "height": 760,
           "id": "RECLAIM11_PRO",
           "path": "assets/reclaim11/RECLAIM11_PRO.webp",
-          "sha256": "151d71d2c2c6dcc5207d818d7ffd713a8ee85a04a48d9c3eb079f9b8b443a4df",
+          "sha256": "9452f0e7e24fa7de0b96a403c91740804ea6e7f2ac80798cd639c4323aaf0890",
           "width": 1000
         },
         {
@@ -233,7 +233,7 @@
           "height": 760,
           "id": "RECLAIM11_BEGINNER",
           "path": "assets/reclaim11/RECLAIM11_BEGINNER.webp",
-          "sha256": "b3f66d68923730c6dad4a42a367bf2a1d8f545dce4c93b3f4a0f7225821653ea",
+          "sha256": "29ab549cc9606e45d6bff608871ff8136cf983fc9625bee85d8c30ff3ad18fab",
           "width": 1000
         }
       ],
