@@ -44,7 +44,7 @@
       <img src="./assets/icon128.png" alt="Autom8ed Vault icon">
       <div>
         <h1 style="margin:0 0 6px;">Autom8ed Vault: Secure TOTP Manager</h1>
-        <p class="lead" style="margin:0;"><strong>What this does for you:</strong> Stop digging for your phone every time SharePoint, Outlook, or work logins ask for a 6-digit MFA code — one click or hotkey in Chrome, Brave, or Edge logs you in, while every secret stays encrypted strictly on your own computer.</p>
+        <p class="lead" style="margin:0;"><strong>What this does for you:</strong> Stop digging for your phone every time SharePoint, Outlook, or work logins ask for a 6-digit MFA code — one click or automatic page-load fill in Chrome, Brave, or Edge logs you in, while every secret stays encrypted strictly on your own computer.</p>
       </div>
     </div>
 
@@ -58,7 +58,7 @@
     <div class="metrics">
       <div class="metric"><strong>AES-GCM 256</strong><span>Encrypted at rest with PBKDF2 master key</span></div>
       <div class="metric"><strong>0 Cloud / 0 Telemetry</strong><span>Secrets never leave your device</span></div>
-      <div class="metric"><strong>Ctrl+Shift+L</strong><span>1-click or hotkey TOTP auto-fill</span></div>
+      <div class="metric"><strong>Auto-Inject + 1-Click</strong><span>Page-load auto-fill or instant clipboard copy</span></div>
     </div>
 
     <h2>Why It Exists</h2>
@@ -69,7 +69,7 @@
     <ul>
       <li><strong>3 Instant Import Formats:</strong> Paste raw <code>Base32</code> secrets, standard <code>otpauth://totp/...</code> URIs, or bulk <strong>Google Authenticator</strong> <code>otpauth-migration://offline?data=...</code> exports.</li>
       <li><strong>Multi-Workspace Profiles:</strong> Keep separate vaults for personal accounts, work, or individual consulting clients without mixing secrets.</li>
-      <li><strong>On-Demand Auto-Injection:</strong> Fill OTP fields with one click or <code>Ctrl+Shift+L</code> (<code>Cmd+Shift+L</code> on macOS), or copy to clipboard for desktop/terminal logins. Auto-injection only runs on sites you explicitly authorize.</li>
+      <li><strong>1-Click or Hands-Free Auto-Injection:</strong> Fill OTP fields in one click—or automatically on page load with optional auto-submit—or copy to clipboard for desktop/terminal logins. Auto-injection only runs on sites you explicitly authorize.</li>
       <li><strong>Zero-Knowledge Local Security:</strong> Master password derives a local key via PBKDF2; vault contents stay AES-GCM 256-bit encrypted in <code>chrome.storage.local</code>, and session unlock state clears automatically when the browser closes.</li>
     </ul>
 
