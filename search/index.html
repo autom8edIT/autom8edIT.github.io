@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="GodBrain Desk Palette: native Win32/GDI Alt+Space command palette at 0.0 MB VRAM and ~8–11 MB RAM. Instant NTFS MFT + USN Journal file search across 1.24M+ files in milliseconds, hardware DDC/CI monitor control, Services, SSH, error codes, and 0-GPU vault recall.">
+  <title>GodBrain Desk Palette — 0-VRAM Alt+Space NTFS Search &amp; Monitor Control | Autom8edIT</title>
+  <link rel="stylesheet" href="/case-studies/case-studies.css">
+  <script src="/assets/js/theme.js" defer></script>
+  <style>
+    .pal-hero { display: flex; align-items: center; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
+    .pal-logo { width: 64px; height: 64px; flex-shrink: 0; border-radius: 16px; border: 1px solid #e0314b88; background: linear-gradient(145deg, #0b1830, #160a18); padding: 12px; display: grid; place-items: center; }
+    .pal-logo svg { width: 100%; height: 100%; stroke: #ff2e54; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 28px; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      text-decoration: none; font-weight: 600; font-size: 14px;
+    }
+    .btn-secondary:hover { border-color: var(--crimson-hi); color: #ffffff; }
+    body.flashbang .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .proof video { display: block; width: 100%; height: auto; background: #08101e; }
+    .shot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 22px 0; }
+    .shot-grid .proof { margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .shot-grid .proof img { width: 100%; height: auto; object-fit: contain; padding: 12px; background: #070d16; }
+    body.flashbang .shot-grid .proof img { background: #0b1424; }
+    .proof.centered img { max-width: 720px; width: 100%; margin: 16px auto; border-radius: 6px; box-shadow: 0 12px 32px rgba(0, 0, 0, .45); }
+    .proof.centered { background: radial-gradient(circle at 50% 0%, #101f38 0%, #070d16 100%); }
+    body.flashbang .proof.centered { background: var(--surface); }
+    .cmp-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+    .cmp-table th, .cmp-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .cmp-table th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kbd { display: inline-block; padding: 1px 7px; border-radius: 5px; border: 1px solid var(--line); background: var(--surface); font-family: ui-monospace, Consolas, monospace; font-size: 0.86em; font-weight: 600; }
+    @media (max-width: 760px) { .shot-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/case-studies/">Case Studies</a>
+      <a href="/mfa/">Autom8ed Vault</a>
+      <a href="/linux/">Linux</a>
+      <a href="/resume/">Resume</a>
+      <a class="lang-toggle" href="/sv/search/" hreflang="sv" lang="sv" aria-label="Byt till svenska">Svenska</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <div class="tags"><span class="tag">0.0 MB VRAM</span><span class="tag">Native Win32 / GDI</span><span class="tag">NTFS USN Journal</span><span class="tag">VESA DDC/CI</span><span class="tag">Alt+Space</span></div>
+
+    <div class="pal-hero">
+      <div class="pal-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+      </div>
+      <div>
+        <h1 style="margin:0 0 6px;">GodBrain Desk Palette</h1>
+        <p class="lead" style="margin:0;"><strong>What this does for you:</strong> Press <span class="kbd">Alt</span>+<span class="kbd">Space</span> anywhere in Windows to find any file across 1.24 million NTFS objects in ~44 ms, control physical monitor brightness/contrast/layouts over hardware DDC/CI, inspect Services, decode error codes, launch SSH, or recall local AI memory — all in <strong>~8–11 MB RAM</strong> and <strong>0.0 MB VRAM</strong>.</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a class="cta-btn" href="https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/cpp_tools/desk_palette.cpp">View C++17 Source</a>
+      <a class="btn-secondary" href="https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/cpp_tools/desk_monitor.cpp">DDC/CI Monitor Engine</a>
+      <a class="btn-secondary" href="/reclaim11/">Reclaim11 Kit</a>
+      <a class="btn-secondary" href="/workspace/">GodBrain Workspace</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><strong>0.0 MB VRAM</strong><span>Native Win32/GDI (~8.3 MB live RAM) vs. ~570 MB WinUI launchers</span></div>
+      <div class="metric"><strong>44–58 ms / 1.24M</strong><span>Live NTFS MFT + USN Journal search across 1,239,093 files</span></div>
+      <div class="metric"><strong>7 Modes · 1 Key</strong><span>Files, Monitors (DDC/CI), Vault, Local AI, Services, SSH &amp; Errors</span></div>
+    </div>
+
+    <h2>20-Second Walkthrough: Instant NTFS Search + Hardware Monitor Control</h2>
+    <figure class="proof">
+      <video controls playsinline muted loop preload="metadata" poster="/search/demo-poster.webp">
+        <source src="/search/desk-palette-demo.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+      <figcaption>End-to-end demo: <span class="kbd">Alt+Space</span> instant launch &rarr; live NTFS USN Journal search across 1,239,093 items (including <code>C:\Windows\System32</code> &amp; <code>WinSxS</code> in 44 ms) &rarr; direct VESA DDC/CI monitor brightness (<code>mon 50</code>) with verified JSON readback &rarr; 1-command <code>mon sleep</code> powering off the secondary monitor and switching the primary to ComfortView 0% / 25% &rarr; bare-hex <code>0x80070424</code> lookup.</figcaption>
+    </figure>
+
+    <h2>Why NTFS MFT + USN Journal Destroys Windows Search</h2>
+    <p>Windows Search (<code>WSearch</code>) works backwards: it spawns background crawlers to walk your folder tree, cracks file contents into a sprawling <code>Windows.edb</code> database, thrashes your SSD, and still fails to find files outside its tiny whitelist (skipping <code>C:\Tools</code>, build folders, and <code>C:\Windows</code> by default).</p>
+    <p><strong>Desk Palette bypasses Windows Search completely.</strong> It queries Voidtools Everything (<code>es.exe</code>), which reads the <strong>NTFS Master File Table (MFT)</strong> directly and stays up to date in real time via the <strong>NTFS USN Change Journal</strong>. Every file rename, creation, or delete on the entire drive is searchable the exact millisecond NTFS commits it — with zero background crawl tax.</p>
+
+    <div class="callout">
+      <strong>Measured live on this workstation:</strong> <code>es.exe -get-result-count</code> returned <strong>1,239,093 NTFS objects in 24 ms</strong>; <code>kernel32.dll</code> across System32 &amp; WinSxS returned in <strong>44 ms</strong>; <code>desk_palette</code> (sorted newest-modified first) returned in <strong>58 ms</strong>; <code>ffmpeg.exe</code> returned in <strong>59 ms</strong> — while <code>desk-palette.exe</code> sat resident at <strong>8.3 MB working set</strong> and <strong>0.0 MB dedicated VRAM</strong>.
+    </div>
+
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr><th>Capability</th><th>Built-In Windows Search</th><th>PowerToys / WinUI Launchers</th><th>GodBrain Desk Palette</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>File Indexing Engine</strong></td><td>Directory crawl into <code>Windows.edb</code>; misses unindexed paths and lags edits.</td><td>Depends on Windows Search or separate plugin crawlers.</td><td><strong>NTFS MFT + USN Change Journal</strong> via Everything (<code>es.exe</code>) — every file on disk in ~44–58 ms.</td></tr>
+          <tr><td><strong>GPU VRAM Footprint</strong></td><td>Shell/WebView overhead.</td><td>~570 MB dedicated VRAM (WinUI / XAML swapchain) competing with games &amp; local LLMs.</td><td><strong>0.0 MB dedicated VRAM</strong> — pure Win32 + GDI double-buffered <code>BitBlt</code>.</td></tr>
+          <tr><td><strong>RAM Footprint</strong></td><td>Heavy SearchHost + SearchIndexer processes.</td><td>Hundreds of MB across host + WebView/CLR runtimes.</td><td><strong>~8–11 MB RAM</strong> single native C++17 binary (zero Electron, zero .NET runtime).</td></tr>
+          <tr><td><strong>Monitor Hardware Control</strong></td><td>None (external monitors ignored).</td><td>None (requires bloated OEM apps like Dell Display Manager).</td><td><strong>Native VESA DDC/CI</strong> (<code>desk-monitor.exe</code>) + multi-monitor layouts (<code>display-profiles.exe</code>) with verified hardware readback.</td></tr>
+          <tr><td><strong>SRE &amp; AI Tools Built In</strong></td><td>Bing web ads injected into local search.</td><td>Basic plugins; no local vault or hardware readback.</td><td><strong>0-GPU MongoDB Vault</strong> (<code>r</code>), <strong>Local AI</strong> (<code>aai</code>), <strong>SCM Services</strong> (<code>svc</code>), <strong>SSH</strong> (<code>ssh</code>), and <strong>Win32/HRESULT/NTSTATUS</strong> auto-decoder.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Real Captures From <code>desk-palette.exe</code></h2>
+
+    <figure class="proof centered">
+      <img src="/search/palette-home.webp" alt="GodBrain Desk Palette Home view triggered by Alt+Space showing 7 modes: Files, Vault, AAI, Monitor, Services, SSH, and Error codes at 0 MB VRAM">
+      <figcaption>Home state (<span class="kbd">Alt+Space</span>): 7 built-in modes rendered directly in native Win32/GDI with zero GPU swapchain allocation.</figcaption>
+    </figure>
+
+    <div class="shot-grid">
+      <figure class="proof">
+        <img src="/search/palette-ntfs-search.webp" alt="Desk Palette instant NTFS USN Journal file search returning desk_palette source, executable, build script, and object files sorted by modified date">
+        <figcaption><strong>Instant NTFS Search:</strong> Just start typing. <span class="kbd">Enter</span> opens, <span class="kbd">Shift+Enter</span> reveals in Explorer (<code>/select,</code>), <span class="kbd">Ctrl+C</span> copies the full path.</figcaption>
+      </figure>
+      <figure class="proof">
+        <img src="/search/palette-monitors.webp" alt="Desk Palette mon mode showing Sleep Mode, Display Layouts (Dell Only, Dell + Samsung), ComfortView, Standard, Dark Stabilizer, and Brightness presets">
+        <figcaption><strong>Hardware Monitor &amp; Layout Control (<code>mon</code>):</strong> 1-command <em>Sleep Mode</em>, instant single/dual display layouts, ComfortView, and Dark Stabilizer cycle.</figcaption>
+      </figure>
+      <figure class="proof">
+        <img src="/search/palette-mon50.webp" alt="Desk Palette natural monitor syntax mon 50 routing straight to Dell and Samsung 50% brightness and contrast DDC/CI commands">
+        <figcaption><strong>Natural Percentage Routing (<code>mon 50</code>):</strong> Type <code>mon 50</code>, <code>mon dell 15</code>, or <code>mon sam c 0</code> — enforces Dell's 25% hardware contrast floor automatically.</figcaption>
+      </figure>
+      <figure class="proof">
+        <img src="/search/palette-error.webp" alt="Desk Palette auto-routing bare hex code 0x80070424 to HRESULT_FROM_WIN32(ERROR_SERVICE_DOES_NOT_EXIST)">
+        <figcaption><strong>Auto-Routed Error Decoder:</strong> Paste any hex code like <code>0x80070424</code> or <code>0xC0000005</code> — resolves Win32, HRESULT inner codes, and <code>ntdll.dll</code> NTSTATUS instantly.</figcaption>
+      </figure>
+    </div>
+
+    <h2>All 7 Modes Behind One Shortcut</h2>
+    <table class="cmp-table">
+      <thead>
+        <tr><th>Prefix</th><th>Mode</th><th>What It Does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><em>(default)</em> / <code>f</code></td><td><strong>NTFS File Search</strong></td><td>Queries Voidtools Everything (<code>es.exe -n 20 -sort-date-modified-descending</code>) directly against the NTFS MFT &amp; USN Journal.</td></tr>
+        <tr><td><code>mon</code></td><td><strong>Monitors &amp; Layouts</strong></td><td>Controls Dell S2522HG &amp; Samsung C32F391 over VESA DDC/CI (<code>desk-monitor.exe</code>) + multi-monitor layout switching (<code>display-profiles.exe</code>), including 4-step atomic <code>mon sleep</code>.</td></tr>
+        <tr><td><code>r &lt;query&gt;</code></td><td><strong>0-GPU Vault Recall</strong></td><td>Searches verified Golden Records and Research shelves via bearer-authenticated <code>127.0.0.1:8083/api/context</code> without touching the GPU.</td></tr>
+        <tr><td><code>aai</code> / <code>aai!</code></td><td><strong>Local AI Assistant</strong></td><td>Answers from 0-GPU host sensors &amp; MongoDB first, falls back to local Qwen (<code>aai!</code> forces GPU), strictly non-destructive (<code>allow_exec: false</code>).</td></tr>
+        <tr><td><code>svc &lt;name&gt;</code></td><td><strong>Windows Services</strong></td><td>Read-only Win32 SCM query (<code>EnumServicesStatusExW</code>) showing live Running/Stopped status and PID across all installed services.</td></tr>
+        <tr><td><code>ssh &lt;host&gt;</code></td><td><strong>SSH Launcher</strong></td><td>Parses <code>~/.ssh/config</code> (filtering wildcards and unsafe flag-like aliases) and launches straight into Windows Terminal (<code>wt.exe</code>).</td></tr>
+        <tr><td><code>err</code> / <code>0x...</code></td><td><strong>Error Code Lookup</strong></td><td>Decodes Win32, HRESULT, signed decimals (<code>-2147023836</code>), and NTSTATUS codes via <code>FormatMessageW</code> + <code>ntdll.dll</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Systems Engineering &amp; Security Hygiene Under the Hood</h2>
+    <ul>
+      <li><strong>Switch-Injection Proof <code>es.exe</code> Bridge:</strong> Hardcoded flags stay explicit while every user search token is strictly double-quoted by <code>build_es_cmdline()</code> — typing <code>-export-txt</code> or <code>/exit</code> searches for that text instead of executing CLI switches.</li>
+      <li><strong>Exact-Child Process Control:</strong> Every spawned helper runs with <code>PROC_THREAD_ATTRIBUTE_HANDLE_LIST</code> (no leaked handles), a Win32 Job Object with <code>JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE</code>, strict timeouts, and capped stdout buffers.</li>
+      <li><strong>Verified Hardware Readback:</strong> <code>desk-monitor.exe</code> identifies physical displays by EDID/model and confirms writes with a live DDC/CI readback instead of assuming the monitor obeyed.</li>
+      <li><strong>Offline Self-Test Built Into the Binary:</strong> Running <code>desk-palette.exe --self-test</code> validates SSH config parsing, error-code decoding, query routing, Dell/Samsung contrast bounds, <code>es.exe</code> switch-injection quoting, and read-only SCM enumeration with zero external dependencies.</li>
+    </ul>
+
+    <div class="cta">
+      <div>
+        <h2>Want zero-bloat native Windows tooling built for your team?</h2>
+        <p>Built in clean C++17 and Win32 — zero subscriptions, zero telemetry, zero GPU tax.</p>
+      </div>
+      <a class="cta-btn" href="mailto:joel.larsson@autom8ed.me">Get in Touch</a>
+    </div>
+
+    <div class="more">
+      <a href="/reclaim11/"><strong>Reclaim11 (Ships Desk Palette) &rarr;</strong><small>Deterministic Windows 11 debloater, low-latency tuner &amp; typed restore.json rollback.</small></a>
+      <a href="/workspace/"><strong>GodBrain Workspace &rarr;</strong><small>Visual local AI memory &amp; self-populating knowledge base with 0-GPU recall.</small></a>
+      <a href="/lyrics/"><strong>Lyrics Sync Studio &rarr;</strong><small>1-click local AI word-level lyrics sync with native Win32 WASAPI capture.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; GodBrain Desk Palette</span>
+    <span><a href="https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/cpp_tools/desk_palette.cpp">Source Code on GitHub</a></span>
+  </footer>
+</body>
+</html>
