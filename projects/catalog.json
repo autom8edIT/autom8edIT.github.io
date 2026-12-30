@@ -168,22 +168,22 @@
           "height": 376,
           "id": "PALETTEHOME",
           "path": "assets/desk-palette/PALETTEHOME.webp",
-          "sha256": "b7352efff1915f43908f9fef9e6febf9559bc3828b199110dc7362b5e43f8a0b",
+          "sha256": "f4aa306c400187af29a53872b7809d7f6d1f329b072b28e5a33aa54ece2c3a54",
           "width": 720
         },
         {
           "capture_kind": "sanitized-source-ui",
-          "description": "Instant 'mon' monitor mode controlling Dell S2522HG & Samsung C32F391 brightness and Dark Stabilizer via native desk-monitor.exe with hardware readback.",
+          "description": "Instant 'mon' monitor mode controlling Dell S2522HG & Samsung C32F391 brightness, contrast, Sleep Mode, display layouts, and Dark Stabilizer via native desk-monitor.exe with hardware readback.",
           "height": 418,
           "id": "PALETTEMON",
           "path": "assets/desk-palette/PALETTEMON.webp",
-          "sha256": "eca1a04bf74dd2782cd4895a95da55766123ef5990c1e649682d8880d22e2046",
+          "sha256": "1fc54960135953808d4630a73e05e96cc7f2b150fcfb3427520c65c4e4f186ac",
           "width": 720
         }
       ],
       "source_url": "https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/cpp_tools/desk_palette.cpp",
       "title": "GodBrain Desk Palette (0-VRAM Launcher)",
-      "url": "https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/cpp_tools/desk_palette.cpp"
+      "url": "https://autom8ed.me/search/"
     },
     {
       "cover": "CLIPSHAREFLOW",

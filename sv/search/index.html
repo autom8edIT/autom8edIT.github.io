@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="GodBrain Desk Palette: blixtsnabb Win32/GDI-sökning på Alt+Space med 0,0 MB VRAM och ~8–11 MB RAM. Hittar valfri fil bland 1,24 miljoner NTFS-objekt på millisekunder via NTFS USN-journalen, styr skärmar via DDC/CI, tjänster, felkoder, SSH och lokalt AI-minne.">
+  <title>GodBrain Desk Palette — Blixtsnabb NTFS-sökning &amp; skärmstyrning på Alt+Space | Autom8edIT</title>
+  <link rel="stylesheet" href="/case-studies/case-studies.css">
+  <script src="/assets/js/theme.js" defer></script>
+  <style>
+    .pal-hero { display: flex; align-items: center; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
+    .pal-logo { width: 64px; height: 64px; flex-shrink: 0; border-radius: 16px; border: 1px solid #e0314b88; background: linear-gradient(145deg, #0b1830, #160a18); padding: 12px; display: grid; place-items: center; }
+    .pal-logo svg { width: 100%; height: 100%; stroke: #ff2e54; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 28px; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      text-decoration: none; font-weight: 600; font-size: 14px;
+    }
+    .btn-secondary:hover { border-color: var(--crimson-hi); color: #ffffff; }
+    body.flashbang .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .proof video { display: block; width: 100%; height: auto; background: #08101e; }
+    .shot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 22px 0; }
+    .shot-grid .proof { margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .shot-grid .proof img { width: 100%; height: auto; object-fit: contain; padding: 12px; background: #070d16; }
+    body.flashbang .shot-grid .proof img { background: #0b1424; }
+    .proof.centered img { max-width: 720px; width: 100%; margin: 16px auto; border-radius: 6px; box-shadow: 0 12px 32px rgba(0, 0, 0, .45); }
+    .proof.centered { background: radial-gradient(circle at 50% 0%, #101f38 0%, #070d16 100%); }
+    body.flashbang .proof.centered { background: var(--surface); }
+    .cmp-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+    .cmp-table th, .cmp-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .cmp-table th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kbd { display: inline-block; padding: 1px 7px; border-radius: 5px; border: 1px solid var(--line); background: var(--surface); font-family: ui-monospace, Consolas, monospace; font-size: 0.86em; font-weight: 600; }
+    @media (max-width: 760px) { .shot-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/sv/">Autom8edIT</a>
+    <nav class="topnav" aria-label="Huvudmeny">
+      <a href="/sv/">Startsida</a>
+      <a href="/sv/projects/" aria-current="page">Projekt</a>
+      <a href="/sv/case-studies/">Fallstudier</a>
+      <a href="/sv/mfa/">Autom8ed Vault</a>
+      <a href="/sv/linux/">Linux</a>
+      <a href="/sv/resume/">CV</a>
+      <a class="lang-toggle" href="/search/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+      <button type="button" data-theme-toggle aria-pressed="false">Flashbang mode</button>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <div class="tags"><span class="tag">0,0 MB VRAM</span><span class="tag">Win32 / GDI</span><span class="tag">NTFS USN-journal</span><span class="tag">VESA DDC/CI</span><span class="tag">Alt+Space</span></div>
+
+    <div class="pal-hero">
+      <div class="pal-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+      </div>
+      <div>
+        <h1 style="margin:0 0 6px;">GodBrain Desk Palette</h1>
+        <p class="lead" style="margin:0;"><strong>I korthet:</strong> Tryck <span class="kbd">Alt</span>+<span class="kbd">Space</span> var som helst i Windows för att hitta valfri fil bland 1,24 miljoner NTFS-objekt på ~44 ms, styra fysiska datorskärmars ljusstyrka, kontrast och layouter via DDC/CI, söka Windows-tjänster, slå upp felkoder, starta SSH och hämta lokalt AI-minne — i <strong>~8–11 MB RAM</strong> och <strong>0,0 MB grafikkortsminne</strong>.</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a class="cta-btn" href="https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/cpp_tools/desk_palette.cpp">Se C++17-källkod</a>
+      <a class="btn-secondary" href="https://github.com/usrname1git/GodBrain/blob/main/godbrain_core/cpp_tools/desk_monitor.cpp">DDC/CI-skärmmotor</a>
+      <a class="btn-secondary" href="/sv/reclaim11/">Reclaim11</a>
+      <a class="btn-secondary" href="/sv/workspace/">GodBrain Workspace</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><strong>0,0 MB VRAM</strong><span>Ren Win32/GDI (~8,3 MB RAM live) vs. ~570 MB för WinUI-launchers</span></div>
+      <div class="metric"><strong>44–58 ms / 1,24M</strong><span>Live NTFS MFT + USN-journal över 1 239 093 filer</span></div>
+      <div class="metric"><strong>7 lägen · 1 knapp</strong><span>Filer, Skärmar (DDC/CI), Valv, Lokal AI, Tjänster, SSH &amp; Felkoder</span></div>
+    </div>
+
+    <h2>20-sekunders demo: Blixtsnabb NTFS-sökning + skärmstyrning</h2>
+    <figure class="proof">
+      <video controls playsinline muted loop preload="metadata" poster="/search/demo-poster.webp">
+        <source src="/search/desk-palette-demo.mp4" type="video/mp4">
+        Din webbläsare stöder inte HTML5-video.
+      </video>
+      <figcaption>Komplett genomgång: <span class="kbd">Alt+Space</span> öppnar direkt &rarr; live NTFS USN-journalsökning över 1 239 093 objekt (inklusive <code>C:\Windows\System32</code> och <code>WinSxS</code> på 44 ms) &rarr; direkt hårdvarustyrning av skärmar (<code>mon 50</code>) med verifierad DDC/CI-återläsning &rarr; 1-kommandos <code>mon sleep</code> som stänger av sekundärskärmen och sätter huvudskärmen i ComfortView 0 % / 25 % &rarr; automatisk avkodning av <code>0x80070424</code>.</figcaption>
+    </figure>
+
+    <h2>Varför NTFS MFT + USN-journalen krossar Windows inbyggda sökning</h2>
+    <p>Windows egen söktjänst (<code>WSearch</code>) är bakvänd: den kryper igenom mappar i bakgrunden, packar in filinnehåll i en tung <code>Windows.edb</code>-databas, nöter på SSD:n och missar ändå filer som ligger utanför en liten vitlista (som <code>C:\Tools</code>, byggkataloger och <code>C:\Windows</code>).</p>
+    <p><strong>Desk Palette skippar Windows-indexeringen helt.</strong> Verktyget frågar Voidtools Everything (<code>es.exe</code>), som läser <strong>NTFS Master File Table (MFT)</strong> direkt och håller sig uppdaterat i realtid via <strong>NTFS USN Change Journal</strong>. Varje ny, ändrad eller borttagen fil på hela disken är sökbar samma millisekund som filsystemet sparar den — helt utan tung bakgrundskrypning.</p>
+
+    <div class="callout">
+      <strong>Uppmätt live på arbetsstationen:</strong> <code>es.exe -get-result-count</code> returnerade <strong>1 239 093 NTFS-objekt på 24 ms</strong>; <code>kernel32.dll</code> i System32 och WinSxS hittades på <strong>44 ms</strong>; <code>desk_palette</code> (sorterat nyast först) på <strong>58 ms</strong>; <code>ffmpeg.exe</code> på <strong>59 ms</strong> — medan <code>desk-palette.exe</code> drog <strong>8,3 MB RAM</strong> och <strong>0,0 MB VRAM</strong>.
+    </div>
+
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr><th>Funktion</th><th>Windows inbyggda sökning</th><th>PowerToys / WinUI-launchers</th><th>GodBrain Desk Palette</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Filsökningsmotor</strong></td><td>Kryper mappar till <code>Windows.edb</code>; missar oindexerade mappar och släpar efter.</td><td>Beroende av Windows Search eller egna tunga plugins.</td><td><strong>NTFS MFT + USN-journal</strong> via Everything (<code>es.exe</code>) — hittar alla filer på disken på ~44–58 ms.</td></tr>
+          <tr><td><strong>Grafikkortsminne (VRAM)</strong></td><td>Shell/WebView-overhead.</td><td>~570 MB dedikerat VRAM (WinUI/XAML) som krockar med spel och lokal AI.</td><td><strong>0,0 MB dedikerat VRAM</strong> — ren Win32 + dubbelbuffrad GDI <code>BitBlt</code>.</td></tr>
+          <tr><td><strong>RAM-förbrukning</strong></td><td>Tunga SearchHost + SearchIndexer-processer.</td><td>Hundratals MB i bakgrunden.</td><td><strong>~8–11 MB RAM</strong> i en enda egenbyggd C++17-fil (ingen Electron, ingen .NET-runtime).</td></tr>
+          <tr><td><strong>Skärm- &amp; layoutstyrning</strong></td><td>Saknas helt för externa skärmar.</td><td>Saknas (kräver tunga OEM-program som Dell Display Manager).</td><td><strong>Direkt VESA DDC/CI</strong> (<code>desk-monitor.exe</code>) + flerskärmslayouter (<code>display-profiles.exe</code>) med hårdvaruåterläsning.</td></tr>
+          <tr><td><strong>Inbyggda SRE- &amp; AI-verktyg</strong></td><td>Bing-reklam intryckt i lokal sökning.</td><td>Enkla tillägg utan lokalt kunskapsvalv eller hårdvarustyrning.</td><td><strong>0-GPU MongoDB-valv</strong> (<code>r</code>), <strong>Lokal AI</strong> (<code>aai</code>), <strong>Tjänster</strong> (<code>svc</code>), <strong>SSH</strong> (<code>ssh</code>) och automatisk <strong>felkodstolk</strong>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Riktiga skärmdumpar från <code>desk-palette.exe</code></h2>
+
+    <figure class="proof centered">
+      <img src="/search/palette-home.webp" alt="GodBrain Desk Palette startvy på Alt+Space med 7 inbyggda lägen: Filer, Valv, Lokal AI, Skärmar, Tjänster, SSH och Felkoder i 0 MB VRAM">
+      <figcaption>Startvy (<span class="kbd">Alt+Space</span>): 7 inbyggda lägen renderade direkt i Win32/GDI utan någon GPU-allokering.</figcaption>
+    </figure>
+
+    <div class="shot-grid">
+      <figure class="proof">
+        <img src="/search/palette-ntfs-search.webp" alt="Blixtsnabb NTFS USN-journalsökning i Desk Palette för desk_palette med källkod, exe-fil och byggskript sorterat efter ändringsdatum">
+        <figcaption><strong>Omedelbar NTFS-sökning:</strong> Börja bara skriva. <span class="kbd">Enter</span> öppnar, <span class="kbd">Shift+Enter</span> visar i Utforskaren (<code>/select,</code>), <span class="kbd">Ctrl+C</span> kopierar sökvägen.</figcaption>
+      </figure>
+      <figure class="proof">
+        <img src="/search/palette-monitors.webp" alt="Skärmstyrning i Desk Palette med Sleep Mode, skärmlayouter (Dell Only, Dell + Samsung), ComfortView, Standard och Dark Stabilizer">
+        <figcaption><strong>Skärm- &amp; layoutstyrning (<code>mon</code>):</strong> 1-kommandos <em>Sleep Mode</em>, växla mellan en eller två skärmar, ComfortView och Dark Stabilizer.</figcaption>
+      </figure>
+      <figure class="proof">
+        <img src="/search/palette-mon50.webp" alt="Naturlig skärmsyntax mon 50 i Desk Palette som visar 50 procent ljusstyrka och kontrast för Dell och Samsung via DDC/CI">
+        <figcaption><strong>Direkta procentsatser (<code>mon 50</code>):</strong> Skriv <code>mon 50</code>, <code>mon dell 15</code> eller <code>mon sam c 0</code> — respekterar Dells lägsta hårdvarukontrast (25 %) automatiskt.</figcaption>
+      </figure>
+      <figure class="proof">
+        <img src="/search/palette-error.webp" alt="Automatisk felkodsuppslagning i Desk Palette för 0x80070424 till HRESULT_FROM_WIN32(ERROR_SERVICE_DOES_NOT_EXIST)">
+        <figcaption><strong>Automatisk felkodstolk:</strong> Klistra in valfri hexkod som <code>0x80070424</code> eller <code>0xC0000005</code> — avkodar Win32, HRESULT och <code>ntdll.dll</code> NTSTATUS på direkten.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Alla 7 lägen bakom ett enda kortkommando</h2>
+    <table class="cmp-table">
+      <thead>
+        <tr><th>Prefix</th><th>Läge</th><th>Vad det gör</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><em>(standard)</em> / <code>f</code></td><td><strong>NTFS-filsökning</strong></td><td>Frågar Voidtools Everything (<code>es.exe -n 20 -sort-date-modified-descending</code>) direkt mot NTFS MFT och USN-journalen.</td></tr>
+        <tr><td><code>mon</code></td><td><strong>Skärmar &amp; layouter</strong></td><td>Styr Dell S2522HG och Samsung C32F391 direkt via VESA DDC/CI (<code>desk-monitor.exe</code>) + flerskärmslayouter (<code>display-profiles.exe</code>), inkl. 4-stegs <code>mon sleep</code>.</td></tr>
+        <tr><td><code>r &lt;sök&gt;</code></td><td><strong>0-GPU kunskapsvalv</strong></td><td>Söker verifierade Golden Records och Research-anteckningar via autentiserad <code>127.0.0.1:8083/api/context</code> utan att väcka grafikkortet.</td></tr>
+        <tr><td><code>aai</code> / <code>aai!</code></td><td><strong>Lokal AI-assistent</strong></td><td>Svarar från 0-GPU-sensorer och MongoDB först, med lokal Qwen som reserv (<code>aai!</code> tvingar GPU), alltid lässäkert (<code>allow_exec: false</code>).</td></tr>
+        <tr><td><code>svc &lt;namn&gt;</code></td><td><strong>Windows-tjänster</strong></td><td>Lässkyddad Win32 SCM-lista (<code>EnumServicesStatusExW</code>) som visar status (Running/Stopped) och live-PID för alla tjänster.</td></tr>
+        <tr><td><code>ssh &lt;värd&gt;</code></td><td><strong>SSH-startare</strong></td><td>Läser <code>~/.ssh/config</code> (filtrerar jokertecken och osäkra flaggnamn) och öppnar direkt i Windows Terminal (<code>wt.exe</code>).</td></tr>
+        <tr><td><code>err</code> / <code>0x...</code></td><td><strong>Felkodsuppslag</strong></td><td>Avkodar Win32, HRESULT, negativa decimaltal (<code>-2147023836</code>) och NTSTATUS via <code>FormatMessageW</code> och <code>ntdll.dll</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Säkerhet &amp; ingenjörskvalitet under huven</h2>
+    <ul>
+      <li><strong>Skyddad mot flagginjektion mot <code>es.exe</code>:</strong> Fasta växlar hålls åtskilda medan varje användarord alltid citattecknas av <code>build_es_cmdline()</code> — även om du söker på <code>-export-txt</code> eller <code>/exit</code> kan inga sidoverkande flaggor köras.</li>
+      <li><strong>Exakt barnprocesskontroll:</strong> Alla anropade verktyg körs med <code>PROC_THREAD_ATTRIBUTE_HANDLE_LIST</code>, ett Win32 Job Object (<code>JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE</code>), strikt timeout och begränsad utdatabuffert.</li>
+      <li><strong>Verifierad hårdvaruåterläsning:</strong> <code>desk-monitor.exe</code> identifierar fysiska skärmar via EDID/modell och bekräftar varje ändring med faktisk DDC/CI-återläsning.</li>
+      <li><strong>Inbyggt offline-självtest:</strong> <code>desk-palette.exe --self-test</code> verifierar SSH-parser, felkodstolk, frågerouting, kontrastgränser, <code>es.exe</code>-citat och SCM-läsning utan externa beroenden.</li>
+    </ul>
+
+    <div class="cta">
+      <div>
+        <h2>Vill du ha snabba, skräddarsydda Windows-verktyg utan abonnemang?</h2>
+        <p>Byggt i ren C++17 och Win32 — ingen bloat, ingen telemetri, inget slöseri med grafikkortsminne.</p>
+      </div>
+      <a class="cta-btn" href="mailto:joel.larsson@autom8ed.me">Kontakta mig</a>
+    </div>
+
+    <div class="more">
+      <a href="/sv/reclaim11/"><strong>Reclaim11 (inkl. Desk Palette) &rarr;</strong><small>Deterministisk Windows 11-städning, låg latens &amp; exakt återställning via restore.json.</small></a>
+      <a href="/sv/workspace/"><strong>GodBrain Workspace &rarr;</strong><small>Visuellt lokalt AI-minne &amp; självbyggande kunskapsbas med 0-GPU-sökning.</small></a>
+      <a href="/sv/lyrics/"><strong>Lyrics Sync Studio &rarr;</strong><small>1-klicks lokal AI för ord-för-ord-synkade låttexter med Win32 WASAPI-fångst.</small></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Autom8edIT &mdash; GodBrain Desk Palette</span>
+    <span><a href="/search/">Read in English</a></span>
+  </footer>
+</body>
+</html>
