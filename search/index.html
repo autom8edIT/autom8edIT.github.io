@@ -58,7 +58,7 @@
       </div>
       <div>
         <h1 style="margin:0 0 6px;">GodBrain Desk Palette</h1>
-        <p class="lead" style="margin:0;"><strong>What this does for you:</strong> Press <span class="kbd">Alt</span>+<span class="kbd">Space</span> anywhere in Windows to find any file across 1.24 million NTFS objects in ~44 ms, control physical monitor brightness/contrast/layouts over hardware DDC/CI, inspect Services, decode error codes, launch SSH, or recall local AI memory — all in <strong>~8–11 MB RAM</strong> and <strong>0.0 MB VRAM</strong>.</p>
+        <p class="lead" style="margin:0;"><strong>What this does for you:</strong> Press <span class="kbd">Alt</span>+<span class="kbd">Space</span> anywhere in Windows to find any buried Excel spreadsheet, Word contract, or project file across 1.24 million NTFS objects in ~30 ms, control physical monitor brightness/contrast/layouts over hardware DDC/CI, inspect Services, decode error codes, launch SSH, or recall local AI memory — all in <strong>~8–11 MB RAM</strong> and <strong>0.0 MB VRAM</strong>.</p>
       </div>
     </div>
 
@@ -71,25 +71,25 @@
 
     <div class="metrics">
       <div class="metric"><strong>0.0 MB VRAM</strong><span>Native Win32/GDI (~8.3 MB live RAM) vs. ~570 MB WinUI launchers</span></div>
-      <div class="metric"><strong>44–58 ms / 1.24M</strong><span>Live NTFS MFT + USN Journal search across 1,239,093 files</span></div>
+      <div class="metric"><strong>30–32 ms / 1.24M</strong><span>Live NTFS MFT + USN Journal search across 1,239,526 files</span></div>
       <div class="metric"><strong>7 Modes · 1 Key</strong><span>Files, Monitors (DDC/CI), Vault, Local AI, Services, SSH &amp; Errors</span></div>
     </div>
 
-    <h2>20-Second Walkthrough: Instant NTFS Search + Hardware Monitor Control</h2>
+    <h2>28-Second Walkthrough: Buried Office Docs in Milliseconds + Hardware Monitor Control</h2>
     <figure class="proof">
       <video controls playsinline muted loop preload="metadata" poster="/search/demo-poster.webp">
         <source src="/search/desk-palette-demo.mp4" type="video/mp4">
         Your browser does not support HTML5 video.
       </video>
-      <figcaption>End-to-end demo: <span class="kbd">Alt+Space</span> instant launch &rarr; live NTFS USN Journal search across 1,239,093 items (including <code>C:\Windows\System32</code> &amp; <code>WinSxS</code> in 44 ms) &rarr; direct VESA DDC/CI monitor brightness (<code>mon 50</code>) with verified JSON readback &rarr; 1-command <code>mon sleep</code> powering off the secondary monitor and switching the primary to ComfortView 0% / 25% &rarr; bare-hex <code>0x80070424</code> lookup.</figcaption>
+      <figcaption>End-to-end demo: <span class="kbd">Alt+Space</span> instant launch &rarr; live NTFS USN Journal search finding buried Excel &amp; Word files 10 folders deep (<code>q4 budget xlsx</code> &amp; <code>nda 2026 docx</code> across 1,239,526 objects in ~30–32 ms) &rarr; step-by-step VESA DDC/CI monitor control (<code>mon</code> presets, <code>mon 50</code> with smooth dim + verified JSON readback, and 1-command <code>mon sleep</code> powering off the secondary monitor and switching the primary to ComfortView 0% / 25%) &rarr; bare-hex <code>0x80070424</code> lookup.</figcaption>
     </figure>
 
     <h2>Why NTFS MFT + USN Journal Destroys Windows Search</h2>
-    <p>Windows Search (<code>WSearch</code>) works backwards: it spawns background crawlers to walk your folder tree, cracks file contents into a sprawling <code>Windows.edb</code> database, thrashes your SSD, and still fails to find files outside its tiny whitelist (skipping <code>C:\Tools</code>, build folders, and <code>C:\Windows</code> by default).</p>
-    <p><strong>Desk Palette bypasses Windows Search completely.</strong> It queries Voidtools Everything (<code>es.exe</code>), which reads the <strong>NTFS Master File Table (MFT)</strong> directly and stays up to date in real time via the <strong>NTFS USN Change Journal</strong>. Every file rename, creation, or delete on the entire drive is searchable the exact millisecond NTFS commits it — with zero background crawl tax.</p>
+    <p>Windows Search (<code>WSearch</code>) works backwards: it spawns background crawlers to walk your folder tree, cracks file contents into a sprawling <code>Windows.edb</code> database, thrashes your SSD, and still fails to find that one Excel forecast or signed Word contract buried ten levels deep inside <code>Division / Project / 2026 / Revisions / Final</code>.</p>
+    <p><strong>Desk Palette bypasses Windows Search completely.</strong> It queries Voidtools Everything (<code>es.exe</code>), which reads the <strong>NTFS Master File Table (MFT)</strong> directly and stays up to date in real time via the <strong>NTFS USN Change Journal</strong>. Every file rename, creation, or delete on the entire drive is searchable the exact millisecond NTFS commits it — no more clicking through 15 nested Explorer folders like Sherlock Holmes.</p>
 
     <div class="callout">
-      <strong>Measured live on this workstation:</strong> <code>es.exe -get-result-count</code> returned <strong>1,239,093 NTFS objects in 24 ms</strong>; <code>kernel32.dll</code> across System32 &amp; WinSxS returned in <strong>44 ms</strong>; <code>desk_palette</code> (sorted newest-modified first) returned in <strong>58 ms</strong>; <code>ffmpeg.exe</code> returned in <strong>59 ms</strong> — while <code>desk-palette.exe</code> sat resident at <strong>8.3 MB working set</strong> and <strong>0.0 MB dedicated VRAM</strong>.
+      <strong>Measured live on this workstation:</strong> <code>es.exe -get-result-count</code> returned <strong>1,239,526 NTFS objects in 21 ms</strong>; <code>.docx</code> returned in <strong>30 ms</strong>; <code>.xlsx</code> returned in <strong>32 ms</strong> — while <code>desk-palette.exe</code> sat resident at <strong>8.3 MB working set</strong> and <strong>0.0 MB dedicated VRAM</strong>.
     </div>
 
     <div class="table-wrap">
@@ -98,7 +98,7 @@
           <tr><th>Capability</th><th>Built-In Windows Search</th><th>PowerToys / WinUI Launchers</th><th>GodBrain Desk Palette</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>File Indexing Engine</strong></td><td>Directory crawl into <code>Windows.edb</code>; misses unindexed paths and lags edits.</td><td>Depends on Windows Search or separate plugin crawlers.</td><td><strong>NTFS MFT + USN Change Journal</strong> via Everything (<code>es.exe</code>) — every file on disk in ~44–58 ms.</td></tr>
+          <tr><td><strong>File Indexing Engine</strong></td><td>Directory crawl into <code>Windows.edb</code>; misses unindexed paths and lags edits.</td><td>Depends on Windows Search or separate plugin crawlers.</td><td><strong>NTFS MFT + USN Change Journal</strong> via Everything (<code>es.exe</code>) — every file on disk in ~30–32 ms.</td></tr>
           <tr><td><strong>GPU VRAM Footprint</strong></td><td>Shell/WebView overhead.</td><td>~570 MB dedicated VRAM (WinUI / XAML swapchain) competing with games &amp; local LLMs.</td><td><strong>0.0 MB dedicated VRAM</strong> — pure Win32 + GDI double-buffered <code>BitBlt</code>.</td></tr>
           <tr><td><strong>RAM Footprint</strong></td><td>Heavy SearchHost + SearchIndexer processes.</td><td>Hundreds of MB across host + WebView/CLR runtimes.</td><td><strong>~8–11 MB RAM</strong> single native C++17 binary (zero Electron, zero .NET runtime).</td></tr>
           <tr><td><strong>Monitor Hardware Control</strong></td><td>None (external monitors ignored).</td><td>None (requires bloated OEM apps like Dell Display Manager).</td><td><strong>Native VESA DDC/CI</strong> (<code>desk-monitor.exe</code>) + multi-monitor layouts (<code>display-profiles.exe</code>) with verified hardware readback.</td></tr>
@@ -116,8 +116,8 @@
 
     <div class="shot-grid">
       <figure class="proof">
-        <img src="/search/palette-ntfs-search.webp" alt="Desk Palette instant NTFS USN Journal file search returning desk_palette source, executable, build script, and object files sorted by modified date">
-        <figcaption><strong>Instant NTFS Search:</strong> Just start typing. <span class="kbd">Enter</span> opens, <span class="kbd">Shift+Enter</span> reveals in Explorer (<code>/select,</code>), <span class="kbd">Ctrl+C</span> copies the full path.</figcaption>
+        <img src="/search/palette-ntfs-search.webp" alt="Desk Palette instant NTFS USN Journal file search finding buried Q4 budget Excel spreadsheets and Word summaries nested 8 folders deep">
+        <figcaption><strong>Instant NTFS Search:</strong> Just type a couple of words (like <code>q4 budget</code>) to surface spreadsheets &amp; Word docs buried 10 folders deep. <span class="kbd">Enter</span> opens, <span class="kbd">Shift+Enter</span> reveals in Explorer, <span class="kbd">Ctrl+C</span> copies the path.</figcaption>
       </figure>
       <figure class="proof">
         <img src="/search/palette-monitors.webp" alt="Desk Palette mon mode showing Sleep Mode, Display Layouts (Dell Only, Dell + Samsung), ComfortView, Standard, Dark Stabilizer, and Brightness presets">

@@ -58,7 +58,7 @@
       </div>
       <div>
         <h1 style="margin:0 0 6px;">GodBrain Desk Palette</h1>
-        <p class="lead" style="margin:0;"><strong>I korthet:</strong> Tryck <span class="kbd">Alt</span>+<span class="kbd">Space</span> var som helst i Windows för att hitta valfri fil bland 1,24 miljoner NTFS-objekt på ~44 ms, styra fysiska datorskärmars ljusstyrka, kontrast och layouter via DDC/CI, söka Windows-tjänster, slå upp felkoder, starta SSH och hämta lokalt AI-minne — i <strong>~8–11 MB RAM</strong> och <strong>0,0 MB grafikkortsminne</strong>.</p>
+        <p class="lead" style="margin:0;"><strong>I korthet:</strong> Tryck <span class="kbd">Alt</span>+<span class="kbd">Space</span> var som helst i Windows för att hitta en nedgrävd Excel-fil, ett Word-avtal eller valfri projektfil bland 1,24 miljoner NTFS-objekt på ~30 ms, styra fysiska datorskärmars ljusstyrka, kontrast och layouter via DDC/CI, söka Windows-tjänster, slå upp felkoder, starta SSH och hämta lokalt AI-minne — i <strong>~8–11 MB RAM</strong> och <strong>0,0 MB grafikkortsminne</strong>.</p>
       </div>
     </div>
 
@@ -71,25 +71,25 @@
 
     <div class="metrics">
       <div class="metric"><strong>0,0 MB VRAM</strong><span>Ren Win32/GDI (~8,3 MB RAM live) vs. ~570 MB för WinUI-launchers</span></div>
-      <div class="metric"><strong>44–58 ms / 1,24M</strong><span>Live NTFS MFT + USN-journal över 1 239 093 filer</span></div>
+      <div class="metric"><strong>30–32 ms / 1,24M</strong><span>Live NTFS MFT + USN-journal över 1 239 526 filer</span></div>
       <div class="metric"><strong>7 lägen · 1 knapp</strong><span>Filer, Skärmar (DDC/CI), Valv, Lokal AI, Tjänster, SSH &amp; Felkoder</span></div>
     </div>
 
-    <h2>20-sekunders demo: Blixtsnabb NTFS-sökning + skärmstyrning</h2>
+    <h2>28-sekunders demo: Nedgrävda Excel-/Word-filer på millisekunder + skärmstyrning</h2>
     <figure class="proof">
       <video controls playsinline muted loop preload="metadata" poster="/search/demo-poster.webp">
         <source src="/search/desk-palette-demo.mp4" type="video/mp4">
         Din webbläsare stöder inte HTML5-video.
       </video>
-      <figcaption>Komplett genomgång: <span class="kbd">Alt+Space</span> öppnar direkt &rarr; live NTFS USN-journalsökning över 1 239 093 objekt (inklusive <code>C:\Windows\System32</code> och <code>WinSxS</code> på 44 ms) &rarr; direkt hårdvarustyrning av skärmar (<code>mon 50</code>) med verifierad DDC/CI-återläsning &rarr; 1-kommandos <code>mon sleep</code> som stänger av sekundärskärmen och sätter huvudskärmen i ComfortView 0 % / 25 % &rarr; automatisk avkodning av <code>0x80070424</code>.</figcaption>
+      <figcaption>Komplett genomgång: <span class="kbd">Alt+Space</span> öppnar direkt &rarr; live NTFS USN-journalsökning som hittar nedgrävda Excel- och Word-filer 10 mappar djupt (<code>q4 budget xlsx</code> &amp; <code>nda 2026 docx</code> bland 1 239 526 objekt på ~30–32 ms) &rarr; lugn steg-för-steg-visning av VESA DDC/CI-skärmstyrning (<code>mon</code>, <code>mon 50</code> med verifierad hårdvaruåterläsning och 1-kommandos <code>mon sleep</code> som stänger av sekundärskärmen och sätter huvudskärmen i ComfortView 0 % / 25 %) &rarr; automatisk avkodning av <code>0x80070424</code>.</figcaption>
     </figure>
 
     <h2>Varför NTFS MFT + USN-journalen krossar Windows inbyggda sökning</h2>
-    <p>Windows egen söktjänst (<code>WSearch</code>) är bakvänd: den kryper igenom mappar i bakgrunden, packar in filinnehåll i en tung <code>Windows.edb</code>-databas, nöter på SSD:n och missar ändå filer som ligger utanför en liten vitlista (som <code>C:\Tools</code>, byggkataloger och <code>C:\Windows</code>).</p>
-    <p><strong>Desk Palette skippar Windows-indexeringen helt.</strong> Verktyget frågar Voidtools Everything (<code>es.exe</code>), som läser <strong>NTFS Master File Table (MFT)</strong> direkt och håller sig uppdaterat i realtid via <strong>NTFS USN Change Journal</strong>. Varje ny, ändrad eller borttagen fil på hela disken är sökbar samma millisekund som filsystemet sparar den — helt utan tung bakgrundskrypning.</p>
+    <p>Windows egen söktjänst (<code>WSearch</code>) är bakvänd: den kryper igenom mappar i bakgrunden, packar in filinnehåll i en tung <code>Windows.edb</code>-databas, nöter på SSD:n och missar ändå just det Excel-ark eller signerade Word-avtal som ligger tio mappnivåer ner under <code>Avdelning / Projekt / 2026 / Utkast / Final</code>.</p>
+    <p><strong>Desk Palette skippar Windows-indexeringen helt.</strong> Verktyget frågar Voidtools Everything (<code>es.exe</code>), som läser <strong>NTFS Master File Table (MFT)</strong> direkt och håller sig uppdaterat i realtid via <strong>NTFS USN Change Journal</strong>. Varje ny, ändrad eller borttagen fil på hela disken är sökbar samma millisekund som filsystemet sparar den — slut på att klicka sig fram genom 15 mappar i Utforskaren som Sherlock Holmes.</p>
 
     <div class="callout">
-      <strong>Uppmätt live på arbetsstationen:</strong> <code>es.exe -get-result-count</code> returnerade <strong>1 239 093 NTFS-objekt på 24 ms</strong>; <code>kernel32.dll</code> i System32 och WinSxS hittades på <strong>44 ms</strong>; <code>desk_palette</code> (sorterat nyast först) på <strong>58 ms</strong>; <code>ffmpeg.exe</code> på <strong>59 ms</strong> — medan <code>desk-palette.exe</code> drog <strong>8,3 MB RAM</strong> och <strong>0,0 MB VRAM</strong>.
+      <strong>Uppmätt live på arbetsstationen:</strong> <code>es.exe -get-result-count</code> returnerade <strong>1 239 526 NTFS-objekt på 21 ms</strong>; <code>.docx</code> på <strong>30 ms</strong>; <code>.xlsx</code> på <strong>32 ms</strong> — medan <code>desk-palette.exe</code> drog <strong>8,3 MB RAM</strong> och <strong>0,0 MB VRAM</strong>.
     </div>
 
     <div class="table-wrap">
@@ -98,7 +98,7 @@
           <tr><th>Funktion</th><th>Windows inbyggda sökning</th><th>PowerToys / WinUI-launchers</th><th>GodBrain Desk Palette</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Filsökningsmotor</strong></td><td>Kryper mappar till <code>Windows.edb</code>; missar oindexerade mappar och släpar efter.</td><td>Beroende av Windows Search eller egna tunga plugins.</td><td><strong>NTFS MFT + USN-journal</strong> via Everything (<code>es.exe</code>) — hittar alla filer på disken på ~44–58 ms.</td></tr>
+          <tr><td><strong>Filsökningsmotor</strong></td><td>Kryper mappar till <code>Windows.edb</code>; missar oindexerade mappar och släpar efter.</td><td>Beroende av Windows Search eller egna tunga plugins.</td><td><strong>NTFS MFT + USN-journal</strong> via Everything (<code>es.exe</code>) — hittar alla filer på disken på ~30–32 ms.</td></tr>
           <tr><td><strong>Grafikkortsminne (VRAM)</strong></td><td>Shell/WebView-overhead.</td><td>~570 MB dedikerat VRAM (WinUI/XAML) som krockar med spel och lokal AI.</td><td><strong>0,0 MB dedikerat VRAM</strong> — ren Win32 + dubbelbuffrad GDI <code>BitBlt</code>.</td></tr>
           <tr><td><strong>RAM-förbrukning</strong></td><td>Tunga SearchHost + SearchIndexer-processer.</td><td>Hundratals MB i bakgrunden.</td><td><strong>~8–11 MB RAM</strong> i en enda egenbyggd C++17-fil (ingen Electron, ingen .NET-runtime).</td></tr>
           <tr><td><strong>Skärm- &amp; layoutstyrning</strong></td><td>Saknas helt för externa skärmar.</td><td>Saknas (kräver tunga OEM-program som Dell Display Manager).</td><td><strong>Direkt VESA DDC/CI</strong> (<code>desk-monitor.exe</code>) + flerskärmslayouter (<code>display-profiles.exe</code>) med hårdvaruåterläsning.</td></tr>
@@ -116,8 +116,8 @@
 
     <div class="shot-grid">
       <figure class="proof">
-        <img src="/search/palette-ntfs-search.webp" alt="Blixtsnabb NTFS USN-journalsökning i Desk Palette för desk_palette med källkod, exe-fil och byggskript sorterat efter ändringsdatum">
-        <figcaption><strong>Omedelbar NTFS-sökning:</strong> Börja bara skriva. <span class="kbd">Enter</span> öppnar, <span class="kbd">Shift+Enter</span> visar i Utforskaren (<code>/select,</code>), <span class="kbd">Ctrl+C</span> kopierar sökvägen.</figcaption>
+        <img src="/search/palette-ntfs-search.webp" alt="Blixtsnabb NTFS USN-journalsökning i Desk Palette som hittar nedgrävda Excel-budgetar och Word-sammanfattningar 8 mappar djupt">
+        <figcaption><strong>Omedelbar NTFS-sökning:</strong> Skriv bara ett par ord (t.ex. <code>q4 budget</code>) så dyker Excel-ark och Word-avtal upp direkt även tio mappar djupt. <span class="kbd">Enter</span> öppnar, <span class="kbd">Shift+Enter</span> visar mappen i Utforskaren, <span class="kbd">Ctrl+C</span> kopierar sökvägen.</figcaption>
       </figure>
       <figure class="proof">
         <img src="/search/palette-monitors.webp" alt="Skärmstyrning i Desk Palette med Sleep Mode, skärmlayouter (Dell Only, Dell + Samsung), ComfortView, Standard och Dark Stabilizer">
